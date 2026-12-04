@@ -32,7 +32,7 @@ blank.
 | [`http://sedish-haiti.org/fhir/mspp-site`](CodeSystem-mspp-site.html) | MSPP code, e.g. `75101` | Pipeline, on every resource except Location | The site that recorded the resource. The EMR registry search shows it as the record's site. |
 | [`http://sedish-haiti.org/fhir/source`](CodeSystem-sedish-source.html) | `consolidated-pipeline` | Pipeline loader | Written by the pipeline. Reconciliation retracts only these. |
 | [`http://openclientregistry.org/fhir/clientid`](CodeSystem-opencr-clientid.html) | OpenHIM client id | OpenCR; the router when enriching | Which client wrote the source record. The router uses it to tell an EMR's record from its own. |
-| [`http://openclientregistry.org/fhir/cruid`](CodeSystem-opencr-cruid.html) | golden record id | OpenCR built from client-registry-fork `develop` | The golden record of the returned source record. |
+| [`http://openclientregistry.org/fhir/cruid`](CodeSystem-opencr-cruid.html) | golden record id | OpenCR, on its reply to a write only (never stored) | The golden record of the returned source record. |
 | none | `5c827da5-4858-4f3d-a50c-62ece001efea` | OpenCR, and the SHR on its golden stubs | Marks a golden record. The SHR and xds-sender detect golden records by this code alone; the EMR's mpi-client and registry search go by link direction first (`seealso` on a golden record, `refer` on a site record). |
 | [`http://fhir.openmrs.org/ext/encounter-tag`](CodeSystem-openmrs-encounter-tag.html) | `encounter` or `visit` | Pipeline (copying OpenMRS fhir2) | Tells an OpenMRS encounter from a visit. |
 

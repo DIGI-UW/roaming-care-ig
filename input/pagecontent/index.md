@@ -52,17 +52,20 @@ from OpenCR's golden record and every linked site record.
 
 ### Status
 
-This is a draft (0.1.0). It records the state of the code on 2026-12-04, as read from these sources:
+This is a draft (0.1.0). It describes the stack as
+[charess-org/sedish PR #10](https://github.com/charess-org/sedish/pull/10) (`hie` at `08dec62`) deploys it. Each
+image PR 10 pulls was checked against the commit it was built from, and the guide was read from those commits:
 
-* [charess-org/sedish PR #10](https://github.com/charess-org/sedish/pull/10) (`hie` at `08dec62`): deployment
-  configuration
-* [DIGI-UW/sedish-fhir-pipeline](https://github.com/DIGI-UW/sedish-fhir-pipeline) (`871c35c`)
-* [DIGI-UW/fhir-router-mediator](https://github.com/DIGI-UW/fhir-router-mediator) (`b7e7cf3`)
-* [DIGI-UW/shared-health-record](https://github.com/DIGI-UW/shared-health-record) `develop` (`127f58a`)
-* [DIGI-UW/client-registry-fork](https://github.com/DIGI-UW/client-registry-fork) `develop`
-* charess-org/iSantePlus (`a82e71c`): mpi-client, fhir2 1.11.0, the registry search, the ips module
+| Component | Image PR 10 deploys | Source read |
+|---|---|---|
+| OpenCR | `itechuw/opencr:develop` (pushed 2026-09-04) | [DIGI-UW/client-registry-fork](https://github.com/DIGI-UW/client-registry-fork) `develop` at `1a5a945` |
+| Shared Health Record | `itechuw/shared-health-record:develop` (pushed 2026-08-12) | [DIGI-UW/shared-health-record](https://github.com/DIGI-UW/shared-health-record) `develop` at `127f58a` |
+| FHIR router | `ghcr.io/digi-uw/fhir-router-mediator:main` (2026-08-06) | [DIGI-UW/fhir-router-mediator](https://github.com/DIGI-UW/fhir-router-mediator) `main` at `b7e7cf3` |
+| Consolidated pipeline | `ghcr.io/digi-uw/sedish-fhir-pipeline:main` (2026-08-18) | [DIGI-UW/sedish-fhir-pipeline](https://github.com/DIGI-UW/sedish-fhir-pipeline) `main` at `871c35c` |
+| iSantePlus EMRs | configured by hand, not deployed by PR 10 | charess-org/iSantePlus at `a82e71c`: mpi-client 1.1.10-SNAPSHOT, fhir2 1.11.0, the registry search, the ips module |
 
-When one of these changes what it sends, update this guide in the same change.
+OpenCR's upstream, DIGI-UW/client-registry, has since merged most of the fork (its PR 18). PR 10 does not deploy
+it. When PR 10 moves to another image, or one of these images is rebuilt, update this guide in the same change.
 
 ### Sources
 

@@ -37,7 +37,7 @@ Description: "The tag OpenMRS fhir2 puts on an Encounter to tell an OpenMRS enco
 CodeSystem: CruidTagCodeSystem
 Id: opencr-cruid
 Title: "OpenCR CRUID tag"
-Description: "Tag OpenCR (client-registry-fork `develop`) adds to the Patient it returns from a write. The code is the id of the golden record (the CRUID). The code system has no fixed codes."
+Description: "Tag OpenCR adds to the Patient it returns from a write (never to the stored record). The code is the id of the golden record (the CRUID). The code system has no fixed codes."
 * ^url = $cruid
 * ^status = #active
 * ^experimental = false
