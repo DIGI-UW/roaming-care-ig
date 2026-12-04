@@ -42,7 +42,11 @@ Content-Type: application/fhir+json
   ajoutée lorsque le corps n'en avait pas, et l'étiquette CRUID
   (`http://openclientregistry.org/fhir/cruid`), ainsi que les en-têtes `Location` et `LocationCRUID`. Un lien `refer`
   ne figure dans la réponse que lorsque le dossier vient d'être créé ; lors d'une mise à jour, OpenCR ne l'ajoute qu'à
-  la copie conservée.
+  la copie conservée. Le trafic de production le confirme : 14 créations sur 14 en portaient un, 0 mise à jour sur 32.
+* La réponse peut aussi porter les étiquettes de l'appariement. `http://openclientregistry.org/fhir/automatch|autoMatches`
+  signifie que le dossier a été lié automatiquement au dossier d'une autre source (17 réponses du DME sur 47).
+  `http://openclientregistry.org/fhir/matchIssues|potentialMatches` ou `|conflictMatches` signifie qu'un appariement
+  attend une révision dans la console OpenCR (4 sur 47). Le mpi-client ne lit ni l'une ni l'autre.
 * Le DME prend l'identifiant SEDISH (CRUID) dans l'étiquette CRUID, sinon dans un lien `refer`. À défaut des deux, il
   vérifie que l'ECID conservé est toujours lié à ce dossier (`GET Patient?_id={ECID}&_include=Patient:link`), puis
   effectue la recherche
