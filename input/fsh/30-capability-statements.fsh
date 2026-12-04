@@ -63,7 +63,7 @@ Description: "The part of OpenCR's FHIR API that SEDISH uses, reached through th
 * status = #active
 * date = "2026-12-04"
 * kind = #instance
-* implementation.description = "OpenCR (itechuw/opencr:develop) behind OpenHIM"
+* implementation.description = "OpenCR, image itechuw/opencr:develop (client-registry-fork develop at 1a5a945), behind OpenHIM"
 * implementation.url = "https://openhimcore.example.org/CR/fhir"
 * fhirVersion = #4.0.1
 * format[0] = #json
@@ -126,7 +126,7 @@ Description: "The SHR mediator (DIGI-UW/shared-health-record, develop) in front 
 * status = #active
 * date = "2026-12-04"
 * kind = #instance
-* implementation.description = "itechuw/shared-health-record:develop with hapi-fhir 7.0.3"
+* implementation.description = "SHR mediator, image itechuw/shared-health-record:develop (shared-health-record develop at 127f58a), with HAPI FHIR 7.0.3"
 * implementation.url = "https://openhimcore.example.org/SHR/fhir"
 * fhirVersion = #4.0.1
 * format[0] = #json

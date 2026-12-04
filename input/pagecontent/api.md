@@ -37,7 +37,7 @@ Content-Type: application/fhir+json
 * Body: [SEDISH Patient (EMR real-time feed)](StructureDefinition-sedish-patient-emr.html).
 * Not a conditional update: OpenCR answers 404 to `PUT /Patient?identifier=…`.
 * Reply: the submitted Patient echoed back with its id and `meta.versionId`/`lastUpdated` set, the clientid tag
-  added when the body had none, and, on client-registry-fork `develop`, the CRUID tag
+  added when the body had none, and the CRUID tag
   (`http://openclientregistry.org/fhir/cruid`) plus `Location` and `LocationCRUID` headers. A `refer` link is in
   the reply only when the record was just created; on an update OpenCR adds it to the stored copy only.
 * The EMR takes the golden id from the CRUID tag, else a `refer` link. Failing both, it checks that the stored
