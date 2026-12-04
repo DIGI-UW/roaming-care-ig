@@ -1,0 +1,31 @@
+
+# NamingSystem.name
+#: NamingSystem.name
+msgid "BiometricsNationalReferenceCode"
+msgstr "BiometricsNationalReferenceCode"
+
+# NamingSystem.publisher
+#: NamingSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# NamingSystem.description
+#: NamingSystem.description
+msgid "The national fingerprint identifier (fpnid) returned by the national biometric deduplication service and stored on the Biometrics National Reference Code identifier type (uuid `5a597bcc-26ad-11e8-b467-0ed5f89f718b`). OpenCR decision rule 1 links two records on this value alone. The pipeline sends it only for status UNIQUE or DOUBLON in `national_fingerprint_mapping`."
+msgstr "L'identifiant national d'empreinte digitale (fpnid) renvoyé par le service national de déduplication biométrique et stocké dans le type d'identifiant Biometrics National Reference Code (uuid `5a597bcc-26ad-11e8-b467-0ed5f89f718b`). La règle de décision 1 d'OpenCR lie deux dossiers sur cette seule valeur. Le pipeline ne l'envoie que pour le statut UNIQUE ou DOUBLON dans `national_fingerprint_mapping`."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# NamingSystem.uniqueId.value
+#: NamingSystem.uniqueId.value
+msgid "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code"
+msgstr "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code"
+

@@ -1,0 +1,46 @@
+
+# CodeSystem.name
+#: CodeSystem.name
+msgid "MsppSiteCodeSystem"
+msgstr "MsppSiteCodeSystem"
+
+# CodeSystem.title
+#: CodeSystem.title
+msgid "MSPP site codes"
+msgstr "Codes de site MSPP"
+
+# CodeSystem.publisher
+#: CodeSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# CodeSystem.description
+#: CodeSystem.description
+msgid "MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. Only the three SEDISH roaming-care sites are listed; the code system holds every MSPP facility code."
+msgstr "Codes d'établissement MSPP (Ministère de la Santé Publique et de la Population), utilisés comme `meta.tag` indiquant quel site a enregistré une ressource, comme préfixe de la clé source et (avec un préfixe `id-` lorsqu'ils ne comportent que des chiffres) comme id de la Location. Seuls les trois sites SEDISH de continuité des soins entre sites sont listés ; le système de codes contient tous les codes d'établissement MSPP."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# CodeSystem.concept.display
+#: CodeSystem.concept.display
+msgid "Site B"
+msgstr "Site B"
+
+# CodeSystem.concept.display
+#: CodeSystem.concept.display
+msgid "Site A"
+msgstr "Site A"
+
+# CodeSystem.concept.display
+#: CodeSystem.concept.display
+msgid "Site C"
+msgstr "Site C"
+

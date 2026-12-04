@@ -1,0 +1,16 @@
+
+# Location.name
+#: Location.name
+msgid "Site A"
+msgstr "Site A"
+
+# Address.city
+#: Address.city
+msgid "Port-au-Prince"
+msgstr "Port-au-Prince"
+
+# Address.state
+#: Address.state
+msgid "Ouest"
+msgstr "Ouest"
+

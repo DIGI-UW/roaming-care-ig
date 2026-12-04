@@ -3,7 +3,7 @@ in production), and at `http://openhim-core:5001` from inside the stack. Every c
 its own OpenHIM client, and OpenHIM checks the client's roles against the channel. Use `openhimcore.*`, not
 `openhimconsole.*`: a request to the console host returns 200 and does nothing.
 
-### OpenHIM channels
+### OpenHIM channels {#openhim-channels}
 
 | Channel | Methods | Roles allowed | Routes to | Used by |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ its own OpenHIM client, and OpenHIM checks the client's roles against the channe
 | `ips` | ips module (`ips.username`) |
 | `openmrs` | xds-sender (`xdssender.oshr.username`) |
 
-### A1. EMR Patient feed
+### A1. EMR Patient feed {#a1-emr-patient-feed}
 
 ```
 PUT /CR/fhir/Patient/{OpenMRS person uuid}
@@ -51,7 +51,7 @@ Content-Type: application/fhir+json
     `internalid` system (the OpenCR log says "no identifier for internalid");
   * 404 "Cannot PUT": a conditional update.
 
-### A2. Registry search
+### A2. Registry search {#a2-registry-search}
 
 | Purpose | Request |
 |---|---|
@@ -66,7 +66,7 @@ A golden record carries `meta.tag.code = 5c827da5-4858-4f3d-a50c-62ece001efea` (
 system) and `link`s of type `seealso` to its site records. A site record carries a `refer` link to its golden
 record.
 
-### B2. Pipeline to router
+### B2. Pipeline to router {#b2-pipeline-to-router}
 
 ```
 POST /consolidated/fhir
@@ -83,7 +83,7 @@ Content-Type: application/fhir+json
 * The pipeline makes up to three attempts, with backoff, on a 5xx or a network error, and none more on a 4xx. It marks a row as sent only after
   a 200 or 201, and does not inspect the per-entry results.
 
-### B3 and B4. Router downstream
+### B3 and B4. Router downstream {#b3-and-b4-router-downstream}
 
 * `GET /CR/fhir/Patient/{id}`, then either a full `PUT /CR/fhir/Patient/{id}` or, when an EMR client wrote the
   record, a PUT that only adds the missing identifiers (by system and value), extensions (by url), phones,
@@ -91,7 +91,7 @@ Content-Type: application/fhir+json
 * `POST /SHR/fhir` with one transaction Bundle of `PUT <type>/<id>` entries holding every resource of the
   incoming bundle, Patients included. It is not sent for a Patient-only bundle.
 
-### Consolidated summary
+### Consolidated summary {#consolidated-summary}
 
 Served by the SHR mediator under `/SHR/ips`. These are not FHIR RESTful interactions: each route takes the
 identifier in the path.

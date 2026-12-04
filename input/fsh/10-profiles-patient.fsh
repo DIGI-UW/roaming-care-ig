@@ -14,6 +14,12 @@ The elements marked must-support are what OpenCR's decision rules read: the biom
 official given and family name, gender and birth date (rules 2 and 5), the mother's name in
 `contact.name.text` (rule 3) and the phone in `telecom` (rule 4).
 """
+// French description (the IG Publisher does not extract StructureDefinition.description into .po files)
+* ^description.extension[+].url = "http://hl7.org/fhir/StructureDefinition/translation"
+* ^description.extension[=].extension[+].url = "lang"
+* ^description.extension[=].extension[=].valueCode = #fr
+* ^description.extension[=].extension[+].url = "content"
+* ^description.extension[=].extension[=].valueMarkdown = "Un dossier patient local au site tel que SEDISH l'échange : un patient OpenMRS sur un site iSantePlus. Les deux flux\nenvoient cette forme à OpenCR, le DME en temps réel (SEDISH Patient (flux DME en temps réel)) et le pipeline consolidé\nselon un calendrier (SEDISH Patient (pipeline consolidé)). Ce n'est jamais le dossier maître (golden record).\n\n`Patient.id` est l'uuid de la personne OpenMRS. La base de données consolidée conserve l'uuid du DME : les deux flux font donc un PUT\nsur le même `Patient/{id}`, et la clé source en fait un seul dossier source OpenCR.\n\nLes éléments marqués must support (prise en charge obligatoire) sont ceux que lisent les règles de décision d'OpenCR : le code national biométrique (règle 1),\nle prénom et le nom de famille officiels, le sexe et la date de naissance (règles 2 et 5), le nom de la mère dans\n`contact.name.text` (règle 3) et le téléphone dans `telecom` (règle 4)."
 * id 1..1 MS
 * id ^short = "OpenMRS person uuid at the recording site"
 * identifier 1..* MS
@@ -67,7 +73,6 @@ official given and family name, gender and birth date (rules 2 and 5), the mothe
 * extension contains
     $mothersMaidenName named mothersMaidenName 0..1 MS and
     $birthPlace named birthPlace 0..1
-* link 0..0
 * link ^comment = "Senders never set links. OpenCR adds them on the records it returns."
 
 Profile: SEDISHPatientEMR
@@ -87,12 +92,17 @@ It is OpenMRS fhir2's PatientTranslator output, then:
 
 The EMR sets no `meta.tag`: OpenCR tags the record with the OpenHIM client id that wrote it.
 """
-* meta.tag 0..0
+// French description (the IG Publisher does not extract StructureDefinition.description into .po files)
+* ^description.extension[+].url = "http://hl7.org/fhir/StructureDefinition/translation"
+* ^description.extension[=].extension[+].url = "lang"
+* ^description.extension[=].extension[=].valueCode = #fr
+* ^description.extension[=].extension[+].url = "content"
+* ^description.extension[=].extension[=].valueMarkdown = "Le Patient que le mpi-client du DME iSantePlus (`santedb-mpiclient` avec `mpi-client.endpoint.format=fhir`) envoie par PUT à\nOpenHIM `/CR/fhir/Patient/{id}` après chaque sauvegarde de patient et chaque sauvegarde de rencontre comportant des observations.\nC'est la sortie du PatientTranslator d'OpenMRS fhir2, puis :\n\n* les identifiants sans `system`, avec une valeur vide ou en forme d'uuid, ou répétant un système déjà vu sont supprimés,\n  de sorte que seuls les types d'identifiants ayant une ligne `fhir_patient_identifier_system` subsistent ;\n* la clé source `{registration.msppCode}-{patient_id}` est ajoutée à la fin (omise lorsque `registration.msppCode` est vide,\n  auquel cas OpenCR rejette le dossier) ;\n* le téléphone, le nom de la mère, le lieu de naissance et les contacts de l'enregistrement sont ajoutés à partir des attributs de personne et des obs.\n\nLe DME ne définit aucun `meta.tag` : OpenCR étiquette le dossier avec l'id du client OpenHIM qui l'a écrit."
 * meta.tag ^comment = "The EMR sends no tags. Tags seen on records read back (client id, CRUID, MSPP site) come from OpenCR or the pipeline."
 * identifier.type.coding.code ^short = "OpenMRS identifier type uuid (no system)"
 * identifier.type.text ^short = "OpenMRS identifier type name"
 * name ^comment = "Each OpenMRS person name, with given = [given, middle]. The first name is forced to use = official. fhir2 may add its own name extension (`http://fhir.openmrs.org/ext/name`) for prefix and second family name."
-* managingOrganization 0..0
+* managingOrganization ^comment = "Not sent today."
 * identifier[isantePlusId] 0..1
 * identifier[codeNational] 0..1
 * identifier[codeST] 0..1
@@ -114,10 +124,16 @@ national code from `national_fingerprint_mapping` (only status UNIQUE or DOUBLON
 identifier systems are matched by identifier type name, so a site whose type is named differently sends no
 identifier of that type.
 """
+// French description (the IG Publisher does not extract StructureDefinition.description into .po files)
+* ^description.extension[+].url = "http://hl7.org/fhir/StructureDefinition/translation"
+* ^description.extension[=].extension[+].url = "lang"
+* ^description.extension[=].extension[=].valueCode = #fr
+* ^description.extension[=].extension[+].url = "content"
+* ^description.extension[=].extension[=].valueMarkdown = "Le Patient que le pipeline consolidé (DIGI-UW/sedish-fhir-pipeline, modèle `models/fhir/patient.sql`) construit à partir de\nla base de données Consolidé pour chaque `(mspp_code, patient_id)` et envoie au routeur FHIR, qui l'envoie par PUT à OpenCR.\nSi un DME a déjà écrit ce dossier OpenCR, le routeur n'ajoute que ce qui manque (identifiants, extensions, téléphone,\ncontacts, et une adresse lorsque le dossier n'en a pas) et ne le remplace jamais.\n\nDifférences avec le flux du DME : il porte l'étiquette de site MSPP et l'étiquette de source du pipeline ; il envoie le code\nnational biométrique depuis `national_fingerprint_mapping` (seulement pour le statut UNIQUE ou DOUBLON) au lieu de l'identifiant du DME ;\nles systèmes d'identifiants sont associés par nom de type d'identifiant, de sorte qu'un site dont le type porte un autre nom n'envoie aucun\nidentifiant de ce type."
 * insert SiteTagged
 * meta.tag[msppSite].display ^short = "Facility name from Consolidé `locations`, else the code"
 * meta.tag[source] 1..1
-* managingOrganization 0..0
+* managingOrganization ^comment = "Not sent today."
 
 Profile: SHRPatientStub
 Parent: Patient
@@ -133,6 +149,12 @@ stub for the golden record itself, tagged with the OpenCR golden-record code and
 Clinical resources keep referring to the site-local `Patient/{id}`. Golden-record grouping happens only when the
 summary is read.
 """
+// French description (the IG Publisher does not extract StructureDefinition.description into .po files)
+* ^description.extension[+].url = "http://hl7.org/fhir/StructureDefinition/translation"
+* ^description.extension[=].extension[+].url = "lang"
+* ^description.extension[=].extension[=].valueCode = #fr
+* ^description.extension[=].extension[+].url = "content"
+* ^description.extension[=].extension[=].valueMarkdown = "Ce que le Shared Health Record stocke pour un patient. Le médiateur SHR fonctionne avec `mpiLinkOnly: true` : pour chaque\nbundle entrant, il recherche chaque Patient dans OpenCR identifiant par identifiant, dans l'ordre d'envoi, et s'arrête au\npremier identifiant qui trouve un dossier maître (qui peut être celui d'une autre personne lorsque cet identifiant n'est pas unique ;\nvoir Problèmes connus). Il ajoute un lien `refer` vers ce dossier maître et supprime tout le reste, si bien qu'aucune donnée démographique n'est stockée dans le SHR. Dans la même transaction, il ajoute une\nstub pour le dossier maître lui-même, étiquetée avec le code de dossier maître d'OpenCR et sans système d'étiquette.\n\nLes ressources cliniques continuent de faire référence au `Patient/{id}` local au site. Le regroupement par dossier maître n'a lieu qu'à la\nlecture du résumé."
 * id 1..1 MS
 * meta MS
 * identifier MS
@@ -142,11 +164,11 @@ summary is read.
 * link.type = #refer
 * link.other only Reference(Patient)
 * link.other ^short = "Patient/{golden record id (CRUID)}"
-* name 0..0
-* telecom 0..0
-* gender 0..0
-* birthDate 0..0
-* address 0..0
-* contact 0..0
-* deceased[x] 0..0
-* extension 0..0
+* name ^comment = "Stripped by the SHR (mpiLinkOnly), so never stored."
+* telecom ^comment = "Stripped by the SHR (mpiLinkOnly), so never stored."
+* gender ^comment = "Stripped by the SHR (mpiLinkOnly), so never stored."
+* birthDate ^comment = "Stripped by the SHR (mpiLinkOnly), so never stored."
+* address ^comment = "Stripped by the SHR (mpiLinkOnly), so never stored."
+* contact ^comment = "Stripped by the SHR (mpiLinkOnly), so never stored."
+* deceased[x] ^comment = "Stripped by the SHR (mpiLinkOnly), so never stored."
+* extension ^comment = "Stripped by the SHR (mpiLinkOnly), so never stored."

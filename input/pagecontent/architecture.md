@@ -1,4 +1,4 @@
-### Actors
+### Actors {#actors}
 
 | Actor | What it is | Role in roaming care | Capability |
 |---|---|---|---|
@@ -12,7 +12,7 @@
 | Shared Health Record | SHR mediator ([DIGI-UW/shared-health-record](https://github.com/DIGI-UW/shared-health-record) `develop`) in front of HAPI FHIR 7.0.3 | Stores clinical data with Patient stubs; serves the consolidated summary | [SHR](CapabilityStatement-SharedHealthRecord.html) |
 | National biometric deduplication service | JSON service called by the registration module | Issues the national fingerprint id (fpnid) that OpenCR rule 1 links on | none |
 
-### Path A: real-time identity
+### Path A: real-time identity {#path-a-real-time-identity}
 
 1. A clerk saves a patient, or a clinician saves an encounter that has observations.
 2. After the database commit, mpi-client starts a background thread. The thread builds the Patient with fhir2's
@@ -27,7 +27,7 @@
 Failures are logged and dropped, and nothing retries them. The record reaches OpenCR at the next save or through
 path B.
 
-### Path B: scheduled consolidated
+### Path B: scheduled consolidated {#path-b-scheduled-consolidated}
 
 1. **Site to Consolidé (not FHIR).** On each site, a cron job sends batches of unsynced rows as JSON over HTTPS
    to the central server, which writes them into `Consolidé database`. The CHARESS documentation gives the
@@ -51,14 +51,14 @@ path B.
 Optionally, reconciliation (`RECONCILE_RETRACT_EVERY`, 3600 s in PR 10) marks as `entered-in-error` any SHR
 clinical resource the pipeline no longer produces.
 
-### Path C: summary at another site
+### Path C: summary at another site {#path-c-summary-at-another-site}
 
 The SHR's `/ips` routes find the golden record in OpenCR from any identifier of one site record. They then read
 the clinical data of every linked site record from HAPI, and return one summary Bundle. In that Bundle,
 `subject` and `patient` references are rewritten to the golden record. See
 [Transactions](api.html#consolidated-summary).
 
-### How the paths converge
+### How the paths converge {#how-the-paths-converge}
 
 | | Path A (EMR) | Path B (pipeline) |
 |---|---|---|

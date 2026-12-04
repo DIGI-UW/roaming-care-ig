@@ -1,0 +1,11 @@
+
+# Coding.display
+#: Coding.display
+msgid "Weight (kg)"
+msgstr "Weight (kg)"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Weight (kg)"
+msgstr "Weight (kg)"
+

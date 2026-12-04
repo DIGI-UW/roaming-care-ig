@@ -1,0 +1,46 @@
+
+# CapabilityStatement.name
+#: CapabilityStatement.name
+msgid "OpenCRviaOpenHIM"
+msgstr "OpenCRviaOpenHIM"
+
+# CapabilityStatement.title
+#: CapabilityStatement.title
+msgid "OpenCR as SEDISH uses it"
+msgstr "OpenCR tel que SEDISH l'utilise"
+
+# CapabilityStatement.publisher
+#: CapabilityStatement.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# CapabilityStatement.description
+#: CapabilityStatement.description
+msgid "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `^/CR/fhir.*$` (GET, POST, PUT; roles emr, shr, test). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update."
+msgstr "La partie de l'API FHIR d'OpenCR que SEDISH utilise, accessible par le canal OpenHIM `^/CR/fhir.*$` (GET, POST, PUT ; rôles emr, shr, test). OpenCR compare chaque Patient qui y est écrit à ses règles de décision et le lie à un dossier maître (golden record). Il ne prend pas en charge la mise à jour conditionnelle."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# CapabilityStatement.implementation.description
+#: CapabilityStatement.implementation.description
+msgid "OpenCR, image itechuw/opencr:develop (client-registry-fork develop at 1a5a945), behind OpenHIM"
+msgstr "OpenCR, image itechuw/opencr:develop (client-registry-fork develop à 1a5a945), derrière OpenHIM"
+
+# CapabilityStatement.rest.security.description
+#: CapabilityStatement.rest.security.description
+msgid "HTTP Basic against an OpenHIM client. OpenCR records which client wrote each source record as a meta.tag in the clientid system."
+msgstr "HTTP Basic auprès d'un client OpenHIM. OpenCR enregistre quel client a écrit chaque dossier source sous la forme d'un meta.tag dans le système clientid."
+
+# CapabilityStatement.rest.resource.documentation
+#: CapabilityStatement.rest.resource.documentation
+msgid "A PUT creates or updates one source record and links it to a golden record. On an update every array in the body, meta.tag included, replaces the stored one. The source key is one of OpenCR's internalid systems; a Patient with none of them is rejected with a 500 OperationOutcome. The reply echoes the submitted Patient with its id, version and (client-registry-fork develop) the CRUID tag."
+msgstr "Un PUT crée ou met à jour un dossier source et le lie à un dossier maître. Lors d'une mise à jour, chaque tableau du corps, meta.tag compris, remplace celui qui est stocké. La clé source est l'un des systèmes internalid d'OpenCR ; un Patient qui n'en a aucun est rejeté avec une OperationOutcome 500. La réponse renvoie le Patient soumis avec son id, sa version et (client-registry-fork develop) l'étiquette CRUID."
+

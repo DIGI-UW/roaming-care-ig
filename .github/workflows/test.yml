@@ -30,7 +30,7 @@ jobs:
       - name: Run the IG Publisher
         uses: docker://hl7fhir/ig-publisher-base:latest
         with:
-          args: java -jar ./input-cache/publisher.jar publisher -ig . -trust-template fhir.base.template ${{ env.TX }}
+          args: java -jar ./input-cache/publisher.jar publisher -ig . -trust-template fhir2.base.template ${{ env.TX }}
 
       - name: Check the build produced the guide
         run: test -f output/index.html

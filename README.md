@@ -46,7 +46,7 @@ npm install -g fsh-sushi
 curl -L https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar \
   -o input-cache/publisher.jar --create-dirs
 docker run --rm -v "$PWD":/ig -w /ig hl7fhir/ig-publisher-base:latest \
-  java -jar ./input-cache/publisher.jar publisher -ig . -trust-template fhir.base.template
+  java -jar ./input-cache/publisher.jar publisher -ig . -trust-template fhir2.base.template
 open output/index.html
 ```
 
@@ -64,6 +64,20 @@ build.
 * Examples follow one fictional patient, Marie Exemple, at Site A (00001) and Site B (00002),
   and reference each other consistently. Do not use real people's names or identifiers.
 * Never put credentials in examples or pages.
+
+## Translations
+
+The guide is published in English (the master language) and French, the language of the iSantePlus interface.
+
+* French pages: `input/translations/fr/pagecontent/`, one file per page in `input/pagecontent/`, same name.
+* French artifact text: `input/translations/fr/*.po`. Each build writes fresh templates to `translations/fr/po/`
+  (not committed): copy new entries across and fill `msgstr`. An empty `msgstr` is read as an empty
+  translation, not as "use the English", so copy the English when there is nothing to translate.
+* Profile descriptions: the IG Publisher does not put `StructureDefinition.description` in the `.po` files, so
+  each profile carries its French description as a `translation` extension in its FSH.
+* Vocabulary: `input/translations/glossary-fr.md`, taken from the iSantePlus French interface.
+
+When you change English text, update the French in the same pull request, or open an issue saying it is pending.
 
 ## Licence
 

@@ -1,0 +1,16 @@
+
+# Coding.display
+#: Coding.display
+msgid "Acetaminophen"
+msgstr "Acetaminophen"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Acetaminophen"
+msgstr "Acetaminophen"
+
+# Dosage.text
+#: Dosage.text
+msgid "500 mg | 3 fois par jour | 5 day(s)"
+msgstr "500 mg | 3 fois par jour | 5 day(s)"
+

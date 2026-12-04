@@ -1,0 +1,126 @@
+
+# Coding.display
+#: Coding.display
+msgid "Site A"
+msgstr "Site A"
+
+# Address.city
+#: Address.city
+msgid "Jacmel"
+msgstr "Jacmel"
+
+# Address.state
+#: Address.state
+msgid "Sud-Est"
+msgstr "Sud-Est"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "SEDISH Source Key"
+msgstr "SEDISH Source Key"
+
+# Reference.display
+#: Reference.display
+msgid "Site A"
+msgstr "Site A"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "iSantePlus ID"
+msgstr "iSantePlus ID"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Code National"
+msgstr "Code National"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "National FP ID"
+msgstr "National FP ID"
+
+# HumanName.text
+#: HumanName.text
+msgid "Marie Exemple"
+msgstr "Marie Exemple"
+
+# HumanName.family
+#: HumanName.family
+msgid "Exemple"
+msgstr "Exemple"
+
+# HumanName.given
+#: HumanName.given
+msgid "Marie"
+msgstr "Marie"
+
+# Address.city
+#: Address.city
+msgid "Port-au-Prince"
+msgstr "Port-au-Prince"
+
+# Address.state
+#: Address.state
+msgid "Ouest"
+msgstr "Ouest"
+
+# Address.country
+#: Address.country
+msgid "Haïti"
+msgstr "Haïti"
+
+# HumanName.text
+#: HumanName.text
+msgid "Josette"
+msgstr "Josette"
+
+# Coding.display
+#: Coding.display
+msgid "Encounter"
+msgstr "Encounter"
+
+# Coding.display
+#: Coding.display
+msgid "Saisie Première visite adulte"
+msgstr "Saisie Première visite adulte"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Saisie Première visite adulte"
+msgstr "Saisie Première visite adulte"
+
+# Coding.display
+#: Coding.display
+msgid "Visit"
+msgstr "Visit"
+
+# Coding.display
+#: Coding.display
+msgid "Weight (kg)"
+msgstr "Weight (kg)"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Weight (kg)"
+msgstr "Weight (kg)"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Penicillin"
+msgstr "Penicillin"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Rash"
+msgstr "Rash"
+
+# Coding.display
+#: Coding.display
+msgid "Tuberculosis"
+msgstr "Tuberculosis"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Tuberculosis"
+msgstr "Tuberculosis"
+

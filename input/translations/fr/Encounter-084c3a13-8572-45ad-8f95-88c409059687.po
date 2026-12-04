@@ -1,0 +1,21 @@
+
+# Coding.display
+#: Coding.display
+msgid "Encounter"
+msgstr "Encounter"
+
+# Coding.display
+#: Coding.display
+msgid "Saisie Première visite adulte"
+msgstr "Saisie Première visite adulte"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Saisie Première visite adulte"
+msgstr "Saisie Première visite adulte"
+
+# Reference.display
+#: Reference.display
+msgid "Site A"
+msgstr "Site A"
+

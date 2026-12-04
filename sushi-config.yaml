@@ -23,6 +23,11 @@ releaseLabel: ci-build
 fhirVersion: 4.0.1
 jurisdiction: urn:iso:std:iso:3166#HT "Haiti"
 
+# Examples do not declare meta.profile (HL7 IG best practice); the publisher still
+# validates each one against its profile through ImplementationGuide exampleCanonical.
+instanceOptions:
+  setMetaProfile: never
+
 parameters:
   apply-publisher: true
   apply-license: true
@@ -30,6 +35,11 @@ parameters:
   apply-version: true
   show-inherited-invariants: false
   pin-canonicals: pin-multiples
+  # English is the master language; French is produced from input/translations/fr
+  # (pages in pagecontent/, resource text in .po files), per the HL7 IG guidance on languages.
+  i18n-default-lang: en
+  i18n-lang: fr
+  translation-sources: input/translations/fr
   # Extensions OpenMRS fhir2 puts on the wire; OpenMRS publishes no StructureDefinitions for them.
   extension-domain: http://fhir.openmrs.org
   # Definitions that keep the URL systems already send, instead of this guide's canonical.
@@ -45,6 +55,8 @@ parameters:
 pages:
   index.md:
     title: Home
+  background.md:
+    title: Background
   architecture.md:
     title: Architecture and Actors
   workflows.md:
@@ -55,17 +67,26 @@ pages:
     title: Identifiers, Tags and Code Systems
   configuration.md:
     title: Deployment Configuration
+  security.md:
+    title: Security and Privacy
   known-issues.md:
     title: Known Issues
+  downloads.md:
+    title: Downloads
   changes.md:
     title: Change Log
+  translationinfo.md:
+    title: About the Translation
 
 menu:
   Home: index.html
+  Background: background.html
   Architecture: architecture.html
   Workflows: workflows.html
   Transactions: api.html
   Identifiers: identifiers.html
   Configuration: configuration.html
   Artifacts: artifacts.html
+  Security: security.html
   Known Issues: known-issues.html
+  Downloads: downloads.html

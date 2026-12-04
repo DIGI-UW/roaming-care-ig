@@ -1,0 +1,31 @@
+
+# CodeSystem.name
+#: CodeSystem.name
+msgid "ISantePlusDrugCodeSystem"
+msgstr "ISantePlusDrugCodeSystem"
+
+# CodeSystem.title
+#: CodeSystem.title
+msgid "iSantePlus drug"
+msgstr "Médicament iSantePlus"
+
+# CodeSystem.publisher
+#: CodeSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# CodeSystem.description
+#: CodeSystem.description
+msgid "OpenMRS `drug.drug_id` values as sent by the pipeline for MedicationRequest and drug-valued Observations. Ids are local to the OpenMRS dictionary."
+msgstr "Valeurs OpenMRS `drug.drug_id` telles qu'envoyées par le pipeline pour MedicationRequest et pour les Observations dont la valeur est un médicament. Les id sont propres au dictionnaire OpenMRS."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
