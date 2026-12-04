@@ -1,0 +1,72 @@
+# SEDISH Roaming Care Implementation Guide
+
+The HL7 FHIR R4 Implementation Guide for roaming care in SEDISH, the Haitian health information exchange: how a
+patient registered at one iSantePlus site is recognised, and their history seen, at another.
+
+It covers two complementary paths:
+
+* **Real time:** iSantePlus EMR, then OpenHIM `/CR/fhir`, then OpenCR. The golden record comes back at
+  registration.
+* **Scheduled:** site sync to the Consolidé database, then the SQLMesh FHIR pipeline, then OpenHIM
+  `/consolidated/fhir`, then the FHIR router, then OpenCR and the Shared Health Record.
+
+It also covers the cross-site summary a site fetches from `/SHR/ips`.
+
+* **Published guide (CI build):** https://mherman22.github.io/roaming-care-ig/
+* **Deployment configuration:** [charess-org/sedish PR #10](https://github.com/charess-org/sedish/pull/10), `CONFIGURATION.md`
+
+The profiles describe what the systems actually send and accept, read from their code:
+
+* [DIGI-UW/sedish-fhir-pipeline](https://github.com/DIGI-UW/sedish-fhir-pipeline)
+* [DIGI-UW/fhir-router-mediator](https://github.com/DIGI-UW/fhir-router-mediator)
+* [DIGI-UW/shared-health-record](https://github.com/DIGI-UW/shared-health-record)
+* [DIGI-UW/client-registry-fork](https://github.com/DIGI-UW/client-registry-fork)
+* charess-org/iSantePlus (mpi-client, fhir2, the registry search, the ips module)
+
+When one of them changes what it sends, update the profiles in the same release. Gaps between the systems and
+FHIR, and between the systems and their documentation, are listed in
+[`input/pagecontent/known-issues.md`](input/pagecontent/known-issues.md).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `sushi-config.yaml` | IG metadata, pages and menu |
+| `input/fsh/` | FHIR Shorthand: aliases and rule sets, naming systems, code systems, extensions, profiles, examples, CapabilityStatements |
+| `input/pagecontent/` | Narrative pages (Markdown) |
+| `input/images/` | Architecture diagram (SVG) |
+| `.github/workflows/` | `test.yml` builds every pull request. `publish.yml` publishes `main` to GitHub Pages. |
+
+## Building locally
+
+Prerequisites: Java 17 or later, Node.js 18 or later, Ruby and Jekyll. Docker can stand in for Java, Ruby and Jekyll.
+
+```sh
+npm install -g fsh-sushi      # FHIR Shorthand compiler
+./_updatePublisher.sh         # downloads the latest IG Publisher into input-cache/
+./_genonce.sh                 # runs SUSHI and the IG Publisher
+open output/index.html
+```
+
+Without Jekyll, run the publisher in the image CI uses:
+
+```sh
+docker run --rm -v "$PWD":/ig -w /ig hl7fhir/ig-publisher-base:latest \
+  java -jar ./input-cache/publisher.jar publisher -ig .
+```
+
+To check only the FHIR Shorthand, which is much faster, run `sushi build .`. Review `output/qa.html` after a full
+build.
+
+## Conventions
+
+* Wire URIs are kept as they are sent: identifier systems under `http://isanteplus.org/openmrs/fhir2/` and
+  `http://sedish-haiti.org/fhir/`, and the OpenMRS extensions under `http://fhir.openmrs.org/ext/`. Definitions
+  owned by this guide use its canonical.
+* Examples follow one fictional patient, Marie Exemple, at Ste Anne (75101) and Sainte Claire d'Assise (54111),
+  and reference each other consistently. Do not use real people's names or identifiers.
+* Never put credentials in examples or pages.
+
+## Licence
+
+CC-BY-SA-4.0. See [LICENSE.md](LICENSE.md).
