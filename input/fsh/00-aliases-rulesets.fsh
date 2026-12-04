@@ -56,9 +56,10 @@ RuleSet: SiteTagged
 
 RuleSet: PatientRef(path)
 * {path} 1..1 MS
-* {path} only Reference(SEDISHPatient)
+* {path} only Reference(SEDISHPatient or SHRPatientStub)
 * {path}.reference 1..1 MS
 * {path} ^short = "Patient/{OpenMRS person uuid}: the site-local patient, never the golden record"
+* {path} ^comment = "The same reference resolves to a full SEDISH Patient where the pipeline sends it, and to an SHR Patient stub once stored in the SHR."
 
 RuleSet: OpenMRSConceptCode(path)
 * {path} 1..1 MS

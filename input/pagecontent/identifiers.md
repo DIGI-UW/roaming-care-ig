@@ -20,8 +20,10 @@ send and match on today. They are not resolvable URLs. Change one only together 
 
 On the EMR, an OpenMRS identifier type is sent only if it has a row in `fhir_patient_identifier_system`.
 mpi-client drops identifiers without a system. The custom fhir2 build seeds rows for iSantePlus ID, Code
-National, Code ST and Biometrics National Reference Code. Without them OpenCR rejects the patient with "no
-identifier for internalid".
+National, Code ST and Biometrics National Reference Code. Without them, the patient still reaches OpenCR, but
+with only its source key, which leaves OpenCR nothing but demographics to match on. OpenCR rejects a patient only
+when none of its identifiers is in an `internalid` system, which for an EMR means `registration.msppCode` is
+blank.
 
 ### Tags
 
@@ -31,7 +33,7 @@ identifier for internalid".
 | [`http://sedish-haiti.org/fhir/source`](CodeSystem-sedish-source.html) | `consolidated-pipeline` | Pipeline loader | Written by the pipeline. Reconciliation retracts only these. |
 | [`http://openclientregistry.org/fhir/clientid`](CodeSystem-opencr-clientid.html) | OpenHIM client id | OpenCR; the router when enriching | Which client wrote the source record. The router uses it to tell an EMR's record from its own. |
 | [`http://openclientregistry.org/fhir/cruid`](CodeSystem-opencr-cruid.html) | golden record id | OpenCR built from client-registry-fork `develop` | The golden record of the returned source record. |
-| none | `5c827da5-4858-4f3d-a50c-62ece001efea` | OpenCR, and the SHR on its golden stubs | Marks a golden record. Everything that detects golden records matches the code only. |
+| none | `5c827da5-4858-4f3d-a50c-62ece001efea` | OpenCR, and the SHR on its golden stubs | Marks a golden record. The SHR and xds-sender detect golden records by this code alone; the EMR's mpi-client and registry search go by link direction first (`seealso` on a golden record, `refer` on a site record). |
 | [`http://fhir.openmrs.org/ext/encounter-tag`](CodeSystem-openmrs-encounter-tag.html) | `encounter` or `visit` | Pipeline (copying OpenMRS fhir2) | Tells an OpenMRS encounter from a visit. |
 
 ### Codes
@@ -39,7 +41,8 @@ identifier for internalid".
 * **Concepts.** Observation, Condition, AllergyIntolerance, MedicationStatement and Immunization codes are
   OpenMRS concept uuids, with **no `system`**. The concept uuid is used where it exists; otherwise the code is
   `concept_id` right-padded with `A` to 36 characters, which is how CIEL-derived uuids are formed. No LOINC,
-  SNOMED CT, CIEL or UCUM coding is sent yet, because Consolidé does not carry the concept reference tables.
+  SNOMED CT or CIEL coding is sent yet, because Consolidé does not carry the concept reference tables. The only
+  UCUM coding is the `d` unit on MedicationRequest's `boundsDuration`; Observation values carry no unit.
 * **Drugs.** MedicationRequest uses the local OpenMRS `drug_id` in
   [`http://isanteplus.org/openmrs/drug`](CodeSystem-isanteplus-drug.html).
 * **Encounter types.** The OpenMRS encounter type uuid, with no system.

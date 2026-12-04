@@ -36,7 +36,7 @@ reconciliation: it fills in what the real-time path missed, and it is the SHR's 
 The two paths converge on one OpenCR source record per site-local patient. Both use the same
 `Patient.id` (the OpenMRS person uuid, which Consolidé keeps) and the same source key,
 `<MSPP site code>-<patient_id>`. When the EMR has already written a record, the router only adds what is
-missing and never replaces it.
+missing. It replaces the record only when it cannot read it first (for example on a timeout).
 
 **C. Summary at another site.** A site retrieves the cross-site summary from `/SHR/ips`. The SHR assembles it
 from OpenCR's golden record and every linked site record.

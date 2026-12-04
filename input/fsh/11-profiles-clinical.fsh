@@ -11,7 +11,7 @@ Description: "An iSantePlus site, built by the pipeline from Consolidé `locatio
 * name 1..1 MS
 * status MS
 * address MS
-* address.extension contains OpenMRSAddress named openmrsAddress 0..1
+* address.extension ^comment = "The section communale, when known, in the OpenMRS extension `http://fhir.openmrs.org/ext/address` (sub-extension `#address3`)."
 * identifier 0..0
 * partOf 0..0
 
@@ -206,19 +206,19 @@ Id: consolidated-transaction-bundle
 Title: "Consolidated pipeline transaction Bundle"
 Description: """
 What the consolidated pipeline POSTs to OpenHIM `/consolidated/fhir` (`loader/push_to_openhim.py`). Every entry
-is a plain `PUT <type>/<id>` with no `fullUrl`; references between entries are literal `Type/id`. Each cycle sends
+is a plain `PUT {type}/{id}` with no `fullUrl`; references between entries are literal `Type/id`. Each cycle sends
 pages of up to 100 changed Patients, then one bundle per patient with changed clinical data (that Patient first,
 then its changed resources), then every Location.
 
 The FHIR router ignores `Bundle.type`, `entry.fullUrl` and `entry.request`: it rebuilds each entry as `PUT
-<type>/<id>`, so a sender has to use client-assigned ids and literal references.
+{type}/{id}`, so a sender has to use client-assigned ids and literal references.
 """
 * type = #transaction
 * entry 1..* MS
-* entry.fullUrl 0..0
+* entry.fullUrl ^comment = "The pipeline sends no fullUrl, which FHIR R4 validators report as an error (see Known Issues). The examples carry one so that they validate."
 * entry.resource 1..1 MS
 * entry.resource only SEDISHPatientConsolidated or SEDISHLocation or SEDISHVisit or SEDISHEncounter or SEDISHObservation or SEDISHCondition or SEDISHAllergyIntolerance or SEDISHMedicationRequest or SEDISHMedicationStatement or SEDISHImmunization
 * entry.request 1..1 MS
 * entry.request.method = #PUT
 * entry.request.url 1..1 MS
-* entry.request.url ^short = "<resourceType>/<id>"
+* entry.request.url ^short = "{resourceType}/{id}"

@@ -27,3 +27,5 @@ Thumbs.db
 ################
 *.bak
 .idea/
+# Written to the repo root by the IG Publisher on every build #
+Requirements-fromNarrative.json

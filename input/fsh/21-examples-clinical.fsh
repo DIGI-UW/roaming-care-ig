@@ -158,24 +158,30 @@ Usage: #example
 Instance: consolidated-bundle-site-a
 InstanceOf: ConsolidatedTransactionBundle
 Title: "Pipeline bundle for Marie Exemple at Site A"
-Description: "One per-patient clinical bundle as the pipeline POSTs it to OpenHIM /consolidated/fhir: the Patient first, then the resources that changed since the last cycle."
+Description: "One per-patient clinical bundle as the pipeline POSTs it to OpenHIM /consolidated/fhir: the Patient first, then the resources that changed since the last cycle. The pipeline sends no `fullUrl`; this example adds one so that it validates."
 Usage: #example
 * type = #transaction
 * entry[0].resource = patient-consolidated-site-a
 * entry[0].request.method = #PUT
 * entry[0].request.url = "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
+* entry[0].fullUrl = "https://openhimcore.example.org/consolidated/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
 * entry[1].resource = encounter-site-a
 * entry[1].request.method = #PUT
 * entry[1].request.url = "Encounter/084c3a13-8572-45ad-8f95-88c409059687"
+* entry[1].fullUrl = "https://openhimcore.example.org/consolidated/fhir/Encounter/084c3a13-8572-45ad-8f95-88c409059687"
 * entry[2].resource = visit-site-a
 * entry[2].request.method = #PUT
 * entry[2].request.url = "Encounter/026fd525-f798-4521-8ba1-15bc25699b77"
+* entry[2].fullUrl = "https://openhimcore.example.org/consolidated/fhir/Encounter/026fd525-f798-4521-8ba1-15bc25699b77"
 * entry[3].resource = observation-weight-site-a
 * entry[3].request.method = #PUT
 * entry[3].request.url = "Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"
+* entry[3].fullUrl = "https://openhimcore.example.org/consolidated/fhir/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"
 * entry[4].resource = allergy-site-a
 * entry[4].request.method = #PUT
 * entry[4].request.url = "AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3"
+* entry[4].fullUrl = "https://openhimcore.example.org/consolidated/fhir/AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3"
 * entry[5].resource = condition-site-a
 * entry[5].request.method = #PUT
 * entry[5].request.url = "Condition/cond-8979cc0077452047892132bcee656af0"
+* entry[5].fullUrl = "https://openhimcore.example.org/consolidated/fhir/Condition/cond-8979cc0077452047892132bcee656af0"
