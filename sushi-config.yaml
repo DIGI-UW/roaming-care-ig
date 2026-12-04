@@ -78,15 +78,4 @@ pages:
   translationinfo.md:
     title: About the Translation
 
-menu:
-  Home: index.html
-  Background: background.html
-  Architecture: architecture.html
-  Workflows: workflows.html
-  Transactions: api.html
-  Identifiers: identifiers.html
-  Configuration: configuration.html
-  Artifacts: artifacts.html
-  Security: security.html
-  Known Issues: known-issues.html
-  Downloads: downloads.html
+# The menu is input/includes/menu.xml: one file with English and French labels.

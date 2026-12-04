@@ -1,0 +1,12 @@
+{
+  "name": "sedish.roamingcare.template",
+  "version": "1.0.0",
+  "type": "fhir.template",
+  "license": "CC0-1.0",
+  "description": "SEDISH Roaming Care IG: the colours of fhir.base.template's cqf.css, and a compact language switch in the header, on top of fhir2.base.template",
+  "author": "https://github.com/DIGI-UW",
+  "base": "fhir2.base.template",
+  "dependencies": {
+    "fhir2.base.template": "current"
+  }
+}
