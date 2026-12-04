@@ -1,4 +1,4 @@
-### Patient identifier systems
+### Patient identifier systems {#patient-identifier-systems}
 
 The `http://isanteplus.org/openmrs/fhir2/...` URIs below are what the EMRs, the pipeline, OpenCR and the SHR
 send and match on today. They are not resolvable URLs. Change one only together with all of these:
@@ -25,7 +25,7 @@ with only its source key, which leaves OpenCR nothing but demographics to match 
 when none of its identifiers is in an `internalid` system, which for an EMR means `registration.msppCode` is
 blank.
 
-### Tags
+### Tags {#tags}
 
 | Tag system | Code | Set by | Meaning |
 |---|---|---|---|
@@ -36,7 +36,7 @@ blank.
 | none | `5c827da5-4858-4f3d-a50c-62ece001efea` | OpenCR, and the SHR on its golden stubs | Marks a golden record. The SHR and xds-sender detect golden records by this code alone; the EMR's mpi-client and registry search go by link direction first (`seealso` on a golden record, `refer` on a site record). |
 | [`http://fhir.openmrs.org/ext/encounter-tag`](CodeSystem-openmrs-encounter-tag.html) | `encounter` or `visit` | Pipeline (copying OpenMRS fhir2) | Tells an OpenMRS encounter from a visit. |
 
-### Codes
+### Codes {#codes}
 
 * **Concepts.** Observation, Condition, AllergyIntolerance, MedicationStatement and Immunization codes are
   OpenMRS concept uuids, with **no `system`**. The concept uuid is used where it exists; otherwise the code is
@@ -47,7 +47,7 @@ blank.
   [`http://isanteplus.org/openmrs/drug`](CodeSystem-isanteplus-drug.html).
 * **Encounter types.** The OpenMRS encounter type uuid, with no system.
 
-### Ids and references
+### Ids and references {#ids-and-references}
 
 | Resource | id |
 |---|---|

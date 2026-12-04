@@ -1,0 +1,31 @@
+
+# CodeSystem.name
+#: CodeSystem.name
+msgid "CruidTagCodeSystem"
+msgstr "CruidTagCodeSystem"
+
+# CodeSystem.title
+#: CodeSystem.title
+msgid "OpenCR CRUID tag"
+msgstr "Étiquette CRUID OpenCR"
+
+# CodeSystem.publisher
+#: CodeSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# CodeSystem.description
+#: CodeSystem.description
+msgid "Tag OpenCR adds to the Patient it returns from a write (never to the stored record). The code is the id of the golden record (the CRUID). The code system has no fixed codes."
+msgstr "Étiquette qu'OpenCR ajoute au Patient qu'il renvoie après une écriture (jamais au dossier stocké). Le code est l'id du dossier maître (golden record), c'est-à-dire le CRUID. Le système de codes n'a pas de codes fixes."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+

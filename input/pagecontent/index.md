@@ -1,4 +1,9 @@
-### Purpose
+When a patient in Haiti is registered at one clinic and later goes to another, the second clinic should be able to
+recognise them and see their earlier care. This guide explains how the clinics' iSantePlus records systems and
+SEDISH, the national health information exchange, make that happen, so that developers can build and maintain the
+systems that take part.
+
+### Purpose {#purpose}
 
 Roaming care lets a patient registered at one iSantePlus site in Haiti be recognised, and their history seen, at
 another site. SEDISH, the Haitian health information exchange, does this with an OpenHIM interoperability layer,
@@ -16,7 +21,7 @@ Each profile, CapabilityStatement and example was read from the code and deploym
 [Sources](#sources). Where a system departs from FHIR or from its own documentation, the gap is listed in
 [Known Issues](known-issues.html) rather than hidden in the profiles.
 
-### Two complementary paths
+### Two complementary paths {#two-complementary-paths}
 
 <img src="architecture.svg" alt="SEDISH roaming-care architecture: the real-time identity path and the scheduled consolidated path" style="width:100%;max-width:1010px"/>
 
@@ -41,7 +46,7 @@ missing. It replaces the record only when it cannot read it first (for example o
 **C. Summary at another site.** A site retrieves the cross-site summary from `/SHR/ips`. The SHR assembles it
 from OpenCR's golden record and every linked site record.
 
-### Scope
+### Scope {#scope}
 
 | In scope | Out of scope |
 |---|---|
@@ -50,7 +55,7 @@ from OpenCR's golden record and every linked site record.
 | The OpenHIM channels, clients and authentication these use | Lab exchange with OpenELIS / LNSP (HL7 v2, XDS.b) |
 | The consolidated summary served at `/SHR/ips` | The national biometric deduplication service (JSON); only its output, the fpnid identifier, is in scope |
 
-### Status
+### Status {#status}
 
 This is a draft (0.1.0). It describes the stack as
 [charess-org/sedish PR #10](https://github.com/charess-org/sedish/pull/10) (`hie` at `08dec62`) deploys it. Each
@@ -67,8 +72,16 @@ image PR 10 pulls was checked against the commit it was built from, and the guid
 OpenCR's upstream, DIGI-UW/client-registry, has since merged most of the fork (its PR 18). PR 10 does not deploy
 it. When PR 10 moves to another image, or one of these images is rebuilt, update this guide in the same change.
 
-### Sources
+### Sources {#sources}
 
 Every profile description names the file whose output it describes (for example
 `models/fhir/patient.sql` in the pipeline, or `FhirMpiClientServiceImpl` in mpi-client). The
 [Known Issues](known-issues.html) page cites the code on both sides of each gap.
+
+### Feedback and contributing {#feedback}
+
+Report errors, gaps or questions as issues on [DIGI-UW/roaming-care-ig](https://github.com/DIGI-UW/roaming-care-ig/issues),
+or propose a change as a pull request. Questions about the SEDISH deployment itself belong with
+[charess-org/sedish](https://github.com/charess-org/sedish). For general FHIR questions, the community is on
+[chat.fhir.org](https://chat.fhir.org). Other implementation guides are listed in the
+[FHIR IG registry](https://fhir.org/guides/registry).

@@ -3,7 +3,7 @@ The full deployment configuration lives in
 This page lists only the settings that determine what goes over the wire as this guide describes it. Secrets are
 not shown.
 
-### Each iSantePlus EMR
+### Each iSantePlus EMR {#each-isanteplus-emr}
 
 Set under Administration → Advanced Settings (global properties), except where noted.
 
@@ -25,7 +25,7 @@ Set under Administration → Advanced Settings (global properties), except where
 
 `mpi-client.endpoint.match.addr` is set on some instances, but no code reads it.
 
-### HIE host
+### HIE host {#hie-host}
 
 | Setting | Default | Must agree with |
 |---|---|---|
@@ -39,7 +39,7 @@ Set under Administration → Advanced Settings (global properties), except where
 | SHR `config.json` `mpiLinkOnly` | `true` | Makes the SHR store Patient stubs only |
 | OpenCR `matching.boostMode` | `replace` | The thresholds in `decisionRules.json` assume it |
 
-### OpenCR decision rules
+### OpenCR decision rules {#opencr-decision-rules}
 
 All rules are deterministic. A record is a potential match at 3 of 4 matching fields and auto-links at 4,
 except rule 1, which auto-links on its own.

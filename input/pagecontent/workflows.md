@@ -1,7 +1,7 @@
 The examples on this page follow one fictional patient, Marie Exemple. She is registered at Ste Anne (MSPP
 75101, OpenMRS `patient_id` 1234) and later at Sainte Claire d'Assise (MSPP 54111, `patient_id` 5678).
 
-### 1. First registration (site A)
+### 1. First registration (site A) {#1-first-registration-site-a}
 
 1. The clerk registers the patient on the iSantePlus registration page. The registration module creates the
    patient with the Haitian address, then the registration encounter and its observations.
@@ -20,9 +20,9 @@ The examples on this page follow one fictional patient, Marie Exemple. She is re
 The EMR exports in a thread after commit. So a page that resolves the golden id immediately after saving can
 run before OpenCR has answered.
 
-### 2. The patient arrives at site B
+### 2. The patient arrives at site B {#2-the-patient-arrives-at-site-b}
 
-1. On *Find patient*, the clerk types at least two characters and clicks the national registry search.
+1. On *Rechercher dossier de patient* (Find patient), the clerk types at least two characters and clicks the national registry search.
 2. The EMR server queries OpenCR through OpenHIM as `isanteplus-54111`:
    * `GET /CR/fhir/Patient?_format=json&identifier={text}` when the text contains a digit and no space;
    * otherwise `GET /CR/fhir/Patient?_format=json&name:contains={word}`, repeated for each word.
@@ -30,7 +30,7 @@ run before OpenCR has answered.
    * iSantePlus ID, Code National, Code ST, Code PC, biometric national code and source key;
    * the site, taken from the record's `mspp-site` tag. Only the pipeline adds that tag, and the EMR's next PUT
      removes it again (see [Known Issues](known-issues.html)), so the site is often blank.
-4. **Créer un dossier local** sends `GET /CR/fhir/Patient/{id}`. It then fetches the record's golden record and
+4. **Créer le dossier local** sends `GET /CR/fhir/Patient/{id}`. It then fetches the record's golden record and
    siblings with `GET /CR/fhir/Patient?_id={golden}&_include=Patient:link`
    ([example reply](Bundle-opencr-golden-search.html)). It looks for a local match in this order:
    1. a source key with this site's MSPP prefix;
@@ -47,7 +47,7 @@ run before OpenCR has answered.
 No clinical data is copied into site B's database. Only the identity typed or confirmed by the clerk, and the
 ECID, are written locally.
 
-### 3. The scheduled path catches up
+### 3. The scheduled path catches up {#3-the-scheduled-path-catches-up}
 
 1. Site A's sync job copies Marie Exemple's rows to Consolidé.
 2. The pipeline builds [her Patient](Bundle-consolidated-bundle-steanne.html) (same id, same source key, plus
@@ -64,7 +64,7 @@ ECID, are written locally.
 If the EMR's PUT failed at registration, this path still creates the OpenCR source record. It is created under
 the same id and source key, so a later EMR PUT updates it rather than duplicating it.
 
-### 4. Viewing the summary at site B
+### 4. Viewing the summary at site B {#4-viewing-the-summary-at-site-b}
 
 On the patient's page, **Continuité des Soins → Importer** fetches the consolidated summary through
 `/SHR/ips`. What runs today depends on the installed modules (see [Known Issues](known-issues.html)):

@@ -1,0 +1,41 @@
+
+# CapabilityStatement.name
+#: CapabilityStatement.name
+msgid "SharedHealthRecord"
+msgstr "SharedHealthRecord"
+
+# CapabilityStatement.title
+#: CapabilityStatement.title
+msgid "Shared Health Record"
+msgstr "Dossier de santé partagé (SHR)"
+
+# CapabilityStatement.publisher
+#: CapabilityStatement.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# CapabilityStatement.description
+#: CapabilityStatement.description
+msgid "The SHR mediator (DIGI-UW/shared-health-record, develop) in front of HAPI FHIR 7.0.3, behind the OpenHIM channel `^/SHR/fhir.*$`. Runs with mpiLinkOnly: Patients are reduced to SHR Patient stubs linked to their golden record; clinical resources are stored unchanged and keep their site-local subject. The consolidated summary at `/SHR/ips` is described in Transactions and Endpoints."
+msgstr "Le médiateur SHR (DIGI-UW/shared-health-record, develop) devant HAPI FHIR 7.0.3, derrière le canal OpenHIM `^/SHR/fhir.*$`. Fonctionne avec mpiLinkOnly : les Patients sont réduits à des Patients SHR minimaux (stubs) liés à leur dossier maître (golden record) ; les ressources cliniques sont stockées sans modification et conservent leur sujet local au site. Le résumé consolidé à `/SHR/ips` est décrit dans Transactions et points de terminaison."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# CapabilityStatement.implementation.description
+#: CapabilityStatement.implementation.description
+msgid "SHR mediator, image itechuw/shared-health-record:develop (shared-health-record develop at 127f58a), with HAPI FHIR 7.0.3"
+msgstr "Médiateur SHR, image itechuw/shared-health-record:develop (shared-health-record develop à 127f58a), avec HAPI FHIR 7.0.3"
+
+# CapabilityStatement.rest.documentation
+#: CapabilityStatement.rest.documentation
+msgid "POST [base] with a Bundle: each Patient is looked up in OpenCR identifier by identifier, given a refer link to its golden record and stripped to a stub; a stub for each golden record is added; the bundle is then stored in HAPI as-is. HAPI allows client-assigned ids, enforces referential integrity on write and auto-creates placeholder targets for references it cannot resolve."
+msgstr "POST [base] avec un Bundle : chaque Patient est recherché dans OpenCR identifiant par identifiant, reçoit un lien refer vers son dossier maître et est réduit à un stub ; un stub est ajouté pour chaque dossier maître ; le bundle est ensuite stocké tel quel dans HAPI. HAPI autorise les id attribués par le client, impose l'intégrité référentielle à l'écriture et crée automatiquement des cibles de substitution pour les références qu'il ne peut pas résoudre."
+

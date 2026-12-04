@@ -1,0 +1,31 @@
+
+# Coding.display
+#: Coding.display
+msgid "Golden Record"
+msgstr "Golden Record"
+
+# Coding.display
+#: Coding.display
+msgid "Ste Anne"
+msgstr "Ste Anne"
+
+# Address.city
+#: Address.city
+msgid "Jacmel"
+msgstr "Jacmel"
+
+# Address.state
+#: Address.state
+msgid "Sud-Est"
+msgstr "Sud-Est"
+
+# HumanName.family
+#: HumanName.family
+msgid "Exemple"
+msgstr "Exemple"
+
+# HumanName.given
+#: HumanName.given
+msgid "Marie"
+msgstr "Marie"
+

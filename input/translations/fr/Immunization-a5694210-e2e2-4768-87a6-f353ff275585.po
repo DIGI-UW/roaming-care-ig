@@ -1,0 +1,11 @@
+
+# Coding.display
+#: Coding.display
+msgid "BCG vaccine"
+msgstr "BCG vaccine"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "BCG vaccine"
+msgstr "BCG vaccine"
+

@@ -1,0 +1,91 @@
+
+# A natural language name identifying the structure definition. This name should be usable as an identifier for the module by machine processing applications such as code generation.
+#: StructureDefinition.name
+msgid "SHRPatientStub"
+msgstr "SHRPatientStub"
+
+# A short, descriptive, user-friendly title for the structure definition.
+#: StructureDefinition.title
+msgid "SHR Patient stub"
+msgstr "Patient stub du SHR"
+
+# The name of the organization or individual responsible for the release and ongoing maintenance of the structure definition.
+#: StructureDefinition.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# The name of an individual to contact.
+#: StructureDefinition.contact.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# A name for the specification that is being mapped to.
+#: StructureDefinition.mapping.rim/name
+msgid "RIM Mapping"
+msgstr "RIM Mapping"
+
+# A name for the specification that is being mapped to.
+#: StructureDefinition.mapping.cda/name
+msgid "CDA (R2)"
+msgstr "CDA (R2)"
+
+# A name for the specification that is being mapped to.
+#: StructureDefinition.mapping.w5/name
+msgid "FiveWs Pattern Mapping"
+msgstr "FiveWs Pattern Mapping"
+
+# A name for the specification that is being mapped to.
+#: StructureDefinition.mapping.v2/name
+msgid "HL7 v2 Mapping"
+msgstr "HL7 v2 Mapping"
+
+# A name for the specification that is being mapped to.
+#: StructureDefinition.mapping.loinc/name
+msgid "LOINC code for the element"
+msgstr "Code LOINC de l'élément"
+
+# Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
+#: StructureDefinition.element.Patient.extension/comment
+msgid "Stripped by the SHR (mpiLinkOnly), so never stored."
+msgstr "Supprimé par le SHR (mpiLinkOnly), donc jamais stocké."
+
+# Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
+#: StructureDefinition.element.Patient.name/comment
+msgid "Stripped by the SHR (mpiLinkOnly), so never stored."
+msgstr "Supprimé par le SHR (mpiLinkOnly), donc jamais stocké."
+
+# Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
+#: StructureDefinition.element.Patient.telecom/comment
+msgid "Stripped by the SHR (mpiLinkOnly), so never stored."
+msgstr "Supprimé par le SHR (mpiLinkOnly), donc jamais stocké."
+
+# Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
+#: StructureDefinition.element.Patient.gender/comment
+msgid "Stripped by the SHR (mpiLinkOnly), so never stored."
+msgstr "Supprimé par le SHR (mpiLinkOnly), donc jamais stocké."
+
+# Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
+#: StructureDefinition.element.Patient.birthDate/comment
+msgid "Stripped by the SHR (mpiLinkOnly), so never stored."
+msgstr "Supprimé par le SHR (mpiLinkOnly), donc jamais stocké."
+
+# Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
+#: StructureDefinition.element.Patient.deceased[x]/comment
+msgid "Stripped by the SHR (mpiLinkOnly), so never stored."
+msgstr "Supprimé par le SHR (mpiLinkOnly), donc jamais stocké."
+
+# Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
+#: StructureDefinition.element.Patient.address/comment
+msgid "Stripped by the SHR (mpiLinkOnly), so never stored."
+msgstr "Supprimé par le SHR (mpiLinkOnly), donc jamais stocké."
+
+# Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
+#: StructureDefinition.element.Patient.contact/comment
+msgid "Stripped by the SHR (mpiLinkOnly), so never stored."
+msgstr "Supprimé par le SHR (mpiLinkOnly), donc jamais stocké."
+
+# A concise description of what this element means (e.g. for use in autogenerated summaries).
+#: StructureDefinition.element.Patient.link.other/short
+msgid "Patient/{golden record id (CRUID)}"
+msgstr "Patient/{id du dossier maître (CRUID)}"
+

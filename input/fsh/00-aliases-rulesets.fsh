@@ -64,7 +64,7 @@ RuleSet: PatientRef(path)
 RuleSet: OpenMRSConceptCode(path)
 * {path} 1..1 MS
 * {path}.coding 1..* MS
-* {path}.coding.system 0..0
+* {path}.coding.system ^comment = "Not sent today: the code is an OpenMRS uuid with no system (see Known Issues)."
 * {path}.coding.code 1..1 MS
 * {path}.coding.code ^short = "OpenMRS concept uuid (or concept_id right-padded with A to 36 characters)"
 * {path}.coding.display MS

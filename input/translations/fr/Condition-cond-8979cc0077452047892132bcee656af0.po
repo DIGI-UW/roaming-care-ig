@@ -1,0 +1,11 @@
+
+# Coding.display
+#: Coding.display
+msgid "Tuberculosis"
+msgstr "Tuberculosis"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Tuberculosis"
+msgstr "Tuberculosis"
+

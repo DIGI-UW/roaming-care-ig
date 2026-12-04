@@ -1,0 +1,31 @@
+
+# NamingSystem.name
+#: NamingSystem.name
+msgid "CodeST"
+msgstr "CodeST"
+
+# NamingSystem.publisher
+#: NamingSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# NamingSystem.description
+#: NamingSystem.description
+msgid "The Code ST OpenMRS identifier type (uuid `d059f6d0-9e42-4760-8de1-8316b48bc5f1`)."
+msgstr "Le type d'identifiant OpenMRS Code ST (uuid `d059f6d0-9e42-4760-8de1-8316b48bc5f1`)."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# NamingSystem.uniqueId.value
+#: NamingSystem.uniqueId.value
+msgid "http://isanteplus.org/openmrs/fhir2/6-code-st"
+msgstr "http://isanteplus.org/openmrs/fhir2/6-code-st"
+

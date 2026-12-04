@@ -1,0 +1,31 @@
+
+# NamingSystem.name
+#: NamingSystem.name
+msgid "ISantePlusID"
+msgstr "ISantePlusID"
+
+# NamingSystem.publisher
+#: NamingSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# NamingSystem.description
+#: NamingSystem.description
+msgid "The iSantePlus ID OpenMRS identifier type (uuid `05a29f94-c0ed-11e2-94be-8c13b969e334`). Issued per site, so the same value can belong to different people at different sites. Not unique across SEDISH."
+msgstr "Le type d'identifiant OpenMRS iSantePlus ID (uuid `05a29f94-c0ed-11e2-94be-8c13b969e334`). Attribué par site : la même valeur peut donc appartenir à des personnes différentes sur des sites différents. Non unique dans SEDISH."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# NamingSystem.uniqueId.value
+#: NamingSystem.uniqueId.value
+msgid "http://isanteplus.org/openmrs/fhir2/3-isanteplus-id"
+msgstr "http://isanteplus.org/openmrs/fhir2/3-isanteplus-id"
+

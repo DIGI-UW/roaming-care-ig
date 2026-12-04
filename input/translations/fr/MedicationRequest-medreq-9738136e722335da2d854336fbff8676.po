@@ -1,0 +1,11 @@
+
+# Dosage.text
+#: Dosage.text
+msgid "1 comprimé par jour"
+msgstr "1 comprimé par jour"
+
+# Quantity.unit
+#: Quantity.unit
+msgid "d"
+msgstr "d"
+

@@ -1,0 +1,51 @@
+
+# CodeSystem.name
+#: CodeSystem.name
+msgid "OpenMRSEncounterTagCodeSystem"
+msgstr "OpenMRSEncounterTagCodeSystem"
+
+# CodeSystem.title
+#: CodeSystem.title
+msgid "OpenMRS encounter tag"
+msgstr "Étiquette de rencontre OpenMRS"
+
+# CodeSystem.publisher
+#: CodeSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# CodeSystem.description
+#: CodeSystem.description
+msgid "The tag OpenMRS fhir2 puts on an Encounter to tell an OpenMRS encounter from an OpenMRS visit, both of which it maps to FHIR Encounter. The pipeline copies it."
+msgstr "L'étiquette qu'OpenMRS fhir2 place sur une Encounter pour distinguer une rencontre OpenMRS d'une visite OpenMRS, qu'il convertit toutes deux en Encounter FHIR. Le pipeline la recopie."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# CodeSystem.concept.display
+#: CodeSystem.concept.display
+msgid "Encounter"
+msgstr "Rencontre"
+
+# CodeSystem.concept.definition
+#: CodeSystem.concept.definition
+msgid "An OpenMRS encounter."
+msgstr "Une rencontre OpenMRS."
+
+# CodeSystem.concept.display
+#: CodeSystem.concept.display
+msgid "Visit"
+msgstr "Visite"
+
+# CodeSystem.concept.definition
+#: CodeSystem.concept.definition
+msgid "An OpenMRS visit. Encounters point to it through Encounter.partOf."
+msgstr "Une visite OpenMRS. Les rencontres y renvoient par Encounter.partOf."
+

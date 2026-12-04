@@ -29,3 +29,6 @@ Thumbs.db
 .idea/
 # Written to the repo root by the IG Publisher on every build #
 Requirements-fromNarrative.json
+
+# Translation files the IG Publisher regenerates on every build; edited copies live in input/translations #
+/translations

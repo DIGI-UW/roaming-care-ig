@@ -1,0 +1,51 @@
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "SEDISH Source Key"
+msgstr "SEDISH Source Key"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "iSantePlus ID"
+msgstr "iSantePlus ID"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Code National"
+msgstr "Code National"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Biometrics National Reference Code"
+msgstr "Biometrics National Reference Code"
+
+# HumanName.family
+#: HumanName.family
+msgid "Exemple"
+msgstr "Exemple"
+
+# HumanName.given
+#: HumanName.given
+msgid "Marie"
+msgstr "Marie"
+
+# Address.city
+#: Address.city
+msgid "Port-au-Prince"
+msgstr "Port-au-Prince"
+
+# Address.state
+#: Address.state
+msgid "Ouest"
+msgstr "Ouest"
+
+# Address.country
+#: Address.country
+msgid "Haïti"
+msgstr "Haïti"
+
+# HumanName.text
+#: HumanName.text
+msgid "Josette"
+msgstr "Josette"
+

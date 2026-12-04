@@ -2,7 +2,7 @@ These are the places where a SEDISH component departs from FHIR R4, from another
 documentation. Each item cites the code. Paths are relative to the named repository at the commit given on the
 [Home](index.html) page.
 
-### FHIR conformance of what is sent
+### FHIR conformance of what is sent {#fhir-conformance-of-what-is-sent}
 
 | # | Issue | Where | Effect |
 |---|---|---|---|
@@ -14,7 +14,7 @@ documentation. Each item cites the code. Paths are relative to the named reposit
 | 6a | Transaction bundles carry no `entry.fullUrl`: the pipeline's, the router's to the SHR, and the SHR's to HAPI | sedish-fhir-pipeline `loader/push_to_openhim.py:220`; fhir-router-mediator `src/router.js:54-63` | FHIR R4 validators report each entry as an error, and relative references inside such a bundle cannot be resolved against it. HAPI accepts it. This guide's examples add a `fullUrl`. |
 | 6 | The router's reply is not a conformant `transaction-response`: one entry per Patient plus one for the SHR | fhir-router-mediator `src/router.js:180-189` | Clients cannot match reply entries to request entries. |
 
-### Identity
+### Identity {#identity}
 
 | # | Issue | Where | Effect |
 |---|---|---|---|
@@ -30,7 +30,7 @@ documentation. Each item cites the code. Paths are relative to the named reposit
 | 13b | mpi-client skips an export while one for the same patient is still running | mpi-client `aop/PatientUpdateWorker.java:74-78` | The registration encounter's PUT, which carries the birthplace and contacts, can be lost. |
 | 13c | The router sends a full PUT when its GET of the existing record fails (timeout, 5xx, 401) | fhir-router-mediator `src/router.js:115-145` | An EMR-written record can be replaced by the pipeline's version. |
 
-### Consolidated path
+### Consolidated path {#consolidated-path}
 
 | # | Issue | Where | Effect |
 |---|---|---|---|
@@ -42,7 +42,7 @@ documentation. Each item cites the code. Paths are relative to the named reposit
 | 19 | The router sends Patients to the SHR with their full demographics, which the SHR then strips | fhir-router-mediator `src/router.js:165`; shared-health-record `src/routes/fhir.ts:342` | Demographics cross the `/SHR/fhir` channel even though the SHR does not keep them. |
 | 20 | The site-to-Consolidé sync programs are not in any repository this guide was built from | charess-org/isalteplus-consolidated `ARCHITECTURE_REFERENCE.md:25` | Sync timing and failure handling are as documented, not as verified. **Needs access** to the CHARESS Facility-Server and Central-Server code. |
 
-### Summary retrieval
+### Summary retrieval {#summary-retrieval}
 
 | # | Issue | Where | Effect |
 |---|---|---|---|
@@ -53,7 +53,7 @@ documentation. Each item cites the code. Paths are relative to the named reposit
 
 | 24a | The SHR links a Patient to the golden record found by the first of its identifiers that finds one, trying them in the order sent. The pipeline sends site identifiers (iSantePlus ID first) before the source key | shared-health-record `src/routes/fhir.ts:63-91`; sedish-fhir-pipeline `models/fhir/patient.sql:65-135` | An iSantePlus ID that belongs to different people at two sites can link the stub to the wrong person's golden record, and the summary then merges two people (inferred from code, not run). |
 
-### OpenHIM and security
+### OpenHIM and security {#openhim-and-security}
 
 | # | Issue | Where | Effect |
 |---|---|---|---|
@@ -62,7 +62,7 @@ documentation. Each item cites the code. Paths are relative to the named reposit
 | 27 | The EMRs answer `GET /openmrs/ws/rest/v1/systemsetting` without authentication, including `mpi-client.security.authtoken` | PR 10 `CONFIGURATION.md:367-370` (checked 2026-11-19) | OpenHIM client passwords are readable by anyone who can reach port 8080. Rotate after fixing. |
 | 28 | mpi-client logs every global property value at INFO, including the password | mpi-client `MpiClientConfiguration.java:117` | Secrets in the EMR logs. |
 
-### Documentation that disagrees with the code
+### Documentation that disagrees with the code {#documentation-that-disagrees-with-the-code}
 
 | # | Document says | Code does |
 |---|---|---|

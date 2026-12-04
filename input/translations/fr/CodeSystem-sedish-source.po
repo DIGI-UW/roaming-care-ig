@@ -1,0 +1,41 @@
+
+# CodeSystem.name
+#: CodeSystem.name
+msgid "SourceTagCodeSystem"
+msgstr "SourceTagCodeSystem"
+
+# CodeSystem.title
+#: CodeSystem.title
+msgid "SEDISH record source"
+msgstr "Source des enregistrements SEDISH"
+
+# CodeSystem.publisher
+#: CodeSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# CodeSystem.description
+#: CodeSystem.description
+msgid "Tags the consolidated pipeline adds to every resource it sends, so its records can be found again (for example by reconciliation, which retracts what the source no longer produces)."
+msgstr "Étiquettes que le pipeline consolidé ajoute à chaque ressource qu'il envoie, afin que ses enregistrements puissent être retrouvés (par exemple par la réconciliation, qui retire ce que la source ne produit plus)."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# CodeSystem.concept.display
+#: CodeSystem.concept.display
+msgid "Consolidated pipeline"
+msgstr "Pipeline consolidé"
+
+# CodeSystem.concept.definition
+#: CodeSystem.concept.definition
+msgid "Written by DIGI-UW/sedish-fhir-pipeline from the Consolidé database."
+msgstr "Écrit par DIGI-UW/sedish-fhir-pipeline à partir de la base de données Consolidé."
+

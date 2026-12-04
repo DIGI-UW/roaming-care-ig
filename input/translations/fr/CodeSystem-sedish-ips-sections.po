@@ -1,0 +1,46 @@
+
+# CodeSystem.name
+#: CodeSystem.name
+msgid "IpsSectionsCodeSystem"
+msgstr "IpsSectionsCodeSystem"
+
+# CodeSystem.title
+#: CodeSystem.title
+msgid "SEDISH IPS local sections"
+msgstr "Sections IPS locales de SEDISH"
+
+# CodeSystem.publisher
+#: CodeSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# CodeSystem.description
+#: CodeSystem.description
+msgid "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code (`shared-health-record` `src/workflows/ipsWorkflows.ts`)."
+msgstr "Codes de section que le SHR utilise dans le résumé du patient consolidé lorsqu'il n'existe pas de code de section LOINC (`shared-health-record` `src/workflows/ipsWorkflows.ts`)."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# CodeSystem.concept.display
+#: CodeSystem.concept.display
+msgid "Patient Records"
+msgstr "Dossiers du patient"
+
+# CodeSystem.concept.display
+#: CodeSystem.concept.display
+msgid "Service Requests"
+msgstr "Demandes de service"
+
+# CodeSystem.concept.display
+#: CodeSystem.concept.display
+msgid "Observations"
+msgstr "Observations"
+

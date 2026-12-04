@@ -1,0 +1,11 @@
+
+# Coding.display
+#: Coding.display
+msgid "Visit"
+msgstr "Visit"
+
+# Reference.display
+#: Reference.display
+msgid "Ste Anne"
+msgstr "Ste Anne"
+

@@ -1,0 +1,31 @@
+
+# NamingSystem.name
+#: NamingSystem.name
+msgid "CodePC"
+msgstr "CodePC"
+
+# NamingSystem.publisher
+#: NamingSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# NamingSystem.description
+#: NamingSystem.description
+msgid "The Code PC OpenMRS identifier type. Unlike the other site identifier systems, no fhir2 migration seeds it on the EMR: it is sent only where the `fhir_patient_identifier_system` row was added by hand."
+msgstr "Le type d'identifiant OpenMRS Code PC. Contrairement aux autres systèmes d'identifiants de site, aucune migration fhir2 ne l'initialise sur le DME : il n'est envoyé que là où la ligne `fhir_patient_identifier_system` a été ajoutée manuellement."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# NamingSystem.uniqueId.value
+#: NamingSystem.uniqueId.value
+msgid "http://isanteplus.org/openmrs/fhir2/9-code-pc"
+msgstr "http://isanteplus.org/openmrs/fhir2/9-code-pc"
+

@@ -1,0 +1,66 @@
+
+# CapabilityStatement.name
+#: CapabilityStatement.name
+msgid "ISantePlusEMR"
+msgstr "ISantePlusEMR"
+
+# CapabilityStatement.title
+#: CapabilityStatement.title
+msgid "iSantePlus EMR (registry client)"
+msgstr "DME iSantePlus (client du registre)"
+
+# CapabilityStatement.publisher
+#: CapabilityStatement.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# CapabilityStatement.description
+#: CapabilityStatement.description
+msgid "What an iSantePlus EMR does against OpenHIM `/CR/fhir` through its mpi-client and the iSantePlus registry search. All calls use HTTP Basic auth with the site's OpenHIM client (`mpi-client.msg.sendingApplication` / `mpi-client.security.authtoken`). The summary fetch from `/SHR/ips` is not a FHIR RESTful interaction; see Transactions and Endpoints."
+msgstr "Ce qu'un DME iSantePlus fait auprès d'OpenHIM `/CR/fhir` par son mpi-client et la recherche dans le registre d'iSantePlus. Tous les appels utilisent l'authentification HTTP Basic avec le client OpenHIM du site (`mpi-client.msg.sendingApplication` / `mpi-client.security.authtoken`). La récupération du résumé depuis `/SHR/ips` n'est pas une interaction FHIR RESTful ; voir Transactions et points de terminaison."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# CapabilityStatement.rest.documentation
+#: CapabilityStatement.rest.documentation
+msgid "Base: https://openhimcore.{domain}/CR/fhir (mpi-client.endpoint.pix.addr for writes, mpi-client.endpoint.pdq.addr for searches, mpi-client.endpoint.cr.addr for the registry search's reads)."
+msgstr "Base : https://openhimcore.{domain}/CR/fhir (mpi-client.endpoint.pix.addr pour les écritures, mpi-client.endpoint.pdq.addr pour les recherches, mpi-client.endpoint.cr.addr pour les lectures de la recherche dans le registre)."
+
+# CapabilityStatement.rest.security.description
+#: CapabilityStatement.rest.security.description
+msgid "HTTP Basic, OpenHIM client isanteplus-{MSPP code}."
+msgstr "HTTP Basic, client OpenHIM isanteplus-{MSPP code}."
+
+# CapabilityStatement.rest.resource.documentation
+#: CapabilityStatement.rest.resource.documentation
+msgid "PUT Patient/{OpenMRS uuid} after commit, in a background thread, on every patient save and every encounter save with observations. Not retried on failure. The golden id is read from the reply (CRUID tag or refer link) or, failing that, by re-checking the stored ECID and then searching on the source key, and stored as the ECID identifier. An export is skipped while one for the same patient is still running."
+msgstr "PUT Patient/{OpenMRS uuid} après le commit, dans un thread d'arrière-plan, à chaque enregistrement d'un patient et à chaque enregistrement d'une rencontre avec des observations. Aucune nouvelle tentative en cas d'échec. L'identifiant SEDISH (CRUID) est lu dans la réponse (étiquette CRUID ou lien refer) ou, à défaut, en revérifiant l'ECID stocké puis en recherchant par la clé source, et il est stocké comme identifiant ECID. Un export est ignoré tant qu'un autre pour le même patient est encore en cours."
+
+# CapabilityStatement.rest.resource.searchParam.documentation
+#: CapabilityStatement.rest.resource.searchParam.documentation
+msgid "Registry search box (value only), golden-id resolution by source key (system|value)."
+msgstr "Champ de recherche du registre (valeur seule), résolution de l'identifiant SEDISH (CRUID) par clé source (system|value)."
+
+# CapabilityStatement.rest.resource.searchParam.documentation
+#: CapabilityStatement.rest.resource.searchParam.documentation
+msgid "Registry search box, with the :contains modifier, one parameter per word."
+msgstr "Champ de recherche du registre, avec le modificateur :contains, un paramètre par mot."
+
+# CapabilityStatement.rest.resource.searchParam.documentation
+#: CapabilityStatement.rest.resource.searchParam.documentation
+msgid "With _include=Patient:link, to fetch a golden record and every site record linked to it."
+msgstr "Avec _include=Patient:link, pour récupérer un dossier maître (golden record) et chaque dossier local qui lui est lié."
+
+# CapabilityStatement.rest.resource.searchParam.documentation
+#: CapabilityStatement.rest.resource.searchParam.documentation
+msgid "registrationapp similar-patient search (instance 44 only), with :contains."
+msgstr "Recherche de patients similaires de registrationapp (instance 44 uniquement), avec :contains."
+

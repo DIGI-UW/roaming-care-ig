@@ -1,0 +1,599 @@
+
+# ImplementationGuide.name
+#: ImplementationGuide.name
+msgid "SEDISHRoamingCareImplementationGuide"
+msgstr "SEDISHRoamingCareImplementationGuide"
+
+# ImplementationGuide.title
+#: ImplementationGuide.title
+msgid "SEDISH Roaming Care Implementation Guide"
+msgstr "Guide d'implémentation SEDISH Roaming Care"
+
+# ImplementationGuide.publisher
+#: ImplementationGuide.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ImplementationGuide.description
+#: ImplementationGuide.description
+msgid "How patient identity and clinical records follow a patient between iSantePlus sites in Haiti through SEDISH: the real-time registration path (EMR to OpenHIM to OpenCR, with the golden record returned at registration), the scheduled consolidated path (site sync to the Consolidé database, the SQLMesh FHIR pipeline, the FHIR router, OpenCR and the Shared Health Record), and retrieval of a cross-site patient summary at another site."
+msgstr "Comment l'identité et les dossiers cliniques d'un patient le suivent d'un site iSantePlus à l'autre en Haïti grâce à SEDISH : la voie d'enregistrement en temps réel (du DME vers OpenHIM puis OpenCR, le dossier maître (golden record) étant renvoyé à l'enregistrement), la voie consolidée planifiée (synchronisation des sites vers la base de données Consolidé, le pipeline FHIR SQLMesh, le routeur FHIR, OpenCR et le Shared Health Record), et la récupération sur un autre site d'un résumé du patient couvrant tous les sites."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haïti"
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Adult follow-up encounter at Ste Anne"
+msgstr "Rencontre de suivi adulte à Ste Anne"
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Biometrics National Reference Code (fpnid)"
+msgstr "Biometrics National Reference Code (fpnid)"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The national fingerprint identifier (fpnid) returned by the national biometric deduplication service and stored on the Biometrics National Reference Code identifier type (uuid `5a597bcc-26ad-11e8-b467-0ed5f89f718b`). OpenCR decision rule 1 links two records on this value alone. The pipeline sends it only for status UNIQUE or DOUBLON in `national_fingerprint_mapping`."
+msgstr "L'identifiant national d'empreinte digitale (fpnid) renvoyé par le service national de dédoublonnage biométrique et stocké dans le type d'identifiant Biometrics National Reference Code (uuid `5a597bcc-26ad-11e8-b467-0ed5f89f718b`). La règle de décision 1 d'OpenCR lie deux dossiers sur cette seule valeur. Le pipeline ne l'envoie que pour le statut UNIQUE ou DOUBLON dans `national_fingerprint_mapping`."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Code National"
+msgstr "Code National"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The Code National OpenMRS identifier type (uuid `9fb4533d-4fd5-4276-875b-2ab41597f5dd`). The EMR generates a new local value when a patient is registered at a second site, so it does not identify a person across sites."
+msgstr "Le type d'identifiant OpenMRS Code National (uuid `9fb4533d-4fd5-4276-875b-2ab41597f5dd`). Le DME génère une nouvelle valeur locale lorsqu'un patient est enregistré sur un deuxième site : il n'identifie donc pas une personne d'un site à l'autre."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Code PC"
+msgstr "Code PC"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The Code PC OpenMRS identifier type. Unlike the other site identifier systems, no fhir2 migration seeds it on the EMR: it is sent only where the `fhir_patient_identifier_system` row was added by hand."
+msgstr "Le type d'identifiant OpenMRS Code PC. Contrairement aux autres systèmes d'identifiants de site, aucune migration fhir2 ne le crée sur le DME : il n'est envoyé que là où la ligne `fhir_patient_identifier_system` a été ajoutée à la main."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Code ST"
+msgstr "Code ST"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The Code ST OpenMRS identifier type (uuid `d059f6d0-9e42-4760-8de1-8316b48bc5f1`)."
+msgstr "Le type d'identifiant OpenMRS Code ST (uuid `d059f6d0-9e42-4760-8de1-8316b48bc5f1`)."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Consolidated pipeline (client)"
+msgstr "Pipeline consolidé (client)"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "DIGI-UW/sedish-fhir-pipeline. Every 30 seconds it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as the OpenHIM client `consolidated`."
+msgstr "DIGI-UW/sedish-fhir-pipeline. Toutes les 30 secondes, il synchronise les lignes modifiées depuis Consolidé, reconstruit les modèles FHIR et envoie par POST des bundles de transaction à OpenHIM `/consolidated/fhir` en tant que client OpenHIM `consolidated`."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Consolidated pipeline transaction Bundle"
+msgstr "Bundle de transaction du pipeline consolidé"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "What the consolidated pipeline POSTs to OpenHIM `/consolidated/fhir` (`loader/push_to_openhim.py`). Every entry
+is a plain `PUT {type}/{id}` with no `fullUrl`; references between entries are literal `Type/id`. Each cycle sends
+pages of up to 100 changed Patients, then one bundle per patient with changed clinical data (that Patient first,
+then its changed resources), then every Location.
+
+The FHIR router ignores `Bundle.type`, `entry.fullUrl` and `entry.request`: it rebuilds each entry as `PUT
+{type}/{id}`, so a sender has to use client-assigned ids and literal references."
+msgstr "Ce que le pipeline consolidé envoie par POST à OpenHIM `/consolidated/fhir` (`loader/push_to_openhim.py`). Chaque entrée
+est un simple `PUT {type}/{id}` sans `fullUrl` ; les références entre entrées sont des `Type/id` littéraux. Chaque cycle envoie
+des pages de 100 Patients modifiés au plus, puis un bundle par patient ayant des données cliniques modifiées (ce Patient d'abord,
+puis ses ressources modifiées), puis chaque Location.
+
+Le routeur FHIR ignore `Bundle.type`, `entry.fullUrl` et `entry.request` : il reconstruit chaque entrée en `PUT
+{type}/{id}`, de sorte qu'un émetteur doit utiliser des ids attribués par le client et des références littérales."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "FHIR router mediator"
+msgstr "Médiateur du routeur FHIR"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "DIGI-UW/fhir-router-mediator, behind the OpenHIM channel `^/consolidated/fhir.*$` (POST, role emr). It splits each incoming bundle: every Patient is PUT to OpenCR one at a time, then, if the bundle has any clinical resource, the whole bundle (Patients included) is POSTed to the SHR as one transaction. It never rewrites references."
+msgstr "DIGI-UW/fhir-router-mediator, derrière le canal OpenHIM `^/consolidated/fhir.*$` (POST, rôle emr). Il découpe chaque bundle entrant : chaque Patient est envoyé par PUT à OpenCR un par un, puis, si le bundle contient au moins une ressource clinique, le bundle entier (Patients compris) est envoyé par POST au SHR en une seule transaction. Il ne réécrit jamais les références."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "iSantePlus drug"
+msgstr "Médicament iSantePlus"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "OpenMRS `drug.drug_id` values as sent by the pipeline for MedicationRequest and drug-valued Observations. Ids are local to the OpenMRS dictionary."
+msgstr "Valeurs `drug.drug_id` d'OpenMRS telles que le pipeline les envoie pour MedicationRequest et pour les Observations dont la valeur est un médicament. Les ids sont propres au dictionnaire OpenMRS."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "iSantePlus EMR (registry client)"
+msgstr "DME iSantePlus (client du registre)"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "What an iSantePlus EMR does against OpenHIM `/CR/fhir` through its mpi-client and the iSantePlus registry search. All calls use HTTP Basic auth with the site's OpenHIM client (`mpi-client.msg.sendingApplication` / `mpi-client.security.authtoken`). The summary fetch from `/SHR/ips` is not a FHIR RESTful interaction; see Transactions and Endpoints."
+msgstr "Ce qu'un DME iSantePlus fait auprès d'OpenHIM `/CR/fhir` au moyen de son mpi-client et de la recherche dans le registre d'iSantePlus. Tous les appels utilisent l'authentification HTTP Basic avec le client OpenHIM du site (`mpi-client.msg.sendingApplication` / `mpi-client.security.authtoken`). La récupération du résumé depuis `/SHR/ips` n'est pas une interaction FHIR RESTful ; voir Transactions et points de terminaison."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "iSantePlus ID"
+msgstr "iSantePlus ID"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The iSantePlus ID OpenMRS identifier type (uuid `05a29f94-c0ed-11e2-94be-8c13b969e334`). Issued per site, so the same value can belong to different people at different sites. Not unique across SEDISH."
+msgstr "Le type d'identifiant OpenMRS iSantePlus ID (uuid `05a29f94-c0ed-11e2-94be-8c13b969e334`). Attribué par site : la même valeur peut donc appartenir à des personnes différentes sur des sites différents. Non unique dans SEDISH."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Marie Exemple at Sainte Claire d'Assise, as the EMR sends it"
+msgstr "Marie Exemple à Sainte Claire d'Assise, telle que le DME l'envoie"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The patient registered again at Sainte Claire d'Assise (OpenHIM client isanteplus-54111) after the clerk found her in the national registry. New local uuid, new local iSantePlus ID and Code National, new source key. OpenCR links it to the same golden record on the biometric national code."
+msgstr "La patiente enregistrée à nouveau à Sainte Claire d'Assise (client OpenHIM isanteplus-54111) après que l'agent d'enregistrement l'a trouvée dans le registre national. Nouvel uuid local, nouveaux iSantePlus ID et Code National locaux, nouvelle clé source. OpenCR lie ce dossier au même dossier maître (golden record) grâce au code national biométrique."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Marie Exemple at Ste Anne, as the EMR sends it"
+msgstr "Marie Exemple à Ste Anne, telle que le DME l'envoie"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb from the Ste Anne EMR (OpenHIM client isanteplus-75101), right after registration."
+msgstr "PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb depuis le DME de Ste Anne (client OpenHIM isanteplus-75101), juste après l'enregistrement."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Medication recorded on a form"
+msgstr "Médicament enregistré sur un formulaire"
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "MSPP site codes"
+msgstr "Codes de site MSPP"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. Only the three SEDISH roaming-care sites are listed; the code system holds every MSPP facility code."
+msgstr "Codes d'établissement du MSPP (Ministère de la Santé Publique et de la Population), utilisés comme `meta.tag` indiquant quel site a enregistré une ressource, comme préfixe de la clé source et (avec le préfixe `id-` lorsqu'ils ne sont composés que de chiffres) comme id de la Location. Seuls les trois sites SEDISH de la continuité des soins entre sites sont listés ; le système de codes contient tous les codes d'établissement du MSPP."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "OpenCR as SEDISH uses it"
+msgstr "OpenCR tel que SEDISH l'utilise"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `^/CR/fhir.*$` (GET, POST, PUT; roles emr, shr, test). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update."
+msgstr "La partie de l'API FHIR d'OpenCR qu'utilise SEDISH, accessible par le canal OpenHIM `^/CR/fhir.*$` (GET, POST, PUT ; rôles emr, shr, test). OpenCR compare chaque Patient qui y est écrit à ses règles de décision et le lie à un dossier maître (golden record). Il ne prend pas en charge la mise à jour conditionnelle."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "OpenCR client id tag"
+msgstr "Étiquette d'id de client OpenCR"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-75101` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
+msgstr "Étiquette qu'OpenCR ajoute à un dossier source pour nommer le client OpenHIM qui l'a écrit (par exemple `isanteplus-75101` ou `consolidated`). Le routeur FHIR la lit pour distinguer un dossier écrit par un DME d'un dossier appartenant au pipeline. Son URI est `systems.CRBaseURI` + `/clientid`."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "OpenCR CRUID tag"
+msgstr "Étiquette CRUID OpenCR"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "Tag OpenCR adds to the Patient it returns from a write (never to the stored record). The code is the id of the golden record (the CRUID). The code system has no fixed codes."
+msgstr "Étiquette qu'OpenCR ajoute au Patient qu'il renvoie après une écriture (jamais au dossier stocké). Le code est l'id du dossier maître (le CRUID). Le système de codes n'a pas de codes fixes."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "OpenCR: golden record with its site records"
+msgstr "OpenCR : dossier maître (golden record) et ses dossiers de site"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Ste Anne record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the `consolidated` client id; the EMR registry search shows the site from that tag. The next EMR save at Ste Anne replaces `meta.tag` and drops them again. The Sainte Claire record was never enriched and has no site tag."
+msgstr "Réponse à GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, l'appel que font la recherche dans le registre du DME et le résumé du SHR pour lister tous les dossiers de site d'une personne. Le dossier de Ste Anne a été écrit par le DME puis enrichi par le pipeline (qui a ajouté un lieu de naissance que le DME n'avait pas envoyé), si bien qu'il porte aussi l'étiquette de site MSPP et l'id de client `consolidated` ; la recherche dans le registre du DME affiche le site d'après cette étiquette. Le prochain enregistrement du DME à Ste Anne remplace `meta.tag` et les supprime à nouveau. Le dossier de Sainte Claire n'a jamais été enrichi et n'a pas d'étiquette de site."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "OpenMRS encounter tag"
+msgstr "Étiquette de rencontre OpenMRS"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The tag OpenMRS fhir2 puts on an Encounter to tell an OpenMRS encounter from an OpenMRS visit, both of which it maps to FHIR Encounter. The pipeline copies it."
+msgstr "L'étiquette qu'OpenMRS fhir2 place sur un Encounter pour distinguer une rencontre OpenMRS d'une visite OpenMRS, qu'il convertit toutes deux en Encounter FHIR. Le pipeline la reprend."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Penicillin allergy"
+msgstr "Allergie à la pénicilline"
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Pipeline bundle for Marie Exemple at Ste Anne"
+msgstr "Bundle du pipeline pour Marie Exemple à Ste Anne"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "One per-patient clinical bundle as the pipeline POSTs it to OpenHIM /consolidated/fhir: the Patient first, then the resources that changed since the last cycle. The pipeline sends no `fullUrl`; this example adds one so that it validates."
+msgstr "Un bundle clinique par patient tel que le pipeline l'envoie par POST à OpenHIM /consolidated/fhir : le Patient d'abord, puis les ressources modifiées depuis le dernier cycle. Le pipeline n'envoie pas de `fullUrl` ; cet exemple en ajoute un afin d'être valide."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Prescription"
+msgstr "Prescription"
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH AllergyIntolerance"
+msgstr "SEDISH AllergyIntolerance"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "An OpenMRS allergy (`models/fhir/allergy_intolerance.sql`). Coded allergens carry the concept uuid; non-coded allergens are sent as `code.text` only."
+msgstr "Une allergie OpenMRS (`models/fhir/allergy_intolerance.sql`). Les allergènes codés portent l'uuid du concept ; les allergènes non codés sont envoyés uniquement en `code.text`."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH Condition"
+msgstr "SEDISH Condition"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "A diagnosis from iSantePlus's derived `diagnosis` table (`models/fhir/condition.sql`), as an encounter diagnosis. The id is derived from its content, so a changed diagnosis date produces a new Condition."
+msgstr "Un diagnostic issu de la table dérivée `diagnosis` d'iSantePlus (`models/fhir/condition.sql`), en tant que diagnostic de rencontre. L'id est dérivé de son contenu : une date de diagnostic modifiée produit donc une nouvelle Condition."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH Encounter"
+msgstr "SEDISH Encounter"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "An OpenMRS encounter, tagged `encounter` as OpenMRS fhir2 does (`models/fhir/encounter.sql`)."
+msgstr "Une rencontre OpenMRS, étiquetée `encounter` comme le fait OpenMRS fhir2 (`models/fhir/encounter.sql`)."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH Immunization"
+msgstr "SEDISH Immunization"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "A vaccination recorded as an obs group (concepts 1421 or 509165705 with a vaccine in concept 984), recomposed by the pipeline (`models/fhir/immunization.sql`)."
+msgstr "Une vaccination enregistrée comme groupe d'obs (concepts 1421 ou 509165705 avec un vaccin dans le concept 984), recomposée par le pipeline (`models/fhir/immunization.sql`)."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH IPS local sections"
+msgstr "Sections locales IPS de SEDISH"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code (`shared-health-record` `src/workflows/ipsWorkflows.ts`)."
+msgstr "Codes de section que le SHR utilise dans le résumé du patient consolidé lorsqu'il n'a pas de code de section LOINC (`shared-health-record` `src/workflows/ipsWorkflows.ts`)."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH Location (site)"
+msgstr "SEDISH Location (site)"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "An iSantePlus site, built by the pipeline from Consolidé `locations` (`models/fhir/location.sql`). One per MSPP facility code; all of them are re-sent on every pipeline cycle. Its id is not the EMR's Location uuid."
+msgstr "Un site iSantePlus, construit par le pipeline à partir de `locations` de Consolidé (`models/fhir/location.sql`). Une par code d'établissement MSPP ; toutes sont renvoyées à chaque cycle du pipeline. Son id n'est pas l'uuid de la Location du DME."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH MedicationRequest"
+msgstr "SEDISH MedicationRequest"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "A prescription from iSantePlus's derived `patient_prescription` table (`models/fhir/medication_request.sql`). The drug is coded with the local iSantePlus drug id. Two prescriptions of the same drug in one encounter at one location get the same id."
+msgstr "Une prescription issue de la table dérivée `patient_prescription` d'iSantePlus (`models/fhir/medication_request.sql`). Le médicament est codé avec l'id local du médicament iSantePlus. Deux prescriptions du même médicament dans une même rencontre et un même lieu reçoivent le même id."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH MedicationStatement"
+msgstr "SEDISH MedicationStatement"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "A medication recorded on a form as an obs group (concepts 1442, 163711, 1281, 160741), recomposed by the pipeline (`models/fhir/medication_statement.sql`). Dosage is a text join of strength, frequency and duration."
+msgstr "Un médicament enregistré sur un formulaire comme groupe d'obs (concepts 1442, 163711, 1281, 160741), recomposé par le pipeline (`models/fhir/medication_statement.sql`). La posologie est une concaténation textuelle du dosage, de la fréquence et de la durée."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH Observation"
+msgstr "SEDISH Observation"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "An OpenMRS obs (`models/fhir/observation.sql`). Obs groups become an Observation with `hasMember`. Demographic and
+social concepts that duplicate Patient data, and the obs groups the pipeline turns into Immunization and
+MedicationStatement, are not sent (`seeds/ref_excluded_obs_concepts.csv`). Numeric values carry no unit."
+msgstr "Une obs OpenMRS (`models/fhir/observation.sql`). Les groupes d'obs deviennent une Observation avec `hasMember`. Les concepts
+démographiques et sociaux qui dupliquent des données du Patient, ainsi que les groupes d'obs que le pipeline transforme en Immunization et
+MedicationStatement, ne sont pas envoyés (`seeds/ref_excluded_obs_concepts.csv`). Les valeurs numériques n'ont pas d'unité."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH Patient"
+msgstr "SEDISH Patient"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "A site-local patient record as SEDISH exchanges it: one OpenMRS patient at one iSantePlus site. Both feeds
+send this shape to OpenCR, the EMR in real time (SEDISH Patient (EMR real-time feed)) and the consolidated
+pipeline on a schedule (SEDISH Patient (consolidated pipeline)). It is never the golden record.
+
+`Patient.id` is the OpenMRS person uuid. The consolidated database keeps the EMR's uuid, so both feeds PUT
+the same `Patient/{id}`, and the source key makes them one OpenCR source record.
+
+The elements marked must-support are what OpenCR's decision rules read: the biometric national code (rule 1),
+official given and family name, gender and birth date (rules 2 and 5), the mother's name in
+`contact.name.text` (rule 3) and the phone in `telecom` (rule 4)."
+msgstr "Un dossier patient local au site tel que SEDISH l'échange : un patient OpenMRS sur un site iSantePlus. Les deux flux
+envoient cette forme à OpenCR, le DME en temps réel (SEDISH Patient (flux DME en temps réel)) et le pipeline consolidé
+selon un calendrier (SEDISH Patient (pipeline consolidé)). Ce n'est jamais le dossier maître (golden record).
+
+`Patient.id` est l'uuid de la personne OpenMRS. La base de données consolidée conserve l'uuid du DME : les deux flux font donc un PUT
+sur le même `Patient/{id}`, et la clé source en fait un seul dossier source OpenCR.
+
+Les éléments marqués must support (prise en charge obligatoire) sont ceux que lisent les règles de décision d'OpenCR : le code national biométrique (règle 1),
+le prénom et le nom de famille officiels, le sexe et la date de naissance (règles 2 et 5), le nom de la mère dans
+`contact.name.text` (règle 3) et le téléphone dans `telecom` (règle 4)."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH Patient (consolidated pipeline)"
+msgstr "SEDISH Patient (pipeline consolidé)"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The Patient the consolidated pipeline (DIGI-UW/sedish-fhir-pipeline, model `models/fhir/patient.sql`) builds from
+the Consolidé database for each `(mspp_code, patient_id)` and sends to the FHIR router, which PUTs it to OpenCR.
+If an EMR already wrote that OpenCR record, the router only adds what is missing (identifiers, extensions, phone,
+contacts, and an address when the record has none) and never replaces it.
+
+Differences from the EMR feed: it carries the MSPP site tag and the pipeline source tag; it sends the biometric
+national code from `national_fingerprint_mapping` (only status UNIQUE or DOUBLON) instead of the EMR's identifier;
+identifier systems are matched by identifier type name, so a site whose type is named differently sends no
+identifier of that type."
+msgstr "Le Patient que le pipeline consolidé (DIGI-UW/sedish-fhir-pipeline, modèle `models/fhir/patient.sql`) construit à partir de
+la base de données Consolidé pour chaque `(mspp_code, patient_id)` et envoie au routeur FHIR, qui l'envoie par PUT à OpenCR.
+Si un DME a déjà écrit ce dossier OpenCR, le routeur n'ajoute que ce qui manque (identifiants, extensions, téléphone,
+contacts, et une adresse lorsque le dossier n'en a pas) et ne le remplace jamais.
+
+Différences avec le flux du DME : il porte l'étiquette de site MSPP et l'étiquette de source du pipeline ; il envoie le code
+national biométrique depuis `national_fingerprint_mapping` (seulement pour le statut UNIQUE ou DOUBLON) au lieu de l'identifiant du DME ;
+les systèmes d'identifiants sont associés par nom de type d'identifiant, de sorte qu'un site dont le type porte un autre nom n'envoie aucun
+identifiant de ce type."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH Patient (EMR real-time feed)"
+msgstr "SEDISH Patient (flux DME en temps réel)"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The Patient the iSantePlus EMR's mpi-client (`santedb-mpiclient` with `mpi-client.endpoint.format=fhir`) PUTs to
+OpenHIM `/CR/fhir/Patient/{id}` after every patient save and every encounter save that has observations.
+It is OpenMRS fhir2's PatientTranslator output, then:
+
+* identifiers with no `system`, with a blank or uuid-shaped value, or repeating a system already seen are dropped,
+  so only identifier types with a `fhir_patient_identifier_system` row survive;
+* the source key `{registration.msppCode}-{patient_id}` is appended (omitted when `registration.msppCode` is blank,
+  in which case OpenCR rejects the record);
+* the phone, mother's name, birthplace and registration contacts are added from person attributes and obs.
+
+The EMR sets no `meta.tag`: OpenCR tags the record with the OpenHIM client id that wrote it."
+msgstr "Le Patient que le mpi-client du DME iSantePlus (`santedb-mpiclient` avec `mpi-client.endpoint.format=fhir`) envoie par PUT à
+OpenHIM `/CR/fhir/Patient/{id}` après chaque sauvegarde de patient et chaque sauvegarde de rencontre comportant des observations.
+C'est la sortie du PatientTranslator d'OpenMRS fhir2, puis :
+
+* les identifiants sans `system`, avec une valeur vide ou en forme d'uuid, ou répétant un système déjà vu sont supprimés,
+  de sorte que seuls les types d'identifiants ayant une ligne `fhir_patient_identifier_system` subsistent ;
+* la clé source `{registration.msppCode}-{patient_id}` est ajoutée à la fin (omise lorsque `registration.msppCode` est vide,
+  auquel cas OpenCR rejette le dossier) ;
+* le téléphone, le nom de la mère, le lieu de naissance et les contacts de l'enregistrement sont ajoutés à partir des attributs de personne et des obs.
+
+Le DME ne définit aucun `meta.tag` : OpenCR étiquette le dossier avec l'id du client OpenHIM qui l'a écrit."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH record source"
+msgstr "Source des dossiers SEDISH"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "Tags the consolidated pipeline adds to every resource it sends, so its records can be found again (for example by reconciliation, which retracts what the source no longer produces)."
+msgstr "Étiquettes que le pipeline consolidé ajoute à chaque ressource qu'il envoie, afin que ses dossiers puissent être retrouvés (par exemple par la réconciliation, qui retire ce que la source ne produit plus)."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH source key"
+msgstr "Clé source SEDISH"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The key SEDISH uses to say which site-local patient record a Patient is: `{MSPP site code}-{OpenMRS patient_id}`, for example `75101-1234`. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's `internalid` systems, and the SHR's `/ips/Patient/source-key/{key}` lookup key."
+msgstr "La clé qu'utilise SEDISH pour indiquer à quel dossier patient local au site correspond un Patient : `{MSPP site code}-{OpenMRS patient_id}`, par exemple `75101-1234`. Le mpi-client du DME et le pipeline consolidé la construisent de la même façon : les deux flux aboutissent donc à un seul dossier source OpenCR. C'est l'un des systèmes `internalid` d'OpenCR, et la clé de recherche `/ips/Patient/source-key/{key}` du SHR."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SEDISH Visit"
+msgstr "Visite SEDISH"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "An OpenMRS visit, sent as an Encounter tagged `visit` the way OpenMRS fhir2 does it (`models/fhir/visit.sql`). Encounters of the visit point to it through `partOf`."
+msgstr "Une visite OpenMRS, envoyée comme un Encounter étiqueté `visit` à la manière d'OpenMRS fhir2 (`models/fhir/visit.sql`). Les Encounters de la visite pointent vers elle par `partOf`."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Shared Health Record"
+msgstr "Shared Health Record"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The SHR mediator (DIGI-UW/shared-health-record, develop) in front of HAPI FHIR 7.0.3, behind the OpenHIM channel `^/SHR/fhir.*$`. Runs with mpiLinkOnly: Patients are reduced to SHR Patient stubs linked to their golden record; clinical resources are stored unchanged and keep their site-local subject. The consolidated summary at `/SHR/ips` is described in Transactions and Endpoints."
+msgstr "Le médiateur SHR (DIGI-UW/shared-health-record, develop) devant HAPI FHIR 7.0.3, derrière le canal OpenHIM `^/SHR/fhir.*$`. Il fonctionne avec mpiLinkOnly : les Patients sont réduits à des Patients stubs SHR liées à leur dossier maître (golden record) ; les ressources cliniques sont stockées sans modification et conservent leur sujet local au site. Le résumé consolidé à `/SHR/ips` est décrit dans Transactions et points de terminaison."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SHR Patient stub"
+msgstr "Patient stub du SHR"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "What the Shared Health Record stores for a patient. The SHR mediator runs with `mpiLinkOnly: true`: on every
+incoming bundle it looks each Patient up in OpenCR identifier by identifier, in the order sent, and stops at the
+first identifier that finds a golden record (which can be another person's when that identifier is not unique;
+see Known Issues). It adds a `refer` link to that golden record, and strips everything else, so no demographics are stored in the SHR. In the same transaction it adds a
+stub for the golden record itself, tagged with the OpenCR golden-record code and no tag system.
+
+Clinical resources keep referring to the site-local `Patient/{id}`. Golden-record grouping happens only when the
+summary is read."
+msgstr "Ce que le Shared Health Record stocke pour un patient. Le médiateur SHR fonctionne avec `mpiLinkOnly: true` : pour chaque
+bundle entrant, il recherche chaque Patient dans OpenCR identifiant par identifiant, dans l'ordre d'envoi, et s'arrête au
+premier identifiant qui trouve un dossier maître (qui peut être celui d'une autre personne lorsque cet identifiant n'est pas unique ;
+voir Problèmes connus). Il ajoute un lien `refer` vers ce dossier maître et supprime tout le reste, si bien qu'aucune donnée démographique n'est stockée dans le SHR. Dans la même transaction, il ajoute une
+stub pour le dossier maître lui-même, étiquetée avec le code de dossier maître d'OpenCR et sans système d'étiquette.
+
+Les ressources cliniques continuent de faire référence au `Patient/{id}` local au site. Le regroupement par dossier maître n'a lieu qu'à la
+lecture du résumé."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "SHR: what it stores in HAPI"
+msgstr "SHR : ce qu'il stocke dans HAPI"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The transaction the SHR mediator sends to HAPI after receiving the router's bundle for Marie Exemple at Ste Anne: the Patient reduced to a stub with a refer link, a stub for the golden record (tag code only, no system), and the clinical resources unchanged, still referring to Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."
+msgstr "La transaction que le médiateur SHR envoie à HAPI après avoir reçu le bundle du routeur pour Marie Exemple à Ste Anne : le Patient réduit à une stub avec un lien refer, une stub pour le dossier maître (code d'étiquette seulement, sans système), et les ressources cliniques inchangées, qui font toujours référence à Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Ste Anne"
+msgstr "Ste Anne"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The Ste Anne site, MSPP code 75101."
+msgstr "Le site de Ste Anne, code MSPP 75101."
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Tuberculosis diagnosis"
+msgstr "Diagnostic de tuberculose"
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Vaccination"
+msgstr "Vaccination"
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Visit at Ste Anne"
+msgstr "Visite à Ste Anne"
+
+# ImplementationGuide.definition.resource.name
+#: ImplementationGuide.definition.resource.name
+msgid "Weight"
+msgstr "Poids"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Table of Contents"
+msgstr "Table des matières"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Home"
+msgstr "Accueil"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Background"
+msgstr "Contexte"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Architecture and Actors"
+msgstr "Architecture et acteurs"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Workflows"
+msgstr "Flux de travail"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Transactions and Endpoints"
+msgstr "Transactions et points de terminaison"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Identifiers, Tags and Code Systems"
+msgstr "Identifiants, étiquettes et systèmes de codes"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Deployment Configuration"
+msgstr "Configuration du déploiement"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Security and Privacy"
+msgstr "Sécurité et confidentialité"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Known Issues"
+msgstr "Problèmes connus"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Downloads"
+msgstr "Téléchargements"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "Change Log"
+msgstr "Journal des modifications"
+
+# ImplementationGuide.definition.page.title
+#: ImplementationGuide.definition.page.title
+msgid "About the Translation"
+msgstr "À propos de la traduction"

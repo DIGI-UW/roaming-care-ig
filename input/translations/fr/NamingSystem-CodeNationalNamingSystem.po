@@ -1,0 +1,31 @@
+
+# NamingSystem.name
+#: NamingSystem.name
+msgid "CodeNational"
+msgstr "CodeNational"
+
+# NamingSystem.publisher
+#: NamingSystem.publisher
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# ContactDetail.name
+#: ContactDetail.name
+msgid "Digital Initiatives Group, University of Washington (DIGI)"
+msgstr "Digital Initiatives Group, University of Washington (DIGI)"
+
+# NamingSystem.description
+#: NamingSystem.description
+msgid "The Code National OpenMRS identifier type (uuid `9fb4533d-4fd5-4276-875b-2ab41597f5dd`). The EMR generates a new local value when a patient is registered at a second site, so it does not identify a person across sites."
+msgstr "Le type d'identifiant OpenMRS Code National (uuid `9fb4533d-4fd5-4276-875b-2ab41597f5dd`). Le DME génère une nouvelle valeur locale lorsqu'un patient est enregistré sur un deuxième site ; il n'identifie donc pas une personne d'un site à l'autre."
+
+# Coding.display
+#: Coding.display
+msgid "Haiti"
+msgstr "Haiti"
+
+# NamingSystem.uniqueId.value
+#: NamingSystem.uniqueId.value
+msgid "http://isanteplus.org/openmrs/fhir2/5-code-national"
+msgstr "http://isanteplus.org/openmrs/fhir2/5-code-national"
+

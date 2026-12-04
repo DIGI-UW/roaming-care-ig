@@ -1,0 +1,11 @@
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Penicillin"
+msgstr "Penicillin"
+
+# CodeableConcept.text
+#: CodeableConcept.text
+msgid "Rash"
+msgstr "Rash"
+
