@@ -2,7 +2,7 @@
 # Profiles describe what the SEDISH stack (charess-org/sedish, the iSantePlus EMRs, the consolidated
 # pipeline, the FHIR router, OpenCR and the SHR) actually sends and accepts. See input/pagecontent/index.md.
 id: org.sedish-haiti.roamingcare
-canonical: https://mherman22.github.io/roaming-care-ig
+canonical: https://digi-uw.github.io/roaming-care-ig
 version: 0.1.0
 name: SEDISHRoamingCareImplementationGuide
 title: SEDISH Roaming Care Implementation Guide
@@ -29,6 +29,18 @@ parameters:
   apply-jurisdiction: true
   apply-version: true
   show-inherited-invariants: false
+  pin-canonicals: pin-multiples
+  # Extensions OpenMRS fhir2 puts on the wire; OpenMRS publishes no StructureDefinitions for them.
+  extension-domain: http://fhir.openmrs.org
+  # Definitions that keep the URL systems already send, instead of this guide's canonical.
+  special-url:
+    - http://sedish-haiti.org/fhir/mspp-site
+    - http://sedish-haiti.org/fhir/source
+    - http://fhir.openmrs.org/ext/encounter-tag
+    - http://openclientregistry.org/fhir/cruid
+    - http://openclientregistry.org/fhir/clientid
+    - http://openhie.org/sedish/CodeSystem/ips-sections
+    - http://isanteplus.org/openmrs/drug
 
 pages:
   index.md:

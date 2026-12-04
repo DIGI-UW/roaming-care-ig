@@ -20,9 +20,9 @@
    `PUT /CR/fhir/Patient/{OpenMRS uuid}`, using Basic auth as `isanteplus-<MSPP code>`.
 3. OpenCR stores the source record and tags it with the writing client's id. It runs its decision rules and
    links the record to a golden record, either an existing one or a new one.
-4. The EMR reads the golden id from the reply. It looks for the CRUID tag first and then the `refer` link. If
-   neither is there, it searches OpenCR by source key. It stores the golden id as the patient's ECID
-   identifier.
+4. The EMR reads the golden id from the reply: the CRUID tag first, then a `refer` link. If neither is there, it
+   checks that the stored ECID still links to this record, and only then searches OpenCR by source key. It
+   stores the golden id as the patient's ECID identifier.
 
 Failures are logged and dropped, and nothing retries them. The record reaches OpenCR at the next save or through
 path B.
@@ -67,7 +67,7 @@ the clinical data of every linked site record from HAPI, and return one summary 
 | Source key | `<registration.msppCode>-<patient_id>` | `<mspp_code>-<patient_id>` |
 | MSPP site tag | none | `meta.tag` `http://sedish-haiti.org/fhir/mspp-site` |
 | Biometric national id | the EMR's identifier, if the type has a system row | `national_fingerprint_mapping`, status UNIQUE or DOUBLON |
-| On an existing OpenCR record | replaces it | enriches it if an EMR wrote it, else replaces it |
+| On an existing OpenCR record | merges: every array it sends (identifiers, names, `meta.tag`, …) replaces the stored one; fields it omits survive | adds what is missing if an EMR wrote it, else PUTs the whole record |
 
 `registration.msppCode` on each EMR has to equal the `mspp_code` Consolidé holds for that site. Otherwise the two
 feeds produce two different source keys for one record.

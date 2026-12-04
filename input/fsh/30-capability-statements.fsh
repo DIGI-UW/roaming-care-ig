@@ -10,11 +10,11 @@ Description: "What an iSantePlus EMR does against OpenHIM `/CR/fhir` through its
 * fhirVersion = #4.0.1
 * format[0] = #json
 * rest[0].mode = #client
-* rest[0].documentation = "Base: https://openhimcore.<domain>/CR/fhir (mpi-client.endpoint.pix.addr for writes, mpi-client.endpoint.pdq.addr for searches, mpi-client.endpoint.cr.addr for the registry search's reads)."
-* rest[0].security.description = "HTTP Basic, OpenHIM client isanteplus-<MSPP code>."
+* rest[0].documentation = "Base: https://openhimcore.{domain}/CR/fhir (mpi-client.endpoint.pix.addr for writes, mpi-client.endpoint.pdq.addr for searches, mpi-client.endpoint.cr.addr for the registry search's reads)."
+* rest[0].security.description = "HTTP Basic, OpenHIM client isanteplus-{MSPP code}."
 * rest[0].resource[0].type = #Patient
 * rest[0].resource[0].supportedProfile[0] = Canonical(SEDISHPatientEMR)
-* rest[0].resource[0].documentation = "PUT Patient/{OpenMRS uuid} after commit, in a background thread, on every patient save and every encounter save with observations. Not retried on failure. The golden id is read from the reply (CRUID tag or refer link) or, failing that, by searching on the source key, and stored as the ECID identifier."
+* rest[0].resource[0].documentation = "PUT Patient/{OpenMRS uuid} after commit, in a background thread, on every patient save and every encounter save with observations. Not retried on failure. The golden id is read from the reply (CRUID tag or refer link) or, failing that, by re-checking the stored ECID and then searching on the source key, and stored as the ECID identifier. An export is skipped while one for the same patient is still running."
 * rest[0].resource[0].interaction[0].code = #update
 * rest[0].resource[0].interaction[1].code = #read
 * rest[0].resource[0].interaction[2].code = #search-type
@@ -24,7 +24,7 @@ Description: "What an iSantePlus EMR does against OpenHIM `/CR/fhir` through its
 * rest[0].resource[0].searchParam[0].type = #token
 * rest[0].resource[0].searchParam[0].documentation = "Registry search box (value only), golden-id resolution by source key (system|value)."
 * rest[0].resource[0].searchParam[1].name = "name"
-* rest[0].resource[0].searchParam[1].definition = "http://hl7.org/fhir/SearchParameter/individual-name"
+* rest[0].resource[0].searchParam[1].definition = "http://hl7.org/fhir/SearchParameter/Patient-name"
 * rest[0].resource[0].searchParam[1].type = #string
 * rest[0].resource[0].searchParam[1].documentation = "Registry search box, with the :contains modifier, one parameter per word."
 * rest[0].resource[0].searchParam[2].name = "_id"
@@ -44,6 +44,15 @@ Description: "What an iSantePlus EMR does against OpenHIM `/CR/fhir` through its
 * rest[0].resource[0].searchParam[6].name = "gender"
 * rest[0].resource[0].searchParam[6].definition = "http://hl7.org/fhir/SearchParameter/individual-gender"
 * rest[0].resource[0].searchParam[6].type = #token
+* rest[0].resource[0].searchParam[7].name = "phone"
+* rest[0].resource[0].searchParam[7].definition = "http://hl7.org/fhir/SearchParameter/individual-phone"
+* rest[0].resource[0].searchParam[7].type = #token
+* rest[0].resource[0].searchParam[8].name = "address-state"
+* rest[0].resource[0].searchParam[8].definition = "http://hl7.org/fhir/SearchParameter/individual-address-state"
+* rest[0].resource[0].searchParam[8].type = #string
+* rest[0].resource[0].searchParam[9].name = "address-city"
+* rest[0].resource[0].searchParam[9].definition = "http://hl7.org/fhir/SearchParameter/individual-address-city"
+* rest[0].resource[0].searchParam[9].type = #string
 
 Instance: OpenCRviaOpenHIM
 InstanceOf: CapabilityStatement
@@ -62,7 +71,7 @@ Description: "The part of OpenCR's FHIR API that SEDISH uses, reached through th
 * rest[0].security.description = "HTTP Basic against an OpenHIM client. OpenCR records which client wrote each source record as a meta.tag in the clientid system."
 * rest[0].resource[0].type = #Patient
 * rest[0].resource[0].supportedProfile[0] = Canonical(SEDISHPatient)
-* rest[0].resource[0].documentation = "A PUT creates or updates one source record and links it to a golden record. The source key is one of OpenCR's internalid systems; a Patient with none of them is rejected with 'no identifier for internalid'."
+* rest[0].resource[0].documentation = "A PUT creates or updates one source record and links it to a golden record. On an update every array in the body, meta.tag included, replaces the stored one. The source key is one of OpenCR's internalid systems; a Patient with none of them is rejected with a 500 OperationOutcome. The reply echoes the submitted Patient with its id, version and (client-registry-fork develop) the CRUID tag."
 * rest[0].resource[0].interaction[0].code = #update
 * rest[0].resource[0].interaction[1].code = #read
 * rest[0].resource[0].interaction[2].code = #search-type
@@ -82,7 +91,7 @@ Description: "DIGI-UW/sedish-fhir-pipeline. Every 30 seconds it syncs changed ro
 * fhirVersion = #4.0.1
 * format[0] = #json
 * rest[0].mode = #client
-* rest[0].documentation = "POST Bundle (type transaction, PUT entries) to https://openhimcore.<domain>/consolidated/fhir, or http://openhim-core:5001/consolidated/fhir inside the stack. 5xx is retried 3 times; 4xx is not. A row is marked sent only after a 200 or 201."
+* rest[0].documentation = "POST Bundle (type transaction, PUT entries) to https://openhimcore.{domain}/consolidated/fhir, or http://openhim-core:5001/consolidated/fhir inside the stack. Up to three attempts on a 5xx or a network error; none more on a 4xx. A row is marked sent only after a 200 or 201."
 * rest[0].security.description = "HTTP Basic, OpenHIM client consolidated."
 * rest[0].interaction[0].code = #transaction
 
@@ -122,7 +131,7 @@ Description: "The SHR mediator (DIGI-UW/shared-health-record, develop) in front 
 * fhirVersion = #4.0.1
 * format[0] = #json
 * rest[0].mode = #server
-* rest[0].documentation = "POST [base] with a Bundle: each Patient is looked up in OpenCR identifier by identifier, given a refer link to its golden record and stripped to a stub; a stub for each golden record is added; the bundle is then stored in HAPI as-is. HAPI enforces referential integrity on write and allows client-assigned ids."
+* rest[0].documentation = "POST [base] with a Bundle: each Patient is looked up in OpenCR identifier by identifier, given a refer link to its golden record and stripped to a stub; a stub for each golden record is added; the bundle is then stored in HAPI as-is. HAPI allows client-assigned ids, enforces referential integrity on write and auto-creates placeholder targets for references it cannot resolve."
 * rest[0].interaction[0].code = #transaction
 * rest[0].resource[0].type = #Patient
 * rest[0].resource[0].supportedProfile[0] = Canonical(SHRPatientStub)

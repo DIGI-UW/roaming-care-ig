@@ -2,7 +2,7 @@ Instance: SourceKeyNamingSystem
 InstanceOf: NamingSystem
 Usage: #definition
 Title: "SEDISH source key"
-Description: "The key SEDISH uses to say which site-local patient record a Patient is: `<MSPP site code>-<OpenMRS patient_id>`, for example `75101-1234`. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's `internalid` systems, and the SHR's `/ips/Patient/source-key/{key}` lookup key."
+Description: "The key SEDISH uses to say which site-local patient record a Patient is: `{MSPP site code}-{OpenMRS patient_id}`, for example `75101-1234`. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's `internalid` systems, and the SHR's `/ips/Patient/source-key/{key}` lookup key."
 * name = "SEDISHSourceKey"
 * status = #active
 * kind = #identifier

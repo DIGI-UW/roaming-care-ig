@@ -38,8 +38,11 @@ Usage: #example
 * address[0].state = "Ouest"
 * address[0].city = "Port-au-Prince"
 * address[0].country = "Haïti"
-* address[0].extension[openmrsAddress].extension[address1].valueString = "Bas Peu de Chose"
-* address[0].extension[openmrsAddress].extension[address3].valueString = "1ère Section Turgeau"
+* address[0].extension[0].url = "http://fhir.openmrs.org/ext/address"
+* address[0].extension[0].extension[0].url = "http://fhir.openmrs.org/ext/address#address1"
+* address[0].extension[0].extension[0].valueString = "Bas Peu de Chose"
+* address[0].extension[0].extension[1].url = "http://fhir.openmrs.org/ext/address#address3"
+* address[0].extension[0].extension[1].valueString = "1ère Section Turgeau"
 * telecom[0].system = #phone
 * telecom[0].value = "+509 3700 0000"
 * telecom[0].use = #mobile
@@ -60,7 +63,8 @@ Usage: #inline
 * identifier[isantePlusId].type.text = "iSantePlus ID"
 * identifier[isantePlusId].system = $isanteplus-id
 * identifier[isantePlusId].value = "1012R"
-* identifier[isantePlusId].extension[location].valueReference = Reference(Location/id-75101) "Ste Anne"
+* identifier[isantePlusId].extension[0].url = "http://fhir.openmrs.org/ext/patient/identifier#location"
+* identifier[isantePlusId].extension[0].valueReference = Reference(Location/id-75101) "Ste Anne"
 * identifier[codeNational].use = #usual
 * identifier[codeNational].type.text = "Code National"
 * identifier[codeNational].system = $code-national
@@ -84,8 +88,11 @@ Usage: #inline
 * address[0].state = "Ouest"
 * address[0].city = "Port-au-Prince"
 * address[0].country = "Haïti"
-* address[0].extension[openmrsAddress].extension[address1].valueString = "Bas Peu de Chose"
-* address[0].extension[openmrsAddress].extension[address3].valueString = "1ère Section Turgeau"
+* address[0].extension[0].url = "http://fhir.openmrs.org/ext/address"
+* address[0].extension[0].extension[0].url = "http://fhir.openmrs.org/ext/address#address1"
+* address[0].extension[0].extension[0].valueString = "Bas Peu de Chose"
+* address[0].extension[0].extension[1].url = "http://fhir.openmrs.org/ext/address#address3"
+* address[0].extension[0].extension[1].valueString = "1ère Section Turgeau"
 * telecom[0].system = #phone
 * telecom[0].value = "+509 3700 0000"
 * telecom[0].use = #mobile
@@ -137,11 +144,10 @@ Usage: #example
 Instance: patient-opencr-response-steclaire
 InstanceOf: Patient
 Title: "OpenCR's reply to the Sainte Claire PUT"
-Description: "The Sainte Claire source record as OpenCR returns it (trimmed). The client id tag names the OpenHIM client that wrote it. The `refer` link points at the golden record; on an OpenCR built from client-registry-fork `develop` the CRUID tag carries the same id. The EMR stores that id as the patient's ECID identifier."
+Description: "The Sainte Claire source record as OpenCR stores it and returns it from a search (trimmed). The client id tag names the OpenHIM client that wrote it. The `refer` link points at the golden record. A stored record never carries the CRUID tag: OpenCR adds that only to its reply to a write."
 Usage: #inline
 * id = "5cf6f96e-4b24-4459-b040-afb6d2878258"
 * meta.tag[0] = $clientid#isanteplus-54111
-* meta.tag[1] = $cruid#f8205aeb-963e-45c8-9068-38c2a1280242 "Client Registry Unique ID (golden record)"
 * identifier[0].system = $source-key
 * identifier[0].value = "54111-5678"
 * identifier[1].system = $biometric-national
@@ -211,7 +217,7 @@ Usage: #inline
 Instance: opencr-golden-search
 InstanceOf: Bundle
 Title: "OpenCR: golden record with its site records"
-Description: "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Ste Anne record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the `consolidated` client id. The EMR registry search shows the site from that tag."
+Description: "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Ste Anne record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the `consolidated` client id; the EMR registry search shows the site from that tag. The next EMR save at Ste Anne replaces `meta.tag` and drops them again. The Sainte Claire record was never enriched and has no site tag."
 Usage: #example
 * type = #searchset
 * total = 1
@@ -238,12 +244,15 @@ Title: "SHR: what it stores in HAPI"
 Description: "The transaction the SHR mediator sends to HAPI after receiving the router's bundle for Marie Exemple at Ste Anne: the Patient reduced to a stub with a refer link, a stub for the golden record (tag code only, no system), and the clinical resources unchanged, still referring to Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."
 Usage: #example
 * type = #transaction
+* entry[0].fullUrl = "https://openhimcore.haitihie.uwdigi.org/SHR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
 * entry[0].resource = shr-patient-stub-steanne
 * entry[0].request.method = #PUT
 * entry[0].request.url = "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
+* entry[1].fullUrl = "https://openhimcore.haitihie.uwdigi.org/SHR/fhir/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"
 * entry[1].resource = observation-weight-steanne
 * entry[1].request.method = #PUT
 * entry[1].request.url = "Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"
+* entry[2].fullUrl = "https://openhimcore.haitihie.uwdigi.org/SHR/fhir/Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
 * entry[2].resource = golden-stub
 * entry[2].request.method = #PUT
 * entry[2].request.url = "Patient/f8205aeb-963e-45c8-9068-38c2a1280242"

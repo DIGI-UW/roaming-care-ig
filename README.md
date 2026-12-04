@@ -12,7 +12,7 @@ It covers two complementary paths:
 
 It also covers the cross-site summary a site fetches from `/SHR/ips`.
 
-* **Published guide (CI build):** https://mherman22.github.io/roaming-care-ig/
+* **Published guide (CI build):** https://digi-uw.github.io/roaming-care-ig/
 * **Deployment configuration:** [charess-org/sedish PR #10](https://github.com/charess-org/sedish/pull/10), `CONFIGURATION.md`
 
 The profiles describe what the systems actually send and accept, read from their code:
@@ -39,21 +39,19 @@ FHIR, and between the systems and their documentation, are listed in
 
 ## Building locally
 
-Prerequisites: Java 17 or later, Node.js 18 or later, Ruby and Jekyll. Docker can stand in for Java, Ruby and Jekyll.
+Prerequisites: Node.js 18 or later, and Docker (or Java 17+, Ruby and Jekyll).
 
 ```sh
-npm install -g fsh-sushi      # FHIR Shorthand compiler
-./_updatePublisher.sh         # downloads the latest IG Publisher into input-cache/
-./_genonce.sh                 # runs SUSHI and the IG Publisher
+npm install -g fsh-sushi
+curl -L https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar \
+  -o input-cache/publisher.jar --create-dirs
+docker run --rm -v "$PWD":/ig -w /ig hl7fhir/ig-publisher-base:latest \
+  java -jar ./input-cache/publisher.jar publisher -ig . -trust-template fhir.base.template
 open output/index.html
 ```
 
-Without Jekyll, run the publisher in the image CI uses:
-
-```sh
-docker run --rm -v "$PWD":/ig -w /ig hl7fhir/ig-publisher-base:latest \
-  java -jar ./input-cache/publisher.jar publisher -ig .
-```
+The IG Publisher runs SUSHI itself. With Java, Ruby and Jekyll installed locally, run the same `java -jar` line
+without Docker. Add `-tx n/a` when the HL7 terminology server is unreachable.
 
 To check only the FHIR Shorthand, which is much faster, run `sushi build .`. Review `output/qa.html` after a full
 build.

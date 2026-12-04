@@ -36,13 +36,20 @@ Content-Type: application/fhir+json
 
 * Body: [SEDISH Patient (EMR real-time feed)](StructureDefinition-sedish-patient-emr.html).
 * Not a conditional update: OpenCR answers 404 to `PUT /Patient?identifier=…`.
-* Reply: the source record. The EMR takes the golden id from the `meta.tag` in
-  `http://openclientregistry.org/fhir/cruid` when present, otherwise from a `link` of type `refer`. If neither
-  is present, it sends `GET Patient?identifier=http://sedish-haiti.org/fhir/source-key|{key}&_include=Patient:link`.
+* Reply: the submitted Patient echoed back with its id and `meta.versionId`/`lastUpdated` set, the clientid tag
+  added when the body had none, and, on client-registry-fork `develop`, the CRUID tag
+  (`http://openclientregistry.org/fhir/cruid`) plus `Location` and `LocationCRUID` headers. A `refer` link is in
+  the reply only when the record was just created; on an update OpenCR adds it to the stored copy only.
+* The EMR takes the golden id from the CRUID tag, else a `refer` link. Failing both, it checks that the stored
+  ECID still links to this record (`GET Patient?_id={ECID}&_include=Patient:link`), and then searches
+  `GET Patient?identifier=http://sedish-haiti.org/fhir/source-key|{key}&_include=Patient:link`.
+* On an existing record OpenCR merges: every array in the submission, `meta.tag` included, replaces the stored
+  array, and fields the submission omits are kept.
 * Errors seen in practice:
   * 401: `sendingApplication` or `authtoken` does not match the OpenHIM client;
-  * 500 "no identifier for internalid": no source key and no other internalid identifier;
-  * 404 "Cannot PUT": a conditional update, or the console host was used.
+  * 500 OperationOutcome "Error adding patient to the client registry": among other causes, no identifier in an
+    `internalid` system (the OpenCR log says "no identifier for internalid");
+  * 404 "Cannot PUT": a conditional update.
 
 ### A2. Registry search
 
@@ -53,7 +60,7 @@ Content-Type: application/fhir+json
 | One record | `GET /CR/fhir/Patient/{id}?_format=json` |
 | Golden record and its site records | `GET /CR/fhir/Patient?_id={golden id}&_include=Patient:link` |
 | Golden id of a site record | `GET /CR/fhir/Patient?identifier=http://sedish-haiti.org/fhir/source-key\|{key}&_include=Patient:link` |
-| Similar patients (registrationapp, instance 44) | `GET /CR/fhir/Patient?family:contains=…&given:contains=…&birthdate=…&gender=…` |
+| Similar patients (registrationapp, instance 44) | `GET /CR/fhir/Patient?family:contains=…&given:contains=…&birthdate=…&gender=…`, plus `phone`, `address-state:contains` and `address-city:contains` when known; a fuzzy birth date is sent as a `birthdate` range |
 
 A golden record carries `meta.tag.code = 5c827da5-4858-4f3d-a50c-62ece001efea` (display "Golden Record", no
 system) and `link`s of type `seealso` to its site records. A site record carries a `refer` link to its golden
@@ -73,7 +80,7 @@ Content-Type: application/fhir+json
 * Body: [Consolidated pipeline transaction Bundle](StructureDefinition-consolidated-transaction-bundle.html).
 * The router replies 200 when every downstream call succeeded and 502 otherwise. Its reply Bundle has one entry
   per Patient and, if the SHR was called, one more entry whose `outcome` holds the SHR's reply.
-* The pipeline retries 5xx three times, with backoff, and does not retry 4xx. It marks a row as sent only after
+* The pipeline makes up to three attempts, with backoff, on a 5xx or a network error, and none more on a 4xx. It marks a row as sent only after
   a 200 or 201, and does not inspect the per-entry results.
 
 ### B3 and B4. Router downstream
