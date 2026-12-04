@@ -1,17 +1,19 @@
 Voici les points où un composant de SEDISH s'écarte de FHIR R4, d'un autre composant ou de sa propre
-documentation. Chaque point cite le code. Les chemins sont relatifs au dépôt nommé, au commit indiqué sur la page
+documentation. Chaque point cite le code. Les points marqués **confirmé en production** ont aussi été observés dans le trafic
+réel : un échantillon de 22 bundles du pipeline consolidé, extrait du journal des transactions d'OpenHIM le
+2026-12-04 et validé contre les profils de ce guide. Les chemins sont relatifs au dépôt nommé, au commit indiqué sur la page
 [Accueil](index.html).
 
 ### Conformité FHIR de ce qui est envoyé {#fhir-conformance-of-what-is-sent}
 
 | # | Problème | Où | Effet |
 |---|---|---|---|
-| 1 | Le pipeline écrit des dateTime sans fuseau horaire (`2026-11-20T10:15:00`), y compris `Observation.issued`, qui est un `instant` | sedish-fhir-pipeline `models/fhir/encounter.sql:55`, `models/fhir/observation.sql:95` | Pas du FHIR valide quand une heure est présente. HAPI l'a accepté ; un validateur strict ne l'accepte pas. Les exemples de ce guide ajoutent `-05:00`. |
-| 2 | Le pipeline envoie un `null` JSON pour les valeurs source manquantes (p. ex. `"address": null`, `"valueString": null`) | `examples/patient-no-national-id.json:23`, `models/fhir/patient.sql:50-52` | Pas du JSON FHIR valide. |
+| 1 | Le pipeline écrit des dateTime sans fuseau horaire (`2026-11-20T10:15:00`), y compris `Observation.issued`, qui est un `instant` | sedish-fhir-pipeline `models/fhir/encounter.sql:55`, `models/fhir/observation.sql:95` | Pas du FHIR valide quand une heure est présente. HAPI l'a accepté ; un validateur strict ne l'accepte pas. Les exemples de ce guide ajoutent `-05:00`. **Confirmé en production** : chaque Encounter et chaque Observation de l'échantillon. |
+| 2 | Le pipeline envoie un `null` JSON pour les valeurs source manquantes (p. ex. `"address": null`, `"valueString": null`) | `examples/patient-no-national-id.json:23`, `models/fhir/patient.sql:50-52` | Pas du JSON FHIR valide. **Confirmé en production** : parties d'adresse et de lieu de naissance vides sur des Patients, valeurs `city` (27) et `state` (9) vides, `address3` vide sur 9 Locations sur 150. |
 | 3 | Les codages de concepts n'ont pas de `system` | `models/fhir/allergy_intolerance.sql:21-24`, `models/fhir/encounter.sql:59` | Les codes ne peuvent être ni liés à un jeu de valeurs ni traduits. En attente des tables de référence des concepts dans Consolidé (`README.md:138-141`). |
 | 4 | La réconciliation retire en définissant `status = entered-in-error` sur tous les types, y compris Condition et AllergyIntolerance, qui n'ont pas de `status` | `loader/reconcile.py:56-62` | Ces retraits ne sont pas du FHIR valide. HAPI rejette l'élément inconnu ou l'ignore, si bien que la Condition ou l'allergie peut rester dans le résumé du patient (non vérifié). |
 | 5 | Les entrées du Bundle de résumé du SHR sont des ressources nues, sans `fullUrl` ni `resource` | shared-health-record `src/workflows/ipsWorkflows.ts:593-610` | Pas un Bundle document FHIR valide, ni conforme à l'IPS. Non profilé ici. |
-| 6a | Les bundles de transaction ne portent pas d'`entry.fullUrl` : ceux du pipeline, ceux du routeur vers le SHR et ceux du SHR vers HAPI | sedish-fhir-pipeline `loader/push_to_openhim.py:220` ; fhir-router-mediator `src/router.js:54-63` | Les validateurs FHIR R4 signalent chaque entrée comme une erreur, et les références relatives à l'intérieur d'un tel bundle ne peuvent pas être résolues par rapport à lui. HAPI l'accepte. Les exemples de ce guide ajoutent un `fullUrl`. |
+| 6a | Les bundles de transaction ne portent pas d'`entry.fullUrl` : ceux du pipeline, ceux du routeur vers le SHR et ceux du SHR vers HAPI | sedish-fhir-pipeline `loader/push_to_openhim.py:220` ; fhir-router-mediator `src/router.js:54-63` | Les validateurs FHIR R4 signalent chaque entrée comme une erreur, et les références relatives à l'intérieur d'un tel bundle ne peuvent pas être résolues par rapport à lui. HAPI l'accepte. Les exemples de ce guide ajoutent un `fullUrl`. **Confirmé en production** : chaque entrée de chaque bundle de l'échantillon. |
 | 6 | La réponse du routeur n'est pas une `transaction-response` conforme : une entrée par Patient plus une pour le SHR | fhir-router-mediator `src/router.js:180-189` | Les clients ne peuvent pas faire correspondre les entrées de la réponse à celles de la requête. |
 
 ### Identité {#identity}
@@ -58,6 +60,7 @@ documentation. Chaque point cite le code. Les chemins sont relatifs au dépôt n
 | # | Problème | Où | Effet |
 |---|---|---|---|
 | 25 | Chaque client de site a le rôle `emr`, que `/consolidated/fhir` et `/SHR/fhir` autorisent tous deux | sedish PR 10 `packages/interoperability-layer-openhim/importer/volume/openhim-import.json:760`, `:356` | Les identifiants de connexion de n'importe quel site permettent de publier des bundles du pipeline ou d'écrire dans le SHR. |
+| 25a | L'OpenHIM de production n'a pas de client `isanteplus-00002`, bien que le `openhim-import.json` de la PR 10 en définisse un. Le seul client de Site B y est `(redacted)`, qui transporte le trafic de laboratoire | OpenHIM `/clients` le 2026-12-04 ; PR 10 `openhim-import.json:189`, `CONFIGURATION.md:122` | Le mpi-client de Site B s'authentifie comme `isanteplus-00002`, donc ses PUT de Patient sont refusés et la voie en temps réel ne fonctionne pas pour ce site. Ses patients n'atteignent OpenCR que par la voie consolidée. |
 | 26 | `/SHR/fhir` autorise le rôle `pipeline`, qu'aucun client ne possède | `openhim-import.json:356` | Configuration morte. |
 | 27 | Les DME répondent à `GET (redacted endpoint)` sans authentification, y compris pour `mpi-client.security.authtoken` | PR 10 `CONFIGURATION.md:367-370` (vérifié le 2026-11-19) | Les mots de passe des clients OpenHIM sont lisibles par quiconque peut atteindre le (redacted port). Les changer après la correction. |
 | 28 | mpi-client journalise la valeur de chaque propriété globale au niveau INFO, mot de passe compris | mpi-client `MpiClientConfiguration.java:117` | Des secrets dans les journaux du DME. |
