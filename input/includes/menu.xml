@@ -1,0 +1,15 @@
+<ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <!-- One menu for every language: the IG Publisher copies this file into each language folder, and each
+       label switches on the page folder. Keep the English labels equal to the pages' English titles. -->
+  <li><a href="index.html">{% if page.dir contains '/fr/' %}Accueil{% else %}Home{% endif %}</a></li>
+  <li><a href="background.html">{% if page.dir contains '/fr/' %}Contexte{% else %}Background{% endif %}</a></li>
+  <li><a href="architecture.html">Architecture</a></li>
+  <li><a href="workflows.html">{% if page.dir contains '/fr/' %}Flux de travail{% else %}Workflows{% endif %}</a></li>
+  <li><a href="api.html">Transactions</a></li>
+  <li><a href="identifiers.html">{% if page.dir contains '/fr/' %}Identifiants{% else %}Identifiers{% endif %}</a></li>
+  <li><a href="configuration.html">Configuration</a></li>
+  <li><a href="artifacts.html">{% if page.dir contains '/fr/' %}Artefacts{% else %}Artifacts{% endif %}</a></li>
+  <li><a href="security.html">{% if page.dir contains '/fr/' %}Sécurité{% else %}Security{% endif %}</a></li>
+  <li><a href="known-issues.html">{% if page.dir contains '/fr/' %}Problèmes connus{% else %}Known Issues{% endif %}</a></li>
+  <li><a href="downloads.html">{% if page.dir contains '/fr/' %}Téléchargements{% else %}Downloads{% endif %}</a></li>
+</ul>

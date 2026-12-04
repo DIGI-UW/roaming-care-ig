@@ -1,0 +1,9 @@
+{% if site.data.languages.langs.size() > 1 %}
+<nav class="lang-switch" aria-label="{% if include.lang == 'fr' %}Langue{% else %}Language{% endif %}">
+{% for alang in site.data.languages.langs %}{% if alang.code == include.lang %}
+  <span aria-current="true" title="{{alang.display | escape}}">{{alang.code | upcase | escape}}</span>
+{% else %}
+  <a href="../{{alang.code | escape}}/{{page.name | escape}}" hreflang="{{alang.code | escape}}" lang="{{alang.code | escape}}" title="{{alang.display | escape}}">{{alang.code | upcase | escape}}</a>
+{% endif %}{% endfor %}
+</nav>
+{% endif %}

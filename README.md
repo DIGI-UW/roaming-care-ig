@@ -35,6 +35,8 @@ FHIR, and between the systems and their documentation, are listed in
 | `input/fsh/` | FHIR Shorthand: aliases and rule sets, naming systems, code systems, extensions, profiles, examples, CapabilityStatements |
 | `input/pagecontent/` | Narrative pages (Markdown) |
 | `input/images/` | Architecture diagram (SVG) |
+| `input/includes/menu.xml` | The navbar, with English and French labels |
+| `local-template/` | On top of `fhir2.base.template`: the header and footer colours of the first builds, and an EN/FR switch in the title band |
 | `.github/workflows/` | `test.yml` builds every pull request. `publish.yml` publishes `main` to GitHub Pages. |
 
 ## Building locally
