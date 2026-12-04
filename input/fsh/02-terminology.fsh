@@ -7,7 +7,7 @@ Description: "MSPP (Ministère de la Santé Publique et de la Population) facili
 * ^experimental = false
 * ^caseSensitive = true
 * ^content = #fragment
-* #54111 "Sainte Claire d'Assise"
+* #54111 "Sainte Claire d’Assise"
 * #75101 "Ste Anne"
 * #73106 "Ste Hélène"
 

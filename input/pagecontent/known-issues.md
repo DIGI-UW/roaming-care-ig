@@ -1,17 +1,19 @@
 These are the places where a SEDISH component departs from FHIR R4, from another component, or from its own
-documentation. Each item cites the code. Paths are relative to the named repository at the commit given on the
+documentation. Each item cites the code. Items marked **confirmed on the wire** were also seen in production
+traffic: a sample of 22 consolidated pipeline bundles taken from the OpenHIM transaction log on 2026-12-04 and
+validated against this guide's profiles. Paths are relative to the named repository at the commit given on the
 [Home](index.html) page.
 
 ### FHIR conformance of what is sent {#fhir-conformance-of-what-is-sent}
 
 | # | Issue | Where | Effect |
 |---|---|---|---|
-| 1 | The pipeline writes dateTimes with no timezone (`2026-11-20T10:15:00`), including `Observation.issued`, which is an `instant` | sedish-fhir-pipeline `models/fhir/encounter.sql:55`, `models/fhir/observation.sql:95` | Not valid FHIR when a time is present. HAPI accepted it; a strict validator does not. This guide's examples add `-05:00`. |
-| 2 | The pipeline sends JSON `null` for missing source values (e.g. `"address": null`, `"valueString": null`) | `examples/patient-no-national-id.json:23`, `models/fhir/patient.sql:50-52` | Not valid FHIR JSON. |
+| 1 | The pipeline writes dateTimes with no timezone (`2026-11-20T10:15:00`), including `Observation.issued`, which is an `instant` | sedish-fhir-pipeline `models/fhir/encounter.sql:55`, `models/fhir/observation.sql:95` | Not valid FHIR when a time is present. HAPI accepted it; a strict validator does not. This guide's examples add `-05:00`. **Confirmed on the wire**: every Encounter and Observation in the sample. |
+| 2 | The pipeline sends JSON `null` for missing source values (e.g. `"address": null`, `"valueString": null`) | `examples/patient-no-national-id.json:23`, `models/fhir/patient.sql:50-52` | Not valid FHIR JSON. **Confirmed on the wire**: empty address and birthplace parts on Patients, empty `city` values (27) and `state` values (9), an empty `address3` on 9 of 150 Locations. |
 | 3 | Concept codings have no `system` | `models/fhir/allergy_intolerance.sql:21-24`, `models/fhir/encounter.sql:59` | Codes cannot be bound or translated. Waits on concept reference tables in Consolidé (`README.md:138-141`). |
 | 4 | Reconciliation retracts by setting `status = entered-in-error` on every type, including Condition and AllergyIntolerance, which have no `status` | `loader/reconcile.py:56-62` | Those retractions are not valid FHIR. HAPI either rejects or drops the unknown element, so the Condition or allergy may stay in the summary (not verified). |
 | 5 | The SHR summary Bundle's entries are bare resources, without `fullUrl` or `resource` | shared-health-record `src/workflows/ipsWorkflows.ts:593-610` | Not a valid FHIR document Bundle, and not IPS-conformant. Not profiled here. |
-| 6a | Transaction bundles carry no `entry.fullUrl`: the pipeline's, the router's to the SHR, and the SHR's to HAPI | sedish-fhir-pipeline `loader/push_to_openhim.py:220`; fhir-router-mediator `src/router.js:54-63` | FHIR R4 validators report each entry as an error, and relative references inside such a bundle cannot be resolved against it. HAPI accepts it. This guide's examples add a `fullUrl`. |
+| 6a | Transaction bundles carry no `entry.fullUrl`: the pipeline's, the router's to the SHR, and the SHR's to HAPI | sedish-fhir-pipeline `loader/push_to_openhim.py:220`; fhir-router-mediator `src/router.js:54-63` | FHIR R4 validators report each entry as an error, and relative references inside such a bundle cannot be resolved against it. HAPI accepts it. This guide's examples add a `fullUrl`. **Confirmed on the wire**: every entry of every bundle in the sample. |
 | 6 | The router's reply is not a conformant `transaction-response`: one entry per Patient plus one for the SHR | fhir-router-mediator `src/router.js:180-189` | Clients cannot match reply entries to request entries. |
 
 ### Identity {#identity}
@@ -58,6 +60,7 @@ documentation. Each item cites the code. Paths are relative to the named reposit
 | # | Issue | Where | Effect |
 |---|---|---|---|
 | 25 | Every site client has role `emr`, which `/consolidated/fhir` and `/SHR/fhir` both allow | sedish PR 10 `packages/interoperability-layer-openhim/importer/volume/openhim-import.json:760`, `:356` | Any site's credentials can post pipeline bundles or write to the SHR. |
+| 25a | Production OpenHIM has no `isanteplus-54111` client, although PR 10's `openhim-import.json` defines one. Sainte Claire d'Assise's only client there is `claire`, which carries lab traffic | OpenHIM `/clients` on 2026-12-04; PR 10 `openhim-import.json:189`, `CONFIGURATION.md:122` | Sainte Claire's mpi-client authenticates as `isanteplus-54111`, so its Patient PUTs are refused and the real-time path does not run for that site. Its patients reach OpenCR only through the consolidated path. |
 | 26 | `/SHR/fhir` allows the role `pipeline`, which no client has | `openhim-import.json:356` | Dead configuration. |
 | 27 | The EMRs answer `GET /openmrs/ws/rest/v1/systemsetting` without authentication, including `mpi-client.security.authtoken` | PR 10 `CONFIGURATION.md:367-370` (checked 2026-11-19) | OpenHIM client passwords are readable by anyone who can reach port 8080. Rotate after fixing. |
 | 28 | mpi-client logs every global property value at INFO, including the password | mpi-client `MpiClientConfiguration.java:117` | Secrets in the EMR logs. |

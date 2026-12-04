@@ -31,8 +31,8 @@ msgstr "Haiti"
 
 # CodeSystem.concept.display
 #: CodeSystem.concept.display
-msgid "Sainte Claire d'Assise"
-msgstr "Sainte Claire d'Assise"
+msgid "Sainte Claire d’Assise"
+msgstr "Sainte Claire d’Assise"
 
 # CodeSystem.concept.display
 #: CodeSystem.concept.display
