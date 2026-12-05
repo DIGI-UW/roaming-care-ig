@@ -63,7 +63,7 @@ validated against this guide's profiles. Paths are relative to the named reposit
 | 25 | Every site client has role `emr`, which `/consolidated/fhir` and `/SHR/fhir` both allow | sedish PR 10 `packages/interoperability-layer-openhim/importer/volume/openhim-import.json:760`, `:356` | Any site's credentials can post pipeline bundles or write to the SHR. |
 | 25a | Production OpenHIM has no `isanteplus-54111` client, although PR 10's `openhim-import.json` defines one. Sainte Claire d'Assise's only client there is `claire`, which carries lab traffic | OpenHIM `/clients` on 2026-12-04; PR 10 `openhim-import.json:189`, `CONFIGURATION.md:122` | Sainte Claire's mpi-client authenticates as `isanteplus-54111`, so its Patient PUTs are refused and the real-time path does not run for that site. Its patients reach OpenCR only through the consolidated path. |
 | 26 | `/SHR/fhir` allows the role `pipeline`, which no client has | `openhim-import.json:356` | Dead configuration. |
-| 27 | The EMRs answer `GET /openmrs/ws/rest/v1/systemsetting` without authentication, including `mpi-client.security.authtoken` | PR 10 `CONFIGURATION.md:367-370` (checked 2026-11-19) | OpenHIM client passwords are readable by anyone who can reach port 8080. Rotate after fixing. |
+| 27 | The EMRs expose their OpenHIM client credentials without authentication | Reported to CHARESS (2026-11-19) | Anyone who can reach an EMR can obtain its OpenHIM credentials. Rotate the passwords once fixed. |
 | 28 | mpi-client logs every global property value at INFO, including the password | mpi-client `MpiClientConfiguration.java:117` | Secrets in the EMR logs. |
 
 ### Documentation that disagrees with the code {#documentation-that-disagrees-with-the-code}
