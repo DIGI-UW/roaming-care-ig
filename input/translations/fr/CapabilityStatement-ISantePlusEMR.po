@@ -61,6 +61,6 @@ msgstr "Avec _include=Patient:link, pour récupérer un dossier maître (golden 
 
 # CapabilityStatement.rest.resource.searchParam.documentation
 #: CapabilityStatement.rest.resource.searchParam.documentation
-msgid "registrationapp similar-patient search (instance 44 only), with :contains."
-msgstr "Recherche de patients similaires de registrationapp (instance 44 uniquement), avec :contains."
+msgid "registrationapp similar-patient search (where enabled), with :contains."
+msgstr "Recherche de patients similaires de registrationapp (là où elle est activée), avec :contains."
 

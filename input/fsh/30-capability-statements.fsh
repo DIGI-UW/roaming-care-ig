@@ -34,7 +34,7 @@ Description: "What an iSantePlus EMR does against OpenHIM `/CR/fhir` through its
 * rest[0].resource[0].searchParam[3].name = "family"
 * rest[0].resource[0].searchParam[3].definition = "http://hl7.org/fhir/SearchParameter/individual-family"
 * rest[0].resource[0].searchParam[3].type = #string
-* rest[0].resource[0].searchParam[3].documentation = "registrationapp similar-patient search (instance 44 only), with :contains."
+* rest[0].resource[0].searchParam[3].documentation = "registrationapp similar-patient search (where enabled), with :contains."
 * rest[0].resource[0].searchParam[4].name = "given"
 * rest[0].resource[0].searchParam[4].definition = "http://hl7.org/fhir/SearchParameter/individual-given"
 * rest[0].resource[0].searchParam[4].type = #string

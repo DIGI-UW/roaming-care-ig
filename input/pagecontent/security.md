@@ -33,10 +33,9 @@ These are not addressed by the exchanges themselves and need fixing in deploymen
 1. **Site credentials grant more than the site needs.** Every site client holds the role `emr`. That role also
    opens `/consolidated/fhir` and writes to `/SHR/fhir`, so any site's credentials can post pipeline bundles or
    change clinical data (Known Issue 25). Separate roles for EMRs and the pipeline would close this.
-2. **The EMRs expose their own credentials.** `GET (redacted endpoint)` answers without
-   authentication on the three instances, including `mpi-client.security.authtoken` (Known Issue 27). mpi-client
-   also writes that password to its log at INFO level (Known Issue 28). The OpenHIM client passwords should be
-   rotated once the endpoint is closed.
+2. **The EMRs expose their own credentials.** The three instances expose their OpenHIM client credentials without
+   authentication (Known Issue 27). mpi-client also writes that password to its log at INFO level (Known Issue 28).
+   The OpenHIM client passwords should be rotated once the exposure is fixed.
 3. **The summary can belong to someone else.** The xds-sender deployed today looks the patient up by iSantePlus ID,
    which repeats across sites (Known Issue 21). The SHR can also link a record to the wrong golden record through
    such an identifier (Known Issue 24a).

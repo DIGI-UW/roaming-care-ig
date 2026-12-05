@@ -33,10 +33,9 @@ Les échanges eux-mêmes ne traitent pas ces risques, qui doivent être corrigé
 1. **Les identifiants de connexion d'un site donnent plus de droits que nécessaire.** Chaque client de site a le rôle `emr`. Ce rôle
    ouvre aussi `/consolidated/fhir` et l'écriture sur `/SHR/fhir`, si bien que les identifiants de connexion de n'importe quel site permettent de publier des bundles du pipeline ou de
    modifier des données cliniques (problème connu 25). Des rôles distincts pour les DME et pour le pipeline fermeraient cette brèche.
-2. **Les DME exposent leurs propres identifiants de connexion.** `GET (redacted endpoint)` répond sans
-   authentification sur les trois instances, y compris pour `mpi-client.security.authtoken` (problème connu 27). mpi-client
-   écrit aussi ce mot de passe dans son journal au niveau INFO (problème connu 28). Les mots de passe des clients OpenHIM devraient être
-   changés une fois ce point de terminaison fermé.
+2. **Les DME exposent leurs propres identifiants de connexion.** Les trois instances exposent les identifiants de leur client
+   OpenHIM sans authentification (problème connu 27). mpi-client écrit aussi ce mot de passe dans son journal au niveau INFO
+   (problème connu 28). Les mots de passe des clients OpenHIM devraient être changés une fois l'exposition corrigée.
 3. **Le résumé du patient peut appartenir à quelqu'un d'autre.** Le xds-sender déployé aujourd'hui recherche le patient par iSantePlus ID,
    qui se répète d'un site à l'autre (problème connu 21). Le SHR peut aussi lier un dossier au mauvais dossier maître (golden record) par
    un tel identifiant (problème connu 24a).

@@ -4,7 +4,7 @@
 |---|---|---|---|
 | iSantePlus EMR | OpenMRS 2 at each site, with `santedb-mpiclient` 1.1.10-SNAPSHOT, fhir2 1.11.0 and the iSantePlus registry search | Sends each site-local Patient in real time; searches the registry; shows the golden id and the person's other site records; fetches the cross-site summary | [iSantePlus EMR](CapabilityStatement-ISantePlusEMR.html) |
 | CHARESS site sync | `facility_syncronization.py` on each site (cron) and `central_syncronization.py` on the Consolidé host | Copies site database rows to Consolidé. Not FHIR | none |
-| Consolidé | MySQL `Consolidé database` on the CHARESS host | Holds every site's rows, each keyed by `mspp_code` plus the site's local integer id | none |
+| Consolidé | A central MySQL database | Holds every site's rows, each keyed by `mspp_code` plus the site's local integer id | none |
 | Consolidated pipeline | [DIGI-UW/sedish-fhir-pipeline](https://github.com/DIGI-UW/sedish-fhir-pipeline): SQLMesh models plus a Python loader, deployed as `data-pipeline-consolidated-server` | Turns Consolidé into FHIR and posts transaction bundles every 30 seconds | [Consolidated pipeline](CapabilityStatement-ConsolidatedPipeline.html) |
 | OpenHIM | Interoperability layer | Authenticates every client with HTTP Basic and routes by channel | see [Transactions](api.html#openhim-channels) |
 | FHIR router mediator | [DIGI-UW/fhir-router-mediator](https://github.com/DIGI-UW/fhir-router-mediator) | Splits pipeline bundles: Patients to OpenCR, the whole bundle to the SHR | [FHIR router](CapabilityStatement-FHIRRouterMediator.html) |
@@ -30,7 +30,7 @@ path B.
 ### Path B: scheduled consolidated {#path-b-scheduled-consolidated}
 
 1. **Site to Consolidé (not FHIR).** On each site, a cron job sends batches of unsynced rows as JSON over HTTPS
-   to the central server, which writes them into `Consolidé database`. The CHARESS documentation gives the
+   to the central server, which writes them into the Consolidé database. The CHARESS documentation gives the
    schedule as every 10 minutes. The sync programs are not in any repository this guide was built from.
 2. **Consolidé to FHIR.** Every 30 seconds the pipeline does the following:
    * copies changed rows into its own MySQL (SYNC mode), comparing timestamps where a table has them and a hash

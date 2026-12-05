@@ -1,7 +1,7 @@
 CodeSystem: MsppSiteCodeSystem
 Id: mspp-site
 Title: "MSPP site codes"
-Description: "MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. Only the three SEDISH roaming-care sites are listed; the code system holds every MSPP facility code."
+Description: "MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. The codes listed are placeholders for this guide's examples; the code system holds every MSPP facility code."
 * ^url = $mspp-site
 * ^status = #active
 * ^experimental = false

@@ -4,7 +4,7 @@
 |---|---|---|---|
 | DME iSantePlus | OpenMRS 2 dans chaque site, avec `santedb-mpiclient` 1.1.10-SNAPSHOT, fhir2 1.11.0 et la recherche dans le registre d'iSantePlus | Envoie chaque Patient local en temps réel ; interroge le registre ; affiche l'identifiant SEDISH (CRUID) et les dossiers de la personne dans les autres sites ; récupère le résumé du patient multisite | [DME iSantePlus](CapabilityStatement-ISantePlusEMR.html) |
 | Synchronisation des sites CHARESS | `facility_syncronization.py` sur chaque site (cron) et `central_syncronization.py` sur l'hôte de Consolidé | Copie les lignes de la base de données du site vers Consolidé. Pas de FHIR | aucune |
-| Consolidé | MySQL `Consolidé database` sur l'hôte CHARESS | Contient les lignes de tous les sites, chacune identifiée par `mspp_code` et l'identifiant entier local du site | aucune |
+| Consolidé | Une base de données MySQL centrale | Contient les lignes de tous les sites, chacune identifiée par `mspp_code` et l'identifiant entier local du site | aucune |
 | Pipeline consolidé | [DIGI-UW/sedish-fhir-pipeline](https://github.com/DIGI-UW/sedish-fhir-pipeline) : modèles SQLMesh et un chargeur Python, déployé sous le nom `data-pipeline-consolidated-server` | Convertit Consolidé en FHIR et envoie des bundles de transaction toutes les 30 secondes | [Pipeline consolidé](CapabilityStatement-ConsolidatedPipeline.html) |
 | OpenHIM | Couche d'interopérabilité | Authentifie chaque client par HTTP Basic et achemine par canal | voir [Transactions](api.html#openhim-channels) |
 | Médiateur routeur FHIR | [DIGI-UW/fhir-router-mediator](https://github.com/DIGI-UW/fhir-router-mediator) | Répartit les bundles du pipeline : les Patients vers OpenCR, le bundle entier vers le SHR | [Routeur FHIR](CapabilityStatement-FHIRRouterMediator.html) |
@@ -30,7 +30,7 @@ l'enregistrement suivant ou par la voie B.
 ### Voie B : voie consolidée planifiée {#path-b-scheduled-consolidated}
 
 1. **Du site vers Consolidé (hors FHIR).** Sur chaque site, une tâche cron envoie des lots de lignes non
-   synchronisées en JSON sur HTTPS au serveur central, qui les écrit dans `Consolidé database`. La documentation de
+   synchronisées en JSON sur HTTPS au serveur central, qui les écrit dans la base de données de Consolidé. La documentation de
    CHARESS indique une fréquence de 10 minutes. Les programmes de synchronisation ne se trouvent dans aucun des
    dépôts à partir desquels ce guide a été établi.
 2. **De Consolidé vers FHIR.** Toutes les 30 secondes, le pipeline effectue les opérations suivantes :

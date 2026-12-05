@@ -1,5 +1,5 @@
 // Clinical resources reach the SHR only through the consolidated pipeline. The EMRs' own clinical push
-// (xds-sender XDS.b to the retired sedish.net) is not part of SEDISH roaming care.
+// (xds-sender XDS.b to the retired national XDS.b repository) is not part of SEDISH roaming care.
 
 Profile: SEDISHLocation
 Parent: Location
