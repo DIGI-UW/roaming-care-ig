@@ -16,6 +16,6 @@ msgstr "Saisie Première visite adulte"
 
 # Reference.display
 #: Reference.display
-msgid "Ste Anne"
-msgstr "Ste Anne"
+msgid "Site A"
+msgstr "Site A"
 

@@ -6,8 +6,8 @@ msgstr "Golden Record"
 
 # Coding.display
 #: Coding.display
-msgid "Ste Anne"
-msgstr "Ste Anne"
+msgid "Site A"
+msgstr "Site A"
 
 # Address.city
 #: Address.city

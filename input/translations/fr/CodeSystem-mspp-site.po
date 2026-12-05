@@ -31,16 +31,16 @@ msgstr "Haiti"
 
 # CodeSystem.concept.display
 #: CodeSystem.concept.display
-msgid "Sainte Claire d’Assise"
-msgstr "Sainte Claire d’Assise"
+msgid "Site B"
+msgstr "Site B"
 
 # CodeSystem.concept.display
 #: CodeSystem.concept.display
-msgid "Ste Anne"
-msgstr "Ste Anne"
+msgid "Site A"
+msgstr "Site A"
 
 # CodeSystem.concept.display
 #: CodeSystem.concept.display
-msgid "Ste Hélène"
-msgstr "Ste Hélène"
+msgid "Site C"
+msgstr "Site C"
 

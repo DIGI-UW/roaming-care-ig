@@ -34,7 +34,7 @@ Description: "What an iSantePlus EMR does against OpenHIM `/CR/fhir` through its
 * rest[0].resource[0].searchParam[3].name = "family"
 * rest[0].resource[0].searchParam[3].definition = "http://hl7.org/fhir/SearchParameter/individual-family"
 * rest[0].resource[0].searchParam[3].type = #string
-* rest[0].resource[0].searchParam[3].documentation = "registrationapp similar-patient search (instance 44 only), with :contains."
+* rest[0].resource[0].searchParam[3].documentation = "registrationapp similar-patient search (where enabled), with :contains."
 * rest[0].resource[0].searchParam[4].name = "given"
 * rest[0].resource[0].searchParam[4].definition = "http://hl7.org/fhir/SearchParameter/individual-given"
 * rest[0].resource[0].searchParam[4].type = #string
@@ -64,7 +64,7 @@ Description: "The part of OpenCR's FHIR API that SEDISH uses, reached through th
 * date = "2026-12-04"
 * kind = #instance
 * implementation.description = "OpenCR, image itechuw/opencr:develop (client-registry-fork develop at 1a5a945), behind OpenHIM"
-* implementation.url = "https://openhimcore.haitihie.uwdigi.org/CR/fhir"
+* implementation.url = "https://openhimcore.example.org/CR/fhir"
 * fhirVersion = #4.0.1
 * format[0] = #json
 * rest[0].mode = #server
@@ -127,7 +127,7 @@ Description: "The SHR mediator (DIGI-UW/shared-health-record, develop) in front 
 * date = "2026-12-04"
 * kind = #instance
 * implementation.description = "SHR mediator, image itechuw/shared-health-record:develop (shared-health-record develop at 127f58a), with HAPI FHIR 7.0.3"
-* implementation.url = "https://openhimcore.haitihie.uwdigi.org/SHR/fhir"
+* implementation.url = "https://openhimcore.example.org/SHR/fhir"
 * fhirVersion = #4.0.1
 * format[0] = #json
 * rest[0].mode = #server

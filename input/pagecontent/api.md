@@ -1,5 +1,4 @@
-All interactions go through OpenHIM core, publicly at `https://openhimcore.<domain>` (`openhimcore.haitihie.uwdigi.org`
-in production), and at `http://openhim-core:5001` from inside the stack. Every caller uses HTTP Basic auth with
+All interactions go through OpenHIM core, publicly at `https://openhimcore.<domain>`, and at `http://openhim-core:5001` from inside the stack. Every caller uses HTTP Basic auth with
 its own OpenHIM client, and OpenHIM checks the client's roles against the channel. Use `openhimcore.*`, not
 `openhimconsole.*`: a request to the console host returns 200 and does nothing.
 
@@ -18,7 +17,7 @@ its own OpenHIM client, and OpenHIM checks the client's roles against the channe
 
 | Client | Holder |
 |---|---|
-| `isanteplus-54111`, `isanteplus-75101`, `isanteplus-73106` | The three SEDISH EMRs (`mpi-client.msg.sendingApplication`) |
+| `isanteplus-<MSPP code>`, one per site | The SEDISH EMRs (`mpi-client.msg.sendingApplication`) |
 | `consolidated` | Consolidated pipeline and FHIR router |
 | `openshr` | SHR mediator, for its OpenCR lookups |
 | `ips` | ips module (`ips.username`) |
@@ -65,7 +64,7 @@ Content-Type: application/fhir+json
 | One record | `GET /CR/fhir/Patient/{id}?_format=json` |
 | Golden record and its site records | `GET /CR/fhir/Patient?_id={golden id}&_include=Patient:link` |
 | Golden id of a site record | `GET /CR/fhir/Patient?identifier=http://sedish-haiti.org/fhir/source-key\|{key}&_include=Patient:link` |
-| Similar patients (registrationapp, instance 44) | `GET /CR/fhir/Patient?family:contains=…&given:contains=…&birthdate=…&gender=…`, plus `phone`, `address-state:contains` and `address-city:contains` when known; a fuzzy birth date is sent as a `birthdate` range |
+| Similar patients (registrationapp, where enabled) | `GET /CR/fhir/Patient?family:contains=…&given:contains=…&birthdate=…&gender=…`, plus `phone`, `address-state:contains` and `address-city:contains` when known; a fuzzy birth date is sent as a `birthdate` range |
 
 A golden record carries `meta.tag.code = 5c827da5-4858-4f3d-a50c-62ece001efea` (display "Golden Record", no
 system) and `link`s of type `seealso` to its site records. A site record carries a `refer` link to its golden

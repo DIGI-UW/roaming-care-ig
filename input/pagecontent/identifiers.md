@@ -29,7 +29,7 @@ blank.
 
 | Tag system | Code | Set by | Meaning |
 |---|---|---|---|
-| [`http://sedish-haiti.org/fhir/mspp-site`](CodeSystem-mspp-site.html) | MSPP code, e.g. `75101` | Pipeline, on every resource except Location | The site that recorded the resource. The EMR registry search shows it as the record's site. |
+| [`http://sedish-haiti.org/fhir/mspp-site`](CodeSystem-mspp-site.html) | MSPP code, e.g. `00001` | Pipeline, on every resource except Location | The site that recorded the resource. The EMR registry search shows it as the record's site. |
 | [`http://sedish-haiti.org/fhir/source`](CodeSystem-sedish-source.html) | `consolidated-pipeline` | Pipeline loader | Written by the pipeline. Reconciliation retracts only these. |
 | [`http://openclientregistry.org/fhir/clientid`](CodeSystem-opencr-clientid.html) | OpenHIM client id | OpenCR; the router when enriching | Which client wrote the source record. The router uses it to tell an EMR's record from its own. |
 | [`http://openclientregistry.org/fhir/cruid`](CodeSystem-opencr-cruid.html) | golden record id | OpenCR, on its reply to a write only (never stored) | The golden record of the returned source record. |
@@ -56,7 +56,7 @@ blank.
 | MedicationStatement, Immunization | uuid of the source obs group |
 | Condition | `cond-` + MD5 of site, encounter, location, group, code and date |
 | MedicationRequest | `medreq-` + MD5 of site, encounter, location and drug |
-| Location | MSPP code, prefixed `id-` when it is all digits (`id-75101`) |
+| Location | MSPP code, prefixed `id-` when it is all digits (`id-00001`) |
 
 Characters outside `[A-Za-z0-9.-]` are replaced by `-`. References are literal and relative
 (`Patient/{id}`) and never `urn:uuid`, because the router discards `fullUrl`. Clinical resources always

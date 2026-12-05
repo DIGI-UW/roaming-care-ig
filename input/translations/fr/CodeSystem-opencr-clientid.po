@@ -21,8 +21,8 @@ msgstr "Digital Initiatives Group, University of Washington (DIGI)"
 
 # CodeSystem.description
 #: CodeSystem.description
-msgid "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-75101` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
-msgstr "Étiquette qu'OpenCR ajoute à un dossier source pour nommer le client OpenHIM qui l'a écrit (par exemple `isanteplus-75101` ou `consolidated`). Le routeur FHIR la lit pour distinguer un dossier écrit par un DME d'un dossier qui appartient au pipeline. Son URI est `systems.CRBaseURI` + `/clientid`."
+msgid "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
+msgstr "Étiquette qu'OpenCR ajoute à un dossier source pour nommer le client OpenHIM qui l'a écrit (par exemple `isanteplus-00001` ou `consolidated`). Le routeur FHIR la lit pour distinguer un dossier écrit par un DME d'un dossier qui appartient au pipeline. Son URI est `systems.CRBaseURI` + `/clientid`."
 
 # Coding.display
 #: Coding.display

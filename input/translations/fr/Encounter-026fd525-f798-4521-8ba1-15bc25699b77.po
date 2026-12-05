@@ -6,6 +6,6 @@ msgstr "Visit"
 
 # Reference.display
 #: Reference.display
-msgid "Ste Anne"
-msgstr "Ste Anne"
+msgid "Site A"
+msgstr "Site A"
 

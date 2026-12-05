@@ -51,7 +51,7 @@ from OpenCR's golden record and every linked site record.
 | In scope | Out of scope |
 |---|---|
 | Patient identity: the EMR real-time feed, the pipeline feed, OpenCR matching, golden records | The CHARESS site-to-Consolidé sync, which is JSON over HTTPS and not FHIR (described on [Architecture](architecture.html) only) |
-| Clinical records sent by the pipeline: Encounter, visit, Observation, Condition, AllergyIntolerance, MedicationRequest, MedicationStatement, Immunization, Location | xds-sender's XDS.b clinical push to the retired `sedish.net` |
+| Clinical records sent by the pipeline: Encounter, visit, Observation, Condition, AllergyIntolerance, MedicationRequest, MedicationStatement, Immunization, Location | xds-sender's XDS.b clinical push to the retired national XDS.b repository |
 | The OpenHIM channels, clients and authentication these use | Lab exchange with OpenELIS / LNSP (HL7 v2, XDS.b) |
 | The consolidated summary served at `/SHR/ips` | The national biometric deduplication service (JSON); only its output, the fpnid identifier, is in scope |
 

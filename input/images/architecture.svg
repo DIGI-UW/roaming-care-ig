@@ -10,9 +10,9 @@
   <rect x="20" y="60" width="190" height="300" rx="8" fill="#f1f5f9" stroke="#334155"/>
   <text x="115" y="88" text-anchor="middle" font-weight="bold">iSantePlus EMRs</text>
   <text x="115" y="108" text-anchor="middle">OpenMRS 2 + mpi-client</text>
-  <text x="115" y="300" text-anchor="middle" font-size="12">Ste Anne (75101)</text>
-  <text x="115" y="318" text-anchor="middle" font-size="12">Sainte Claire d'Assise (54111)</text>
-  <text x="115" y="336" text-anchor="middle" font-size="12">Ste Hélène (73106)</text>
+  <text x="115" y="300" text-anchor="middle" font-size="12">Site A (00001)</text>
+  <text x="115" y="318" text-anchor="middle" font-size="12">Site B (00002)</text>
+  <text x="115" y="336" text-anchor="middle" font-size="12">Site C (00003)</text>
 
   <rect x="450" y="40" width="170" height="510" rx="8" fill="#fefce8" stroke="#854d0e"/>
   <text x="535" y="66" text-anchor="middle" font-weight="bold">OpenHIM</text>
@@ -37,7 +37,7 @@
 
   <rect x="20" y="470" width="190" height="80" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
   <text x="115" y="500" text-anchor="middle" font-weight="bold">Consolidé</text>
-  <text x="115" y="520" text-anchor="middle" font-size="12">consolidated_db (MySQL),</text>
+  <text x="115" y="520" text-anchor="middle" font-size="12">central MySQL database,</text>
   <text x="115" y="536" text-anchor="middle" font-size="12">all sites, keyed by mspp_code</text>
 
   <rect x="240" y="470" width="180" height="80" rx="8" fill="#ede9fe" stroke="#6d28d9"/>

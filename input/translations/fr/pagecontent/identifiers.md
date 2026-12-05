@@ -29,7 +29,7 @@ vide.
 
 | Système d'étiquette | Code | Posée par | Signification |
 |---|---|---|---|
-| [`http://sedish-haiti.org/fhir/mspp-site`](CodeSystem-mspp-site.html) | Code MSPP, p. ex. `75101` | Pipeline, sur chaque ressource sauf Location | Le site qui a enregistré la ressource. La recherche dans le registre du DME l'affiche comme site du dossier. |
+| [`http://sedish-haiti.org/fhir/mspp-site`](CodeSystem-mspp-site.html) | Code MSPP, p. ex. `00001` | Pipeline, sur chaque ressource sauf Location | Le site qui a enregistré la ressource. La recherche dans le registre du DME l'affiche comme site du dossier. |
 | [`http://sedish-haiti.org/fhir/source`](CodeSystem-sedish-source.html) | `consolidated-pipeline` | Chargeur du pipeline | Écrite par le pipeline. La réconciliation ne retire que ces ressources. |
 | [`http://openclientregistry.org/fhir/clientid`](CodeSystem-opencr-clientid.html) | Id du client OpenHIM | OpenCR ; le routeur lors de l'enrichissement | Le client qui a écrit le dossier source. Le routeur s'en sert pour distinguer le dossier d'un DME du sien. |
 | [`http://openclientregistry.org/fhir/cruid`](CodeSystem-opencr-cruid.html) | id du dossier maître | OpenCR, uniquement dans sa réponse à une écriture (jamais conservée) | Le dossier maître du dossier source renvoyé. |
@@ -56,7 +56,7 @@ vide.
 | MedicationStatement, Immunization | uuid du groupe d'obs source |
 | Condition | `cond-` + MD5 du site, de la rencontre, du lieu, du groupe, du code et de la date |
 | MedicationRequest | `medreq-` + MD5 du site, de la rencontre, du lieu et du médicament |
-| Location | code MSPP, préfixé par `id-` s'il ne contient que des chiffres (`id-75101`) |
+| Location | code MSPP, préfixé par `id-` s'il ne contient que des chiffres (`id-00001`) |
 
 Les caractères hors de `[A-Za-z0-9.-]` sont remplacés par `-`. Les références sont littérales et relatives
 (`Patient/{id}`), jamais `urn:uuid`, car le routeur ignore `fullUrl`. Les ressources cliniques référencent toujours

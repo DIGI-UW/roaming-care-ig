@@ -55,7 +55,7 @@ l'assemble à partir du dossier maître d'OpenCR et de chaque dossier de site li
 | Inclus | Exclu |
 |---|---|
 | Identité du patient : le flux en temps réel du DME, le flux du pipeline, l'appariement OpenCR, les dossiers maîtres | La synchronisation CHARESS des sites vers Consolidé, qui est du JSON sur HTTPS et non du FHIR (décrite uniquement sur la page [Architecture](architecture.html)) |
-| Les données cliniques envoyées par le pipeline : Encounter, visite, Observation, Condition, AllergyIntolerance, MedicationRequest, MedicationStatement, Immunization, Location | L'envoi clinique XDS.b de xds-sender vers `sedish.net`, retiré du service |
+| Les données cliniques envoyées par le pipeline : Encounter, visite, Observation, Condition, AllergyIntolerance, MedicationRequest, MedicationStatement, Immunization, Location | L'envoi clinique XDS.b de xds-sender vers l'ancien dépôt national XDS.b, retiré du service |
 | Les canaux, clients et l'authentification OpenHIM qu'elles utilisent | L'échange de laboratoire avec OpenELIS / LNSP (HL7 v2, XDS.b) |
 | Le résumé consolidé servi à `/SHR/ips` | Le service national de dédoublonnage biométrique (JSON) ; seul son résultat, l'identifiant fpnid, est inclus |
 

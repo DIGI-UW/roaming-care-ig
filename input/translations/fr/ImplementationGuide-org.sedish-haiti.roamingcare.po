@@ -31,8 +31,8 @@ msgstr "Haïti"
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
-msgid "Adult follow-up encounter at Ste Anne"
-msgstr "Rencontre de suivi adulte à Ste Anne"
+msgid "Adult follow-up encounter at Site A"
+msgstr "Rencontre de suivi adulte à Site A"
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -148,23 +148,23 @@ msgstr "Le type d'identifiant OpenMRS iSantePlus ID (uuid `05a29f94-c0ed-11e2-94
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
-msgid "Marie Exemple at Sainte Claire d'Assise, as the EMR sends it"
-msgstr "Marie Exemple à Sainte Claire d'Assise, telle que le DME l'envoie"
+msgid "Marie Exemple at Site B, as the EMR sends it"
+msgstr "Marie Exemple à Site B, telle que le DME l'envoie"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "The patient registered again at Sainte Claire d'Assise (OpenHIM client isanteplus-54111) after the clerk found her in the national registry. New local uuid, new local iSantePlus ID and Code National, new source key. OpenCR links it to the same golden record on the biometric national code."
-msgstr "La patiente enregistrée à nouveau à Sainte Claire d'Assise (client OpenHIM isanteplus-54111) après que l'agent d'enregistrement l'a trouvée dans le registre national. Nouvel uuid local, nouveaux iSantePlus ID et Code National locaux, nouvelle clé source. OpenCR lie ce dossier au même dossier maître (golden record) grâce au code national biométrique."
+msgid "The patient registered again at Site B (OpenHIM client isanteplus-00002) after the clerk found her in the national registry. New local uuid, new local iSantePlus ID and Code National, new source key. OpenCR links it to the same golden record on the biometric national code."
+msgstr "La patiente enregistrée à nouveau à Site B (client OpenHIM isanteplus-00002) après que l'agent d'enregistrement l'a trouvée dans le registre national. Nouvel uuid local, nouveaux iSantePlus ID et Code National locaux, nouvelle clé source. OpenCR lie ce dossier au même dossier maître (golden record) grâce au code national biométrique."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
-msgid "Marie Exemple at Ste Anne, as the EMR sends it"
-msgstr "Marie Exemple à Ste Anne, telle que le DME l'envoie"
+msgid "Marie Exemple at Site A, as the EMR sends it"
+msgstr "Marie Exemple à Site A, telle que le DME l'envoie"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb from the Ste Anne EMR (OpenHIM client isanteplus-75101), right after registration."
-msgstr "PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb depuis le DME de Ste Anne (client OpenHIM isanteplus-75101), juste après l'enregistrement."
+msgid "PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb from the Site A EMR (OpenHIM client isanteplus-00001), right after registration."
+msgstr "PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb depuis le DME de Site A (client OpenHIM isanteplus-00001), juste après l'enregistrement."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -198,8 +198,8 @@ msgstr "Étiquette d'id de client OpenCR"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-75101` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
-msgstr "Étiquette qu'OpenCR ajoute à un dossier source pour nommer le client OpenHIM qui l'a écrit (par exemple `isanteplus-75101` ou `consolidated`). Le routeur FHIR la lit pour distinguer un dossier écrit par un DME d'un dossier appartenant au pipeline. Son URI est `systems.CRBaseURI` + `/clientid`."
+msgid "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
+msgstr "Étiquette qu'OpenCR ajoute à un dossier source pour nommer le client OpenHIM qui l'a écrit (par exemple `isanteplus-00001` ou `consolidated`). Le routeur FHIR la lit pour distinguer un dossier écrit par un DME d'un dossier appartenant au pipeline. Son URI est `systems.CRBaseURI` + `/clientid`."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -218,8 +218,8 @@ msgstr "OpenCR : dossier maître (golden record) et ses dossiers de site"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Ste Anne record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the `consolidated` client id; the EMR registry search shows the site from that tag. The next EMR save at Ste Anne replaces `meta.tag` and drops them again. The Sainte Claire record was never enriched and has no site tag."
-msgstr "Réponse à GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, l'appel que font la recherche dans le registre du DME et le résumé du SHR pour lister tous les dossiers de site d'une personne. Le dossier de Ste Anne a été écrit par le DME puis enrichi par le pipeline (qui a ajouté un lieu de naissance que le DME n'avait pas envoyé), si bien qu'il porte aussi l'étiquette de site MSPP et l'id de client `consolidated` ; la recherche dans le registre du DME affiche le site d'après cette étiquette. Le prochain enregistrement du DME à Ste Anne remplace `meta.tag` et les supprime à nouveau. Le dossier de Sainte Claire n'a jamais été enrichi et n'a pas d'étiquette de site."
+msgid "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Site A record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the `consolidated` client id; the EMR registry search shows the site from that tag. The next EMR save at Site A replaces `meta.tag` and drops them again. The Site B record was never enriched and has no site tag."
+msgstr "Réponse à GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, l'appel que font la recherche dans le registre du DME et le résumé du SHR pour lister tous les dossiers de site d'une personne. Le dossier de Site A a été écrit par le DME puis enrichi par le pipeline (qui a ajouté un lieu de naissance que le DME n'avait pas envoyé), si bien qu'il porte aussi l'étiquette de site MSPP et l'id de client `consolidated` ; la recherche dans le registre du DME affiche le site d'après cette étiquette. Le prochain enregistrement du DME à Site A remplace `meta.tag` et les supprime à nouveau. Le dossier de Site B n'a jamais été enrichi et n'a pas d'étiquette de site."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -238,8 +238,8 @@ msgstr "Allergie à la pénicilline"
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
-msgid "Pipeline bundle for Marie Exemple at Ste Anne"
-msgstr "Bundle du pipeline pour Marie Exemple à Ste Anne"
+msgid "Pipeline bundle for Marie Exemple at Site A"
+msgstr "Bundle du pipeline pour Marie Exemple à Site A"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
@@ -446,8 +446,8 @@ msgstr "Clé source SEDISH"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "The key SEDISH uses to say which site-local patient record a Patient is: `{MSPP site code}-{OpenMRS patient_id}`, for example `75101-1234`. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's `internalid` systems, and the SHR's `/ips/Patient/source-key/{key}` lookup key."
-msgstr "La clé qu'utilise SEDISH pour indiquer à quel dossier patient local au site correspond un Patient : `{MSPP site code}-{OpenMRS patient_id}`, par exemple `75101-1234`. Le mpi-client du DME et le pipeline consolidé la construisent de la même façon : les deux flux aboutissent donc à un seul dossier source OpenCR. C'est l'un des systèmes `internalid` d'OpenCR, et la clé de recherche `/ips/Patient/source-key/{key}` du SHR."
+msgid "The key SEDISH uses to say which site-local patient record a Patient is: `{MSPP site code}-{OpenMRS patient_id}`, for example `00001-1234`. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's `internalid` systems, and the SHR's `/ips/Patient/source-key/{key}` lookup key."
+msgstr "La clé qu'utilise SEDISH pour indiquer à quel dossier patient local au site correspond un Patient : `{MSPP site code}-{OpenMRS patient_id}`, par exemple `00001-1234`. Le mpi-client du DME et le pipeline consolidé la construisent de la même façon : les deux flux aboutissent donc à un seul dossier source OpenCR. C'est l'un des systèmes `internalid` d'OpenCR, et la clé de recherche `/ips/Patient/source-key/{key}` du SHR."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -500,18 +500,18 @@ msgstr "SHR : ce qu'il stocke dans HAPI"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "The transaction the SHR mediator sends to HAPI after receiving the router's bundle for Marie Exemple at Ste Anne: the Patient reduced to a stub with a refer link, a stub for the golden record (tag code only, no system), and the clinical resources unchanged, still referring to Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."
-msgstr "La transaction que le médiateur SHR envoie à HAPI après avoir reçu le bundle du routeur pour Marie Exemple à Ste Anne : le Patient réduit à une stub avec un lien refer, une stub pour le dossier maître (code d'étiquette seulement, sans système), et les ressources cliniques inchangées, qui font toujours référence à Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."
+msgid "The transaction the SHR mediator sends to HAPI after receiving the router's bundle for Marie Exemple at Site A: the Patient reduced to a stub with a refer link, a stub for the golden record (tag code only, no system), and the clinical resources unchanged, still referring to Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."
+msgstr "La transaction que le médiateur SHR envoie à HAPI après avoir reçu le bundle du routeur pour Marie Exemple à Site A : le Patient réduit à une stub avec un lien refer, une stub pour le dossier maître (code d'étiquette seulement, sans système), et les ressources cliniques inchangées, qui font toujours référence à Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
-msgid "Ste Anne"
-msgstr "Ste Anne"
+msgid "Site A"
+msgstr "Site A"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "The Ste Anne site, MSPP code 75101."
-msgstr "Le site de Ste Anne, code MSPP 75101."
+msgid "The Site A site, MSPP code 00001."
+msgstr "Le site de Site A, code MSPP 00001."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -525,8 +525,8 @@ msgstr "Vaccination"
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
-msgid "Visit at Ste Anne"
-msgstr "Visite à Ste Anne"
+msgid "Visit at Site A"
+msgstr "Visite à Site A"
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name

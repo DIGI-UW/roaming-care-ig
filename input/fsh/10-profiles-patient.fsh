@@ -39,7 +39,7 @@ official given and family name, gender and birth date (rules 2 and 5), the mothe
 * identifier[sourceKey].system = $source-key (exactly)
 * identifier[sourceKey].use = #official
 * identifier[sourceKey].type.text = "SEDISH Source Key"
-* identifier[sourceKey].value ^short = "{MSPP site code}-{OpenMRS patient_id}, e.g. 75101-1234"
+* identifier[sourceKey].value ^short = "{MSPP site code}-{OpenMRS patient_id}, e.g. 00001-1234"
 * identifier[sourceKey] ^short = "Which site-local record this is; OpenCR internalid"
 * identifier[isantePlusId].system = $isanteplus-id (exactly)
 * identifier[isantePlusId] ^short = "iSantePlus ID (issued per site, not unique nationally)"

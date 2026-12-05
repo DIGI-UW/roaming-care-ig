@@ -50,7 +50,7 @@ receiver knows not to expect them, while a sender that has the data is still fre
 | Term | Meaning |
 |---|---|
 | iSantePlus | The OpenMRS-based EMR used at Haitian sites, maintained by CHARESS. Its user interface is in French. |
-| MSPP code | The Ministry of Health's (Ministère de la Santé Publique et de la Population) identifier for a facility, e.g. `75101` for Ste Anne. |
+| MSPP code | The Ministry of Health's (Ministère de la Santé Publique et de la Population) identifier for a facility, e.g. `00001` for Site A. |
 | Site-local record | One patient as registered at one site. A person registered at three sites has three. |
 | Source key | `{MSPP code}-{OpenMRS patient_id}`: the SEDISH identifier of a site-local record. See [Identifiers](identifiers.html). |
 | OpenCR | The client registry. It matches site-local records that belong to the same person. |

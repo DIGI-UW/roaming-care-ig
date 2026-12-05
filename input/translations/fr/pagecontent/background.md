@@ -53,7 +53,7 @@ donnée reste libre de l'envoyer.
 | Terme | Signification |
 |---|---|
 | iSantePlus | Le DME basé sur OpenMRS utilisé dans les sites haïtiens, maintenu par CHARESS. Son interface utilisateur est en français. |
-| Code MSPP | L'identifiant d'un établissement attribué par le Ministère de la Santé Publique et de la Population, par exemple `75101` pour Ste Anne. |
+| Code MSPP | L'identifiant d'un établissement attribué par le Ministère de la Santé Publique et de la Population, par exemple `00001` pour Site A. |
 | Dossier local | Un patient tel qu'enregistré dans un site. Une personne enregistrée dans trois sites en a trois. |
 | Clé source | `{MSPP code}-{OpenMRS patient_id}` : l'identifiant SEDISH d'un dossier local. Voir [Identifiants](identifiers.html). |
 | OpenCR | Le registre national. Il apparie les dossiers locaux qui appartiennent à la même personne. |

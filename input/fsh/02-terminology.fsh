@@ -1,15 +1,15 @@
 CodeSystem: MsppSiteCodeSystem
 Id: mspp-site
 Title: "MSPP site codes"
-Description: "MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. Only the three SEDISH roaming-care sites are listed; the code system holds every MSPP facility code."
+Description: "MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. The codes listed are placeholders for this guide's examples; the code system holds every MSPP facility code."
 * ^url = $mspp-site
 * ^status = #active
 * ^experimental = false
 * ^caseSensitive = true
 * ^content = #fragment
-* #54111 "Sainte Claire d’Assise"
-* #75101 "Ste Anne"
-* #73106 "Ste Hélène"
+* #00002 "Site B"
+* #00001 "Site A"
+* #00003 "Site C"
 
 CodeSystem: SourceTagCodeSystem
 Id: sedish-source
@@ -47,7 +47,7 @@ Description: "Tag OpenCR adds to the Patient it returns from a write (never to t
 CodeSystem: ClientIdTagCodeSystem
 Id: opencr-clientid
 Title: "OpenCR client id tag"
-Description: "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-75101` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
+Description: "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
 * ^url = $clientid
 * ^status = #active
 * ^experimental = false

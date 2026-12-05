@@ -1,5 +1,5 @@
 // Clinical resources reach the SHR only through the consolidated pipeline. The EMRs' own clinical push
-// (xds-sender XDS.b to the retired sedish.net) is not part of SEDISH roaming care.
+// (xds-sender XDS.b to the retired national XDS.b repository) is not part of SEDISH roaming care.
 
 Profile: SEDISHLocation
 Parent: Location
@@ -13,7 +13,7 @@ Description: "An iSantePlus site, built by the pipeline from Consolidé `locatio
 * ^description.extension[=].extension[+].url = "content"
 * ^description.extension[=].extension[=].valueMarkdown = "Un site iSantePlus, construit par le pipeline à partir de `locations` de Consolidé (`models/fhir/location.sql`). Une par code d'établissement MSPP ; toutes sont renvoyées à chaque cycle du pipeline. Son id n'est pas l'uuid de la Location du DME."
 * id 1..1 MS
-* id ^short = "MSPP code, prefixed with id- when all digits (e.g. id-75101)"
+* id ^short = "MSPP code, prefixed with id- when all digits (e.g. id-00001)"
 * name 1..1 MS
 * status MS
 * address MS

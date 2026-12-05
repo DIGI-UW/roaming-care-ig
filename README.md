@@ -63,7 +63,7 @@ build.
 * Wire URIs are kept as they are sent: identifier systems under `http://isanteplus.org/openmrs/fhir2/` and
   `http://sedish-haiti.org/fhir/`, and the OpenMRS extensions under `http://fhir.openmrs.org/ext/`. Definitions
   owned by this guide use its canonical.
-* Examples follow one fictional patient, Marie Exemple, at Ste Anne (75101) and Sainte Claire d'Assise (54111),
+* Examples follow one fictional patient, Marie Exemple, at Site A (00001) and Site B (00002),
   and reference each other consistently. Do not use real people's names or identifiers.
 * Never put credentials in examples or pages.
 

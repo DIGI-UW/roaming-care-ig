@@ -1,5 +1,4 @@
-Toutes les interactions passent par OpenHIM core, publiquement à `https://openhimcore.<domain>` (`openhimcore.haitihie.uwdigi.org`
-en production), et à `http://openhim-core:5001` depuis l'intérieur de la pile. Chaque appelant utilise
+Toutes les interactions passent par OpenHIM core, publiquement à `https://openhimcore.<domain>`, et à `http://openhim-core:5001` depuis l'intérieur de la pile. Chaque appelant utilise
 l'authentification HTTP Basic avec son propre client OpenHIM, et OpenHIM vérifie les rôles du client par rapport au
 canal. Utilisez `openhimcore.*`, et non `openhimconsole.*` : une requête vers l'hôte de la console renvoie 200 et ne
 fait rien.
@@ -20,7 +19,7 @@ permettent donc aussi d'envoyer des données à `/consolidated/fhir` et d'écrir
 
 | Client | Détenteur |
 |---|---|
-| `isanteplus-54111`, `isanteplus-75101`, `isanteplus-73106` | Les trois DME de SEDISH (`mpi-client.msg.sendingApplication`) |
+| `isanteplus-<code MSPP>`, un par site | Les DME de SEDISH (`mpi-client.msg.sendingApplication`) |
 | `consolidated` | Pipeline consolidé et routeur FHIR |
 | `openshr` | Médiateur SHR, pour ses recherches dans OpenCR |
 | `ips` | module ips (`ips.username`) |
@@ -68,7 +67,7 @@ Content-Type: application/fhir+json
 | Un seul dossier | `GET /CR/fhir/Patient/{id}?_format=json` |
 | Dossier maître et ses dossiers de site | `GET /CR/fhir/Patient?_id={golden id}&_include=Patient:link` |
 | Identifiant SEDISH (CRUID) d'un dossier de site | `GET /CR/fhir/Patient?identifier=http://sedish-haiti.org/fhir/source-key\|{key}&_include=Patient:link` |
-| Patients similaires (registrationapp, instance 44) | `GET /CR/fhir/Patient?family:contains=…&given:contains=…&birthdate=…&gender=…`, plus `phone`, `address-state:contains` et `address-city:contains` lorsqu'ils sont connus ; une date de naissance approximative est envoyée sous forme d'intervalle `birthdate` |
+| Patients similaires (registrationapp, là où elle est activée) | `GET /CR/fhir/Patient?family:contains=…&given:contains=…&birthdate=…&gender=…`, plus `phone`, `address-state:contains` et `address-city:contains` lorsqu'ils sont connus ; une date de naissance approximative est envoyée sous forme d'intervalle `birthdate` |
 
 Un dossier maître (golden record) porte `meta.tag.code = 5c827da5-4858-4f3d-a50c-62ece001efea` (affichage
 "Golden Record", sans système) et des `link` de type `seealso` vers ses dossiers de site. Un dossier de site porte

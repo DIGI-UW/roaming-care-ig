@@ -1,11 +1,11 @@
-// One fictional patient, Marie Exemple, registered at Ste Anne (MSPP 75101, OpenMRS patient_id 1234) and later
-// at Sainte Claire d'Assise (MSPP 54111, patient_id 5678). OpenCR links both site records to one golden record.
+// One fictional patient, Marie Exemple, registered at Site A (MSPP 00001, OpenMRS patient_id 1234) and later
+// at Site B (MSPP 00002, patient_id 5678). OpenCR links both site records to one golden record.
 // Values are invented. Times carry the Haiti offset; see Known Issues for what the pipeline sends today.
 
-Instance: patient-emr-steanne
+Instance: patient-emr-site-a
 InstanceOf: SEDISHPatientEMR
-Title: "Marie Exemple at Ste Anne, as the EMR sends it"
-Description: "PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb from the Ste Anne EMR (OpenHIM client isanteplus-75101), right after registration."
+Title: "Marie Exemple at Site A, as the EMR sends it"
+Description: "PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb from the Site A EMR (OpenHIM client isanteplus-00001), right after registration."
 Usage: #example
 * id = "93f54453-8b22-4fb9-af60-ac887fead6fb"
 * active = true
@@ -27,7 +27,7 @@ Usage: #example
 * identifier[sourceKey].use = #official
 * identifier[sourceKey].type.text = "SEDISH Source Key"
 * identifier[sourceKey].system = $source-key
-* identifier[sourceKey].value = "75101-1234"
+* identifier[sourceKey].value = "00001-1234"
 * name[0].use = #official
 * name[0].family = "Exemple"
 * name[0].given[0] = "Marie"
@@ -50,13 +50,13 @@ Usage: #example
 * contact[0].relationship[0].coding[0] = $v3-RoleCode#MTH
 * contact[0].name.text = "Josette"
 
-Instance: patient-consolidated-steanne
+Instance: patient-consolidated-site-a
 InstanceOf: SEDISHPatientConsolidated
-Title: "Marie Exemple at Ste Anne, as the pipeline sends it"
-Description: "The same Ste Anne record after Consolidé sync, as the consolidated pipeline builds it. Same id and source key as the EMR feed, so it is the same OpenCR source record."
+Title: "Marie Exemple at Site A, as the pipeline sends it"
+Description: "The same Site A record after Consolidé sync, as the consolidated pipeline builds it. Same id and source key as the EMR feed, so it is the same OpenCR source record."
 Usage: #inline
 * id = "93f54453-8b22-4fb9-af60-ac887fead6fb"
-* meta.tag[msppSite] = $mspp-site#75101 "Ste Anne"
+* meta.tag[msppSite] = $mspp-site#00001 "Site A"
 * meta.tag[source] = $source-tag#consolidated-pipeline
 * active = true
 * identifier[isantePlusId].use = #official
@@ -64,7 +64,7 @@ Usage: #inline
 * identifier[isantePlusId].system = $isanteplus-id
 * identifier[isantePlusId].value = "1012R"
 * identifier[isantePlusId].extension[0].url = "http://fhir.openmrs.org/ext/patient/identifier#location"
-* identifier[isantePlusId].extension[0].valueReference = Reference(Location/id-75101) "Ste Anne"
+* identifier[isantePlusId].extension[0].valueReference = Reference(Location/id-00001) "Site A"
 * identifier[codeNational].use = #usual
 * identifier[codeNational].type.text = "Code National"
 * identifier[codeNational].system = $code-national
@@ -76,7 +76,7 @@ Usage: #inline
 * identifier[sourceKey].use = #official
 * identifier[sourceKey].type.text = "SEDISH Source Key"
 * identifier[sourceKey].system = $source-key
-* identifier[sourceKey].value = "75101-1234"
+* identifier[sourceKey].value = "00001-1234"
 * name[0].use = #official
 * name[0].text = "Marie Exemple"
 * name[0].family = "Exemple"
@@ -104,8 +104,8 @@ Usage: #inline
 
 Instance: patient-emr-steclaire
 InstanceOf: SEDISHPatientEMR
-Title: "Marie Exemple at Sainte Claire d'Assise, as the EMR sends it"
-Description: "The patient registered again at Sainte Claire d'Assise (OpenHIM client isanteplus-54111) after the clerk found her in the national registry. New local uuid, new local iSantePlus ID and Code National, new source key. OpenCR links it to the same golden record on the biometric national code."
+Title: "Marie Exemple at Site B, as the EMR sends it"
+Description: "The patient registered again at Site B (OpenHIM client isanteplus-00002) after the clerk found her in the national registry. New local uuid, new local iSantePlus ID and Code National, new source key. OpenCR links it to the same golden record on the biometric national code."
 Usage: #example
 * id = "5cf6f96e-4b24-4459-b040-afb6d2878258"
 * active = true
@@ -127,7 +127,7 @@ Usage: #example
 * identifier[sourceKey].use = #official
 * identifier[sourceKey].type.text = "SEDISH Source Key"
 * identifier[sourceKey].system = $source-key
-* identifier[sourceKey].value = "54111-5678"
+* identifier[sourceKey].value = "00002-5678"
 * name[0].use = #official
 * name[0].family = "Exemple"
 * name[0].given[0] = "Marie"
@@ -143,13 +143,13 @@ Usage: #example
 
 Instance: patient-opencr-response-steclaire
 InstanceOf: Patient
-Title: "OpenCR's reply to the Sainte Claire PUT"
-Description: "The Sainte Claire source record as OpenCR stores it and returns it from a search (trimmed). The client id tag names the OpenHIM client that wrote it. The `refer` link points at the golden record. A stored record never carries the CRUID tag: OpenCR adds that only to its reply to a write."
+Title: "OpenCR's reply to the Site B PUT"
+Description: "The Site B source record as OpenCR stores it and returns it from a search (trimmed). The client id tag names the OpenHIM client that wrote it. The `refer` link points at the golden record. A stored record never carries the CRUID tag: OpenCR adds that only to its reply to a write."
 Usage: #inline
 * id = "5cf6f96e-4b24-4459-b040-afb6d2878258"
-* meta.tag[0] = $clientid#isanteplus-54111
+* meta.tag[0] = $clientid#isanteplus-00002
 * identifier[0].system = $source-key
-* identifier[0].value = "54111-5678"
+* identifier[0].value = "00002-5678"
 * identifier[1].system = $biometric-national
 * identifier[1].value = "FP-000418273"
 * name[0].use = #official
@@ -173,17 +173,17 @@ Usage: #inline
 * link[1].other = Reference(Patient/5cf6f96e-4b24-4459-b040-afb6d2878258)
 * link[1].type = #seealso
 
-Instance: shr-patient-stub-steanne
+Instance: shr-patient-stub-site-a
 InstanceOf: SHRPatientStub
-Title: "Ste Anne record as stored in the SHR"
-Description: "What the SHR keeps of the Ste Anne Patient after link-only resolution: id, meta, identifiers and a refer link to the golden record."
+Title: "Site A record as stored in the SHR"
+Description: "What the SHR keeps of the Site A Patient after link-only resolution: id, meta, identifiers and a refer link to the golden record."
 Usage: #inline
 * id = "93f54453-8b22-4fb9-af60-ac887fead6fb"
-* meta.tag[0] = $mspp-site#75101 "Ste Anne"
+* meta.tag[0] = $mspp-site#00001 "Site A"
 * meta.tag[1] = $source-tag#consolidated-pipeline
 * active = true
 * identifier[0].system = $source-key
-* identifier[0].value = "75101-1234"
+* identifier[0].value = "00001-1234"
 * identifier[1].system = $isanteplus-id
 * identifier[1].value = "1012R"
 * identifier[2].system = $biometric-national
@@ -191,16 +191,16 @@ Usage: #inline
 * link.other = Reference(Patient/f8205aeb-963e-45c8-9068-38c2a1280242)
 * link.type = #refer
 
-Instance: patient-opencr-response-steanne
+Instance: patient-opencr-response-site-a
 InstanceOf: Patient
 Usage: #inline
 * id = "93f54453-8b22-4fb9-af60-ac887fead6fb"
-* meta.tag[0] = $clientid#isanteplus-75101
-* meta.tag[1] = $mspp-site#75101 "Ste Anne"
+* meta.tag[0] = $clientid#isanteplus-00001
+* meta.tag[1] = $mspp-site#00001 "Site A"
 * meta.tag[2] = $source-tag#consolidated-pipeline
 * meta.tag[3] = $clientid#consolidated
 * identifier[0].system = $source-key
-* identifier[0].value = "75101-1234"
+* identifier[0].value = "00001-1234"
 * identifier[1].system = $biometric-national
 * identifier[1].value = "FP-000418273"
 * name[0].use = #official
@@ -217,17 +217,17 @@ Usage: #inline
 Instance: opencr-golden-search
 InstanceOf: Bundle
 Title: "OpenCR: golden record with its site records"
-Description: "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Ste Anne record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the `consolidated` client id; the EMR registry search shows the site from that tag. The next EMR save at Ste Anne replaces `meta.tag` and drops them again. The Sainte Claire record was never enriched and has no site tag."
+Description: "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Site A record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the `consolidated` client id; the EMR registry search shows the site from that tag. The next EMR save at Site A replaces `meta.tag` and drops them again. The Site B record was never enriched and has no site tag."
 Usage: #example
 * type = #searchset
 * total = 1
-* entry[0].fullUrl = "https://openhimcore.haitihie.uwdigi.org/CR/fhir/Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
+* entry[0].fullUrl = "https://openhimcore.example.org/CR/fhir/Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
 * entry[0].resource = patient-opencr-golden
 * entry[0].search.mode = #match
-* entry[1].fullUrl = "https://openhimcore.haitihie.uwdigi.org/CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
-* entry[1].resource = patient-opencr-response-steanne
+* entry[1].fullUrl = "https://openhimcore.example.org/CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
+* entry[1].resource = patient-opencr-response-site-a
 * entry[1].search.mode = #include
-* entry[2].fullUrl = "https://openhimcore.haitihie.uwdigi.org/CR/fhir/Patient/5cf6f96e-4b24-4459-b040-afb6d2878258"
+* entry[2].fullUrl = "https://openhimcore.example.org/CR/fhir/Patient/5cf6f96e-4b24-4459-b040-afb6d2878258"
 * entry[2].resource = patient-opencr-response-steclaire
 * entry[2].search.mode = #include
 
@@ -238,21 +238,21 @@ Usage: #inline
 * active = true
 * meta.tag[0].code = #5c827da5-4858-4f3d-a50c-62ece001efea
 
-Instance: shr-store-transaction-steanne
+Instance: shr-store-transaction-site-a
 InstanceOf: Bundle
 Title: "SHR: what it stores in HAPI"
-Description: "The transaction the SHR mediator sends to HAPI after receiving the router's bundle for Marie Exemple at Ste Anne: the Patient reduced to a stub with a refer link, a stub for the golden record (tag code only, no system), and the clinical resources unchanged, still referring to Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."
+Description: "The transaction the SHR mediator sends to HAPI after receiving the router's bundle for Marie Exemple at Site A: the Patient reduced to a stub with a refer link, a stub for the golden record (tag code only, no system), and the clinical resources unchanged, still referring to Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."
 Usage: #example
 * type = #transaction
-* entry[0].fullUrl = "https://openhimcore.haitihie.uwdigi.org/SHR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
-* entry[0].resource = shr-patient-stub-steanne
+* entry[0].fullUrl = "https://openhimcore.example.org/SHR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
+* entry[0].resource = shr-patient-stub-site-a
 * entry[0].request.method = #PUT
 * entry[0].request.url = "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
-* entry[1].fullUrl = "https://openhimcore.haitihie.uwdigi.org/SHR/fhir/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"
-* entry[1].resource = observation-weight-steanne
+* entry[1].fullUrl = "https://openhimcore.example.org/SHR/fhir/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"
+* entry[1].resource = observation-weight-site-a
 * entry[1].request.method = #PUT
 * entry[1].request.url = "Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"
-* entry[2].fullUrl = "https://openhimcore.haitihie.uwdigi.org/SHR/fhir/Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
+* entry[2].fullUrl = "https://openhimcore.example.org/SHR/fhir/Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
 * entry[2].resource = golden-stub
 * entry[2].request.method = #PUT
 * entry[2].request.url = "Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
