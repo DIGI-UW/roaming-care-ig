@@ -1,7 +1,7 @@
 ### Patient identifier systems {#patient-identifier-systems}
 
-The `http://isanteplus.org/openmrs/fhir2/...` URIs below are what the EMRs, the pipeline, OpenCR and the SHR
-send and match on today. They are not resolvable URLs. Change one only together with all of these:
+The `http://isanteplus.org/openmrs/fhir2/...` URIs below are the systems the EMRs, the pipeline, OpenCR and the SHR
+send and match on. They are not resolvable URLs. A change to one SHALL be made in all of these at once:
 
 * the pipeline (`SQLMESH__VARIABLES__*` / `NATIONAL_ID_SYSTEM`, `SOURCE_KEY_SYSTEM`);
 * OpenCR `config.json` and `decisionRules.json`;
@@ -19,8 +19,8 @@ send and match on today. They are not resolvable URLs. Change one only together 
 | Golden record id (CRUID) | none: it is the golden Patient's resource id in OpenCR | Yes, per person | Stored on each EMR as the ECID identifier type (uuid `f54ed6b9-f5b9-4fd5-a588-8f7561a78401`), which is never sent. |
 
 On the EMR, an OpenMRS identifier type is sent only if it has a row in `fhir_patient_identifier_system`.
-mpi-client drops identifiers without a system. The custom fhir2 build seeds rows for iSantePlus ID, Code
-National, Code ST and Biometrics National Reference Code. Without them, the patient still reaches OpenCR, but
+mpi-client drops identifiers without a system. The iSantePlus build of fhir2 provides rows for iSantePlus ID,
+Code National, Code ST and Biometrics National Reference Code. Without them, the patient still reaches OpenCR, but
 with only its source key, which leaves OpenCR nothing but demographics to match on. OpenCR rejects a patient only
 when none of its identifiers is in an `internalid` system, which for an EMR means `registration.msppCode` is
 blank.
@@ -41,7 +41,7 @@ blank.
 * **Concepts.** Observation, Condition, AllergyIntolerance, MedicationStatement and Immunization codes are
   OpenMRS concept uuids, with **no `system`**. The concept uuid is used where it exists; otherwise the code is
   `concept_id` right-padded with `A` to 36 characters, which is how CIEL-derived uuids are formed. No LOINC,
-  SNOMED CT or CIEL coding is sent yet, because Consolidé does not carry the concept reference tables. The only
+  SNOMED CT or CIEL coding is sent, because Consolidé does not carry the concept reference tables. The only
   UCUM coding is the `d` unit on MedicationRequest's `boundsDuration`; Observation values carry no unit.
 * **Drugs.** MedicationRequest uses the local OpenMRS `drug_id` in
   [`http://isanteplus.org/openmrs/drug`](CodeSystem-isanteplus-drug.html).

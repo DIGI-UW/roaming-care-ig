@@ -20,7 +20,7 @@ Description: "Tags the consolidated pipeline adds to every resource it sends, so
 * ^experimental = false
 * ^caseSensitive = true
 * ^content = #complete
-* #consolidated-pipeline "Consolidated pipeline" "Written by DIGI-UW/sedish-fhir-pipeline from the Consolidé database."
+* #consolidated-pipeline "Consolidated pipeline" "Written by the consolidated pipeline from the Consolidé database."
 
 CodeSystem: OpenMRSEncounterTagCodeSystem
 Id: openmrs-encounter-tag
@@ -57,7 +57,7 @@ Description: "Tag OpenCR adds to a source record naming the OpenHIM client that 
 CodeSystem: IpsSectionsCodeSystem
 Id: sedish-ips-sections
 Title: "SEDISH IPS local sections"
-Description: "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code (`shared-health-record` `src/workflows/ipsWorkflows.ts`)."
+Description: "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code."
 * ^url = $ips-sections
 * ^status = #active
 * ^experimental = false

@@ -81,8 +81,8 @@ msgstr "Pipeline consolidé (client)"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "DIGI-UW/sedish-fhir-pipeline. Every 30 seconds it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as the OpenHIM client `consolidated`."
-msgstr "DIGI-UW/sedish-fhir-pipeline. Toutes les 30 secondes, il synchronise les lignes modifiées depuis Consolidé, reconstruit les modèles FHIR et envoie par POST des bundles de transaction à OpenHIM `/consolidated/fhir` en tant que client OpenHIM `consolidated`."
+msgid "The consolidated pipeline. On each cycle it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as the OpenHIM client `consolidated`."
+msgstr "Le pipeline consolidé. À chaque cycle, il synchronise les lignes modifiées depuis Consolidé, reconstruit les modèles FHIR et envoie par POST des bundles de transaction à OpenHIM `/consolidated/fhir` en tant que client OpenHIM `consolidated`."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -91,14 +91,14 @@ msgstr "Bundle de transaction du pipeline consolidé"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "What the consolidated pipeline POSTs to OpenHIM `/consolidated/fhir` (`loader/push_to_openhim.py`). Every entry
+msgid "What the consolidated pipeline POSTs to OpenHIM `/consolidated/fhir`. Every entry
 is a plain `PUT {type}/{id}` with no `fullUrl`; references between entries are literal `Type/id`. Each cycle sends
 pages of up to 100 changed Patients, then one bundle per patient with changed clinical data (that Patient first,
 then its changed resources), then every Location.
 
 The FHIR router ignores `Bundle.type`, `entry.fullUrl` and `entry.request`: it rebuilds each entry as `PUT
 {type}/{id}`, so a sender has to use client-assigned ids and literal references."
-msgstr "Ce que le pipeline consolidé envoie par POST à OpenHIM `/consolidated/fhir` (`loader/push_to_openhim.py`). Chaque entrée
+msgstr "Ce que le pipeline consolidé envoie par POST à OpenHIM `/consolidated/fhir`. Chaque entrée
 est un simple `PUT {type}/{id}` sans `fullUrl` ; les références entre entrées sont des `Type/id` littéraux. Chaque cycle envoie
 des pages de 100 Patients modifiés au plus, puis un bundle par patient ayant des données cliniques modifiées (ce Patient d'abord,
 puis ses ressources modifiées), puis chaque Location.
@@ -258,8 +258,8 @@ msgstr "SEDISH AllergyIntolerance"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "An OpenMRS allergy (`models/fhir/allergy_intolerance.sql`). Coded allergens carry the concept uuid; non-coded allergens are sent as `code.text` only."
-msgstr "Une allergie OpenMRS (`models/fhir/allergy_intolerance.sql`). Les allergènes codés portent l'uuid du concept ; les allergènes non codés sont envoyés uniquement en `code.text`."
+msgid "An OpenMRS allergy. Coded allergens carry the concept uuid; non-coded allergens are sent as `code.text` only."
+msgstr "Une allergie OpenMRS. Les allergènes codés portent l'uuid du concept ; les allergènes non codés sont envoyés uniquement en `code.text`."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -268,8 +268,8 @@ msgstr "SEDISH Condition"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "A diagnosis from iSantePlus's derived `diagnosis` table (`models/fhir/condition.sql`), as an encounter diagnosis. The id is derived from its content, so a changed diagnosis date produces a new Condition."
-msgstr "Un diagnostic issu de la table dérivée `diagnosis` d'iSantePlus (`models/fhir/condition.sql`), en tant que diagnostic de rencontre. L'id est dérivé de son contenu : une date de diagnostic modifiée produit donc une nouvelle Condition."
+msgid "A diagnosis from iSantePlus's derived `diagnosis` table, as an encounter diagnosis. The id is derived from its content, so a changed diagnosis date produces a new Condition."
+msgstr "Un diagnostic issu de la table dérivée `diagnosis` d'iSantePlus, en tant que diagnostic de rencontre. L'id est dérivé de son contenu : une date de diagnostic modifiée produit donc une nouvelle Condition."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -278,8 +278,8 @@ msgstr "SEDISH Encounter"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "An OpenMRS encounter, tagged `encounter` as OpenMRS fhir2 does (`models/fhir/encounter.sql`)."
-msgstr "Une rencontre OpenMRS, étiquetée `encounter` comme le fait OpenMRS fhir2 (`models/fhir/encounter.sql`)."
+msgid "An OpenMRS encounter, tagged `encounter` as OpenMRS fhir2 does."
+msgstr "Une rencontre OpenMRS, étiquetée `encounter` comme le fait OpenMRS fhir2."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -288,8 +288,8 @@ msgstr "SEDISH Immunization"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "A vaccination recorded as an obs group (concepts 1421 or 509165705 with a vaccine in concept 984), recomposed by the pipeline (`models/fhir/immunization.sql`)."
-msgstr "Une vaccination enregistrée comme groupe d'obs (concepts 1421 ou 509165705 avec un vaccin dans le concept 984), recomposée par le pipeline (`models/fhir/immunization.sql`)."
+msgid "A vaccination recorded as an obs group (concepts 1421 or 509165705 with a vaccine in concept 984), recomposed by the pipeline."
+msgstr "Une vaccination enregistrée comme groupe d'obs (concepts 1421 ou 509165705 avec un vaccin dans le concept 984), recomposée par le pipeline."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -298,8 +298,8 @@ msgstr "Sections locales IPS de SEDISH"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code (`shared-health-record` `src/workflows/ipsWorkflows.ts`)."
-msgstr "Codes de section que le SHR utilise dans le résumé du patient consolidé lorsqu'il n'a pas de code de section LOINC (`shared-health-record` `src/workflows/ipsWorkflows.ts`)."
+msgid "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code."
+msgstr "Codes de section que le SHR utilise dans le résumé du patient consolidé lorsqu'il n'a pas de code de section LOINC."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -308,8 +308,8 @@ msgstr "SEDISH Location (site)"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "An iSantePlus site, built by the pipeline from Consolidé `locations` (`models/fhir/location.sql`). One per MSPP facility code; all of them are re-sent on every pipeline cycle. Its id is not the EMR's Location uuid."
-msgstr "Un site iSantePlus, construit par le pipeline à partir de `locations` de Consolidé (`models/fhir/location.sql`). Une par code d'établissement MSPP ; toutes sont renvoyées à chaque cycle du pipeline. Son id n'est pas l'uuid de la Location du DME."
+msgid "An iSantePlus site, built by the pipeline from Consolidé `locations`. One per MSPP facility code; all of them are re-sent on every pipeline cycle. Its id is not the EMR's Location uuid."
+msgstr "Un site iSantePlus, construit par le pipeline à partir de `locations` de Consolidé. Une par code d'établissement MSPP ; toutes sont renvoyées à chaque cycle du pipeline. Son id n'est pas l'uuid de la Location du DME."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -318,8 +318,8 @@ msgstr "SEDISH MedicationRequest"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "A prescription from iSantePlus's derived `patient_prescription` table (`models/fhir/medication_request.sql`). The drug is coded with the local iSantePlus drug id. Two prescriptions of the same drug in one encounter at one location get the same id."
-msgstr "Une prescription issue de la table dérivée `patient_prescription` d'iSantePlus (`models/fhir/medication_request.sql`). Le médicament est codé avec l'id local du médicament iSantePlus. Deux prescriptions du même médicament dans une même rencontre et un même lieu reçoivent le même id."
+msgid "A prescription from iSantePlus's derived `patient_prescription` table. The drug is coded with the local iSantePlus drug id. Two prescriptions of the same drug in one encounter at one location get the same id."
+msgstr "Une prescription issue de la table dérivée `patient_prescription` d'iSantePlus. Le médicament est codé avec l'id local du médicament iSantePlus. Deux prescriptions du même médicament dans une même rencontre et un même lieu reçoivent le même id."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -328,8 +328,8 @@ msgstr "SEDISH MedicationStatement"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "A medication recorded on a form as an obs group (concepts 1442, 163711, 1281, 160741), recomposed by the pipeline (`models/fhir/medication_statement.sql`). Dosage is a text join of strength, frequency and duration."
-msgstr "Un médicament enregistré sur un formulaire comme groupe d'obs (concepts 1442, 163711, 1281, 160741), recomposé par le pipeline (`models/fhir/medication_statement.sql`). La posologie est une concaténation textuelle du dosage, de la fréquence et de la durée."
+msgid "A medication recorded on a form as an obs group (concepts 1442, 163711, 1281, 160741), recomposed by the pipeline. Dosage is a text join of strength, frequency and duration."
+msgstr "Un médicament enregistré sur un formulaire comme groupe d'obs (concepts 1442, 163711, 1281, 160741), recomposé par le pipeline. La posologie est une concaténation textuelle du dosage, de la fréquence et de la durée."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -338,12 +338,12 @@ msgstr "SEDISH Observation"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "An OpenMRS obs (`models/fhir/observation.sql`). Obs groups become an Observation with `hasMember`. Demographic and
+msgid "An OpenMRS obs. Obs groups become an Observation with `hasMember`. Demographic and
 social concepts that duplicate Patient data, and the obs groups the pipeline turns into Immunization and
-MedicationStatement, are not sent (`seeds/ref_excluded_obs_concepts.csv`). Numeric values carry no unit."
-msgstr "Une obs OpenMRS (`models/fhir/observation.sql`). Les groupes d'obs deviennent une Observation avec `hasMember`. Les concepts
+MedicationStatement, are not sent. Numeric values carry no unit."
+msgstr "Une obs OpenMRS. Les groupes d'obs deviennent une Observation avec `hasMember`. Les concepts
 démographiques et sociaux qui dupliquent des données du Patient, ainsi que les groupes d'obs que le pipeline transforme en Immunization et
-MedicationStatement, ne sont pas envoyés (`seeds/ref_excluded_obs_concepts.csv`). Les valeurs numériques n'ont pas d'unité."
+MedicationStatement, ne sont pas envoyés. Les valeurs numériques n'ont pas d'unité."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -380,7 +380,7 @@ msgstr "SEDISH Patient (pipeline consolidé)"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "The Patient the consolidated pipeline (DIGI-UW/sedish-fhir-pipeline, model `models/fhir/patient.sql`) builds from
+msgid "The Patient the consolidated pipeline builds from
 the Consolidé database for each `(mspp_code, patient_id)` and sends to the FHIR router, which PUTs it to OpenCR.
 If an EMR already wrote that OpenCR record, the router only adds what is missing (identifiers, extensions, phone,
 contacts, and an address when the record has none) and never replaces it.
@@ -389,7 +389,7 @@ Differences from the EMR feed: it carries the MSPP site tag and the pipeline sou
 national code from `national_fingerprint_mapping` (only status UNIQUE or DOUBLON) instead of the EMR's identifier;
 identifier systems are matched by identifier type name, so a site whose type is named differently sends no
 identifier of that type."
-msgstr "Le Patient que le pipeline consolidé (DIGI-UW/sedish-fhir-pipeline, modèle `models/fhir/patient.sql`) construit à partir de
+msgstr "Le Patient que le pipeline consolidé construit à partir de
 la base de données Consolidé pour chaque `(mspp_code, patient_id)` et envoie au routeur FHIR, qui l'envoie par PUT à OpenCR.
 Si un DME a déjà écrit ce dossier OpenCR, le routeur n'ajoute que ce qui manque (identifiants, extensions, téléphone,
 contacts, et une adresse lorsque le dossier n'en a pas) et ne le remplace jamais.
@@ -456,8 +456,8 @@ msgstr "Visite SEDISH"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "An OpenMRS visit, sent as an Encounter tagged `visit` the way OpenMRS fhir2 does it (`models/fhir/visit.sql`). Encounters of the visit point to it through `partOf`."
-msgstr "Une visite OpenMRS, envoyée comme un Encounter étiqueté `visit` à la manière d'OpenMRS fhir2 (`models/fhir/visit.sql`). Les Encounters de la visite pointent vers elle par `partOf`."
+msgid "An OpenMRS visit, sent as an Encounter tagged `visit` the way OpenMRS fhir2 does it. Encounters of the visit point to it through `partOf`."
+msgstr "Une visite OpenMRS, envoyée comme un Encounter étiqueté `visit` à la manière d'OpenMRS fhir2. Les Encounters de la visite pointent vers elle par `partOf`."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -466,8 +466,8 @@ msgstr "Shared Health Record"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "The SHR mediator (DIGI-UW/shared-health-record, develop) in front of HAPI FHIR 7.0.3, behind the OpenHIM channel `^/SHR/fhir.*$`. Runs with mpiLinkOnly: Patients are reduced to SHR Patient stubs linked to their golden record; clinical resources are stored unchanged and keep their site-local subject. The consolidated summary at `/SHR/ips` is described in Transactions and Endpoints."
-msgstr "Le médiateur SHR (DIGI-UW/shared-health-record, develop) devant HAPI FHIR 7.0.3, derrière le canal OpenHIM `^/SHR/fhir.*$`. Il fonctionne avec mpiLinkOnly : les Patients sont réduits à des Patients stubs SHR liées à leur dossier maître (golden record) ; les ressources cliniques sont stockées sans modification et conservent leur sujet local au site. Le résumé consolidé à `/SHR/ips` est décrit dans Transactions et points de terminaison."
+msgid "The SHR mediator in front of HAPI FHIR, behind the OpenHIM channel `^/SHR/fhir.*$`. Runs with mpiLinkOnly: Patients are reduced to SHR Patient stubs linked to their golden record; clinical resources are stored unchanged and keep their site-local subject. The consolidated summary at `/SHR/ips` is described in Transactions and Endpoints."
+msgstr "Le médiateur SHR devant HAPI FHIR, derrière le canal OpenHIM `^/SHR/fhir.*$`. Il fonctionne avec mpiLinkOnly : les Patients sont réduits à des Patients stubs SHR liées à leur dossier maître (golden record) ; les ressources cliniques sont stockées sans modification et conservent leur sujet local au site. Le résumé consolidé à `/SHR/ips` est décrit dans Transactions et points de terminaison."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name

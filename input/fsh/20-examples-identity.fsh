@@ -1,6 +1,6 @@
 // One fictional patient, Marie Exemple, registered at Site A (MSPP 00001, OpenMRS patient_id 1234) and later
 // at Site B (MSPP 00002, patient_id 5678). OpenCR links both site records to one golden record.
-// Values are invented. Times carry the Haiti offset; see Known Issues for what the pipeline sends today.
+// Values are invented. Times carry the Haiti offset; see Known Issues for what the pipeline sends.
 
 Instance: patient-emr-site-a
 InstanceOf: SEDISHPatientEMR

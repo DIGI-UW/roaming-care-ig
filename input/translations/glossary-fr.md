@@ -45,5 +45,5 @@ the same words. Keep code, identifiers, URLs, resource and element names, HTTP m
 | fingerprint | empreinte digitale | |
 | birthplace | lieu de naissance | |
 | mother's name | nom de la mère | |
-| not sent today | non envoyé aujourd'hui | |
+| not populated by SEDISH senders | non renseigné par les émetteurs SEDISH | usage note on elements senders leave empty |
 | EMR (electronic medical record) | DME (dossier médical électronique) | iSantePlus: « dossier médical électronique » |

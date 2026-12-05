@@ -14,19 +14,15 @@ This guide assumes some familiarity with HL7 FHIR R4. If FHIR is new to you, sta
   how a guide like this one narrows a resource for one use
 * [Searching](https://hl7.org/fhir/R4/search.html): the query parameters the EMRs use against the registry
 
-The deployment this guide describes is configured in
-[charess-org/sedish PR #10](https://github.com/charess-org/sedish/pull/10); see [Deployment Configuration](configuration.html).
+### Conformance {#conformance}
 
-### What kind of guide this is {#nature}
+The keywords SHALL, SHALL NOT, SHOULD, SHOULD NOT and MAY have the meaning given in
+[FHIR conformance language](https://hl7.org/fhir/R4/conformance-rules.html#conflang).
 
-Most implementation guides say what systems **shall** do. This one first records what the SEDISH systems **do
-today**, as read from their code (see [Home](index.html#status) for the exact versions). Its profiles are written
-to accept everything those systems send. Where a system departs from FHIR or from another system, the gap is
-listed in [Known Issues](known-issues.html), not built into a profile.
-
-When the guide uses SHALL, SHOULD and MAY, they have the meaning given in
-[FHIR conformance language](https://hl7.org/fhir/R4/conformance-rules.html#conflang). A new system joining SEDISH
-(for example another EMR) SHALL send what the profiles require, because OpenCR and the SHR depend on it.
+The profiles in this guide accept everything the participating systems send. A system joining SEDISH (for example
+another EMR) SHALL send what the profiles require, because OpenCR and the SHR depend on it. Where a participating
+system departs from FHIR R4 or from another system's expectations, the departure is listed on
+[Known Issues](known-issues.html) and not built into a profile.
 
 ### Must support {#must-support}
 
@@ -42,21 +38,22 @@ Elements flagged **must support** (MS) are the ones SEDISH depends on. What that
 Must support never makes an element required: cardinality does that. Most must-support elements are `0..1` or
 `0..*`, because older records often lack the data.
 
-Elements the systems never send are not forbidden in the profiles. They carry a usage note ("Not sent today") so a
-receiver knows not to expect them, while a sender that has the data is still free to send it.
+Elements that the participating senders do not populate are not forbidden in the profiles. They carry a usage
+note ("Not populated by SEDISH senders") so that a receiver does not expect them, while a sender that has the data
+remains free to send it.
 
 ### Terms {#terms}
 
 | Term | Meaning |
 |---|---|
-| iSantePlus | The OpenMRS-based EMR used at Haitian sites, maintained by CHARESS. Its user interface is in French. |
+| iSantePlus | The OpenMRS-based EMR used at Haitian sites. Its user interface is in French. |
 | MSPP code | The Ministry of Health's (Ministère de la Santé Publique et de la Population) identifier for a facility, e.g. `00001` for Site A. |
 | Site-local record | One patient as registered at one site. A person registered at three sites has three. |
 | Source key | `{MSPP code}-{OpenMRS patient_id}`: the SEDISH identifier of a site-local record. See [Identifiers](identifiers.html). |
 | OpenCR | The client registry. It matches site-local records that belong to the same person. |
 | Golden record, CRUID | The record OpenCR keeps for one person, linking all of that person's site-local records. Its id is the CRUID (Client Registry Unique ID). The EMR stores it as the ECID identifier. |
 | fpnid | The national fingerprint identifier, issued by the biometric deduplication service. |
-| Consolidé | CHARESS's national MySQL database holding a copy of every site's data. |
+| Consolidé | The national database holding a copy of every site's data. |
 | SHR | The Shared Health Record: the national store of clinical data, built on HAPI FHIR. |
 | OpenHIM | The interoperability layer every call passes through. It authenticates each system and routes by URL. |
 | Summary | The cross-site patient summary the SHR assembles at `/SHR/ips`. |

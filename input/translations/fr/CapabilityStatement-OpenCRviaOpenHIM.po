@@ -31,8 +31,8 @@ msgstr "Haiti"
 
 # CapabilityStatement.implementation.description
 #: CapabilityStatement.implementation.description
-msgid "OpenCR, image itechuw/opencr:develop (client-registry-fork develop at 1a5a945), behind OpenHIM"
-msgstr "OpenCR, image itechuw/opencr:develop (client-registry-fork develop à 1a5a945), derrière OpenHIM"
+msgid "OpenCR, behind OpenHIM"
+msgstr "OpenCR, derrière OpenHIM"
 
 # CapabilityStatement.rest.security.description
 #: CapabilityStatement.rest.security.description

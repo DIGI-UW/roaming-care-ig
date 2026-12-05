@@ -1,7 +1,7 @@
 ### Systèmes d'identifiants du patient {#patient-identifier-systems}
 
-Les URI `http://isanteplus.org/openmrs/fhir2/...` ci-dessous sont celles que les DME, le pipeline, OpenCR et le SHR
-envoient et sur lesquelles ils font la correspondance aujourd'hui. Ce ne sont pas des URL résolubles. N'en modifiez une qu'en modifiant en même temps tous les éléments suivants :
+Les URI `http://isanteplus.org/openmrs/fhir2/...` ci-dessous sont les systèmes que les DME, le pipeline, OpenCR et le SHR
+envoient et sur lesquels ils font la correspondance. Ce ne sont pas des URL résolubles. La modification de l'un d'eux DOIT être faite en même temps dans tous les éléments suivants :
 
 * le pipeline (`SQLMESH__VARIABLES__*` / `NATIONAL_ID_SYSTEM`, `SOURCE_KEY_SYSTEM`) ;
 * `config.json` et `decisionRules.json` d'OpenCR ;
@@ -19,7 +19,7 @@ envoient et sur lesquelles ils font la correspondance aujourd'hui. Ce ne sont pa
 | Identifiant SEDISH (CRUID) du dossier maître (golden record) | aucun : c'est l'id de ressource du Patient maître dans OpenCR | Oui, par personne | Conservé sur chaque DME sous le type d'identifiant ECID (uuid `f54ed6b9-f5b9-4fd5-a588-8f7561a78401`), qui n'est jamais envoyé. |
 
 Sur le DME, un type d'identifiant OpenMRS n'est envoyé que s'il a une ligne dans `fhir_patient_identifier_system`.
-mpi-client écarte les identifiants sans système. La version personnalisée de fhir2 crée les lignes pour iSantePlus ID, Code
+mpi-client écarte les identifiants sans système. La version iSantePlus de fhir2 fournit les lignes pour iSantePlus ID, Code
 National, Code ST et Biometrics National Reference Code. Sans elles, le patient parvient quand même à OpenCR, mais
 avec sa seule clé source, ce qui ne laisse à OpenCR que les données démographiques pour la correspondance. OpenCR ne rejette un patient que
 si aucun de ses identifiants n'appartient à un système `internalid`, ce qui, pour un DME, signifie que `registration.msppCode` est
@@ -41,7 +41,7 @@ vide.
 * **Concepts.** Les codes des Observation, Condition, AllergyIntolerance, MedicationStatement et Immunization sont des
   uuid de concepts OpenMRS, **sans `system`**. L'uuid du concept est utilisé s'il existe ; sinon le code est
   `concept_id` complété à droite par des `A` jusqu'à 36 caractères, ce qui correspond à la formation des uuid dérivés de CIEL. Aucun codage LOINC,
-  SNOMED CT ou CIEL n'est encore envoyé, car Consolidé ne contient pas les tables de référence des concepts. Le seul
+  SNOMED CT ou CIEL n'est envoyé, car Consolidé ne contient pas les tables de référence des concepts. Le seul
   codage UCUM est l'unité `d` du `boundsDuration` de MedicationRequest ; les valeurs d'Observation ne portent pas d'unité.
 * **Médicaments.** MedicationRequest utilise le `drug_id` local d'OpenMRS dans
   [`http://isanteplus.org/openmrs/drug`](CodeSystem-isanteplus-drug.html).
