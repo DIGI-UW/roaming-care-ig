@@ -1,7 +1,6 @@
-The full deployment configuration lives in
-[`CONFIGURATION.md` of charess-org/sedish PR #10](https://github.com/charess-org/sedish/blob/08dec62cf5befd027b70818582b396a2f2f35a1e/CONFIGURATION.md).
-This page lists only the settings that determine what goes over the wire as this guide describes it. Secrets are
-not shown.
+This page lists the settings that determine what is exchanged as this guide specifies it. A deployment SHALL set
+them as shown for its systems to interoperate. Deployment details that do not affect the exchanges, and all
+secrets, are outside this guide.
 
 ### Each iSantePlus EMR {#each-isanteplus-emr}
 
@@ -23,7 +22,7 @@ Set under Administration → Advanced Settings (global properties), except where
 | `fhir_patient_identifier_system` (database table) | one row per identifier type | Only identifier types with a row are sent |
 | `ips.url`, `ips.username`, `ips.password` | `https://openhimcore.<domain>/SHR/ips`, `ips`, … | Summary fetch by the ips module |
 
-`mpi-client.endpoint.match.addr` is set on some instances, but no code reads it.
+`mpi-client.endpoint.match.addr` is not used.
 
 ### HIE host {#hie-host}
 
@@ -35,7 +34,7 @@ Set under Administration → Advanced Settings (global properties), except where
 | `DRUG_SYSTEM` | `http://isanteplus.org/openmrs/drug` | |
 | `PHONE_ATTRIBUTE_NAME` | `Telephone Number` | EMR `mpi-client.reg.patientTelephoneNumber` |
 | `OPENHIM_USER` | `consolidated` | OpenHIM client of the pipeline and router; the router's `SELF_CLIENT_ID` |
-| `SHR_IMAGE` | `itechuw/shared-health-record:develop` | Must be a `develop` build: the source-key summary route is not on `main` |
+| SHR version | a build that provides the source-key summary route | The ips module's summary fetch |
 | SHR `config.json` `mpiLinkOnly` | `true` | Makes the SHR store Patient stubs only |
 | OpenCR `matching.boostMode` | `replace` | The thresholds in `decisionRules.json` assume it |
 

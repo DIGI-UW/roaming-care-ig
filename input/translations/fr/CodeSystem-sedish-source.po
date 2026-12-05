@@ -36,6 +36,6 @@ msgstr "Pipeline consolidé"
 
 # CodeSystem.concept.definition
 #: CodeSystem.concept.definition
-msgid "Written by DIGI-UW/sedish-fhir-pipeline from the Consolidé database."
-msgstr "Écrit par DIGI-UW/sedish-fhir-pipeline à partir de la base de données Consolidé."
+msgid "Written by the consolidated pipeline from the Consolidé database."
+msgstr "Écrit par le pipeline consolidé à partir de la base de données Consolidé."
 

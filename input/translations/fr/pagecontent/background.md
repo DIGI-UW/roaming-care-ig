@@ -14,20 +14,15 @@ Ce guide suppose une certaine familiarité avec HL7 FHIR R4. Si FHIR est nouveau
   comment un guide comme celui-ci restreint une ressource pour un usage donné
 * [Recherche](https://hl7.org/fhir/R4/search.html) : les paramètres de requête que les DME utilisent auprès du registre
 
-Le déploiement décrit par ce guide est configuré dans
-[charess-org/sedish PR #10](https://github.com/charess-org/sedish/pull/10) ; voir [Configuration du déploiement](configuration.html).
+### Conformité {#conformance}
 
-### Nature de ce guide {#nature}
+Les mots-clés DOIT, NE DOIT PAS, DEVRAIT, NE DEVRAIT PAS et PEUT ont le sens défini dans le
+[langage de conformité FHIR](https://hl7.org/fhir/R4/conformance-rules.html#conflang).
 
-La plupart des guides d'implémentation indiquent ce que les systèmes **doivent** faire. Celui-ci consigne d'abord ce
-que les systèmes SEDISH **font aujourd'hui**, d'après leur code (voir [Accueil](index.html#status) pour les versions
-exactes). Ses profils sont rédigés de façon à accepter tout ce que ces systèmes envoient. Lorsqu'un système s'écarte
-de FHIR ou d'un autre système, l'écart est indiqué dans [Problèmes connus](known-issues.html), et non intégré à un
-profil.
-
-Lorsque le guide emploie DOIT, DEVRAIT et PEUT, ces termes ont le sens défini dans le
-[langage de conformité FHIR](https://hl7.org/fhir/R4/conformance-rules.html#conflang). Un nouveau système rejoignant
-SEDISH (par exemple un autre DME) DOIT envoyer ce que les profils exigent, car OpenCR et le SHR en dépendent.
+Les profils de ce guide acceptent tout ce que les systèmes participants envoient. Un système rejoignant SEDISH (par
+exemple un autre DME) DOIT envoyer ce que les profils exigent, car OpenCR et le SHR en dépendent. Lorsqu'un système
+participant s'écarte de FHIR R4 ou de ce qu'attend un autre système, l'écart est indiqué dans
+[Problèmes connus](known-issues.html), et non intégré à un profil.
 
 ### Must support {#must-support}
 
@@ -44,22 +39,22 @@ signification dépend du rôle :
 Must support ne rend jamais un élément obligatoire : c'est la cardinalité qui le fait. La plupart des éléments must
 support sont `0..1` ou `0..*`, car les dossiers anciens n'ont souvent pas la donnée.
 
-Les éléments que les systèmes n'envoient jamais ne sont pas interdits dans les profils. Ils portent une note d'usage
-(« Non envoyé aujourd'hui ») afin qu'un récepteur sache ne pas les attendre, tandis qu'un émetteur qui dispose de la
-donnée reste libre de l'envoyer.
+Les éléments que les émetteurs participants ne renseignent pas ne sont pas interdits dans les profils. Ils portent
+une note d'usage (« Non renseigné par les émetteurs SEDISH ») afin qu'un récepteur ne les attende pas, tandis qu'un
+émetteur qui dispose de la donnée reste libre de l'envoyer.
 
 ### Termes {#terms}
 
 | Terme | Signification |
 |---|---|
-| iSantePlus | Le DME basé sur OpenMRS utilisé dans les sites haïtiens, maintenu par CHARESS. Son interface utilisateur est en français. |
+| iSantePlus | Le DME basé sur OpenMRS utilisé dans les sites haïtiens. Son interface utilisateur est en français. |
 | Code MSPP | L'identifiant d'un établissement attribué par le Ministère de la Santé Publique et de la Population, par exemple `00001` pour Site A. |
 | Dossier local | Un patient tel qu'enregistré dans un site. Une personne enregistrée dans trois sites en a trois. |
 | Clé source | `{MSPP code}-{OpenMRS patient_id}` : l'identifiant SEDISH d'un dossier local. Voir [Identifiants](identifiers.html). |
 | OpenCR | Le registre national. Il apparie les dossiers locaux qui appartiennent à la même personne. |
 | Dossier maître (golden record), CRUID | Le dossier qu'OpenCR conserve pour une personne, reliant tous les dossiers locaux de cette personne. Son identifiant est le CRUID (Client Registry Unique ID). Le DME le conserve comme identifiant ECID. |
 | fpnid | L'identifiant national par empreinte digitale, attribué par le service de dédoublonnage biométrique. |
-| Consolidé | La base de données MySQL nationale de CHARESS, qui contient une copie des données de chaque site. |
+| Consolidé | La base de données nationale qui contient une copie des données de chaque site. |
 | SHR | Le Shared Health Record (dossier de santé partagé) : le dépôt national des données cliniques, construit sur HAPI FHIR. |
 | OpenHIM | La couche d'interopérabilité par laquelle passe chaque appel. Elle authentifie chaque système et achemine selon l'URL. |
 | Résumé du patient | Le résumé du patient multisite que le SHR assemble à `/SHR/ips`. |

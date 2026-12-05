@@ -31,7 +31,7 @@ l'enregistrement peut donc s'exécuter avant qu'OpenCR ait répondu.
 3. Les dossiers maîtres sont masqués. Chaque dossier de site est listé avec les informations suivantes :
    * iSantePlus ID, Code National, Code ST, Code PC, code national biométrique et clé source ;
    * le site, tiré de l'étiquette `mspp-site` du dossier. Seul le pipeline ajoute cette étiquette, et le PUT suivant du
-     DME la supprime (voir [Problèmes connus](known-issues.html)), si bien que le site est souvent vide.
+     DME la supprime (voir [Problèmes connus](known-issues.html#identity)), si bien que le site est souvent vide.
 4. **Créer le dossier local** envoie `GET /CR/fhir/Patient/{id}`. Il récupère ensuite le dossier maître du dossier et
    ses dossiers frères avec `GET /CR/fhir/Patient?_id={golden}&_include=Patient:link`
    ([exemple de réponse](Bundle-opencr-golden-search.html)). Il cherche une correspondance locale dans cet ordre :
@@ -69,13 +69,13 @@ créé sous le même id et la même clé source, de sorte qu'un PUT ultérieur d
 
 ### 4. Consultation du résumé au site B {#4-viewing-the-summary-at-site-b}
 
-Sur la page du patient, **Continuité des Soins → Importer** récupère le résumé consolidé via `/SHR/ips`. Ce qui
-s'exécute aujourd'hui dépend des modules installés (voir [Problèmes connus](known-issues.html)) :
+Sur la page du patient, **Continuité des Soins → Importer** récupère le résumé consolidé via `/SHR/ips`. La requête
+dépend du module qu'utilise le DME (voir [Problèmes connus](known-issues.html#summary-retrieval)) :
 
 * **module ips (`openmrs-module-ips`)** : `GET /SHR/ips/Patient/source-key/00002-5678` en tant que client OpenHIM
   `ips`. Le résumé n'est affiché que s'il contient un Patient portant la clé source de ce site ou, à défaut, ayant
   la même date de naissance et le même nom de famille.
-* **xds-sender (déployé aujourd'hui)** : recherche le patient par iSantePlus ID. Les iSantePlus ID sont attribués par
+* **xds-sender** : recherche le patient par iSantePlus ID. Les iSantePlus ID sont attribués par
   site, de sorte qu'une même valeur peut appartenir à des personnes différentes dans des sites différents.
 
 Le SHR effectue les opérations suivantes :

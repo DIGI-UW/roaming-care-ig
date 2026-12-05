@@ -21,8 +21,8 @@ msgstr "Digital Initiatives Group, University of Washington (DIGI)"
 
 # CodeSystem.description
 #: CodeSystem.description
-msgid "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code (`shared-health-record` `src/workflows/ipsWorkflows.ts`)."
-msgstr "Codes de section que le SHR utilise dans le résumé du patient consolidé lorsqu'il n'existe pas de code de section LOINC (`shared-health-record` `src/workflows/ipsWorkflows.ts`)."
+msgid "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code."
+msgstr "Codes de section que le SHR utilise dans le résumé du patient consolidé lorsqu'il n'existe pas de code de section LOINC."
 
 # Coding.display
 #: Coding.display

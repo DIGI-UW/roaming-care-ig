@@ -63,7 +63,7 @@ Description: "The part of OpenCR's FHIR API that SEDISH uses, reached through th
 * status = #active
 * date = "2026-12-04"
 * kind = #instance
-* implementation.description = "OpenCR, image itechuw/opencr:develop (client-registry-fork develop at 1a5a945), behind OpenHIM"
+* implementation.description = "OpenCR, behind OpenHIM"
 * implementation.url = "https://openhimcore.example.org/CR/fhir"
 * fhirVersion = #4.0.1
 * format[0] = #json
@@ -83,7 +83,7 @@ Instance: ConsolidatedPipeline
 InstanceOf: CapabilityStatement
 Usage: #definition
 Title: "Consolidated pipeline (client)"
-Description: "DIGI-UW/sedish-fhir-pipeline. Every 30 seconds it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as the OpenHIM client `consolidated`."
+Description: "The consolidated pipeline. On each cycle it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as the OpenHIM client `consolidated`."
 * name = "ConsolidatedPipeline"
 * status = #active
 * date = "2026-12-04"
@@ -121,12 +121,12 @@ Instance: SharedHealthRecord
 InstanceOf: CapabilityStatement
 Usage: #definition
 Title: "Shared Health Record"
-Description: "The SHR mediator (DIGI-UW/shared-health-record, develop) in front of HAPI FHIR 7.0.3, behind the OpenHIM channel `^/SHR/fhir.*$`. Runs with mpiLinkOnly: Patients are reduced to SHR Patient stubs linked to their golden record; clinical resources are stored unchanged and keep their site-local subject. The consolidated summary at `/SHR/ips` is described in Transactions and Endpoints."
+Description: "The SHR mediator in front of HAPI FHIR, behind the OpenHIM channel `^/SHR/fhir.*$`. Runs with mpiLinkOnly: Patients are reduced to SHR Patient stubs linked to their golden record; clinical resources are stored unchanged and keep their site-local subject. The consolidated summary at `/SHR/ips` is described in Transactions and Endpoints."
 * name = "SharedHealthRecord"
 * status = #active
 * date = "2026-12-04"
 * kind = #instance
-* implementation.description = "SHR mediator, image itechuw/shared-health-record:develop (shared-health-record develop at 127f58a), with HAPI FHIR 7.0.3"
+* implementation.description = "SHR mediator with HAPI FHIR"
 * implementation.url = "https://openhimcore.example.org/SHR/fhir"
 * fhirVersion = #4.0.1
 * format[0] = #json

@@ -1,7 +1,6 @@
-La configuration complète du déploiement se trouve dans
-[`CONFIGURATION.md` de la PR #10 de charess-org/sedish](https://github.com/charess-org/sedish/blob/08dec62cf5befd027b70818582b396a2f2f35a1e/CONFIGURATION.md).
-Cette page ne liste que les paramètres qui déterminent ce qui transite sur le réseau tel que ce guide le décrit. Les secrets ne
-sont pas affichés.
+Cette page liste les paramètres qui déterminent ce qui est échangé tel que ce guide le spécifie. Un déploiement DOIT
+les définir comme indiqué pour que ses systèmes interopèrent. Les détails de déploiement qui n'affectent pas les
+échanges, ainsi que tous les secrets, sortent du cadre de ce guide.
 
 ### Chaque DME iSantePlus {#each-isanteplus-emr}
 
@@ -23,7 +22,7 @@ sont pas affichés.
 | `fhir_patient_identifier_system` (table de la base de données) | une ligne par type d'identifiant | Seuls les types d'identifiant ayant une ligne sont envoyés |
 | `ips.url`, `ips.username`, `ips.password` | `https://openhimcore.<domain>/SHR/ips`, `ips`, … | Récupération du résumé du patient par le module ips |
 
-`mpi-client.endpoint.match.addr` est défini sur certaines instances, mais aucun code ne le lit.
+`mpi-client.endpoint.match.addr` n'est pas utilisé.
 
 ### Hôte HIE {#hie-host}
 
@@ -35,7 +34,7 @@ sont pas affichés.
 | `DRUG_SYSTEM` | `http://isanteplus.org/openmrs/drug` | |
 | `PHONE_ATTRIBUTE_NAME` | `Telephone Number` | `mpi-client.reg.patientTelephoneNumber` du DME |
 | `OPENHIM_USER` | `consolidated` | Client OpenHIM du pipeline et du routeur ; `SELF_CLIENT_ID` du routeur |
-| `SHR_IMAGE` | `itechuw/shared-health-record:develop` | Doit être une version `develop` : la route du résumé par clé source n'est pas sur `main` |
+| Version du SHR | une version qui fournit la route du résumé par clé source | La récupération du résumé du patient par le module ips |
 | `mpiLinkOnly` du `config.json` du SHR | `true` | Fait que le SHR ne conserve que des stubs de Patient |
 | `matching.boostMode` d'OpenCR | `replace` | Les seuils de `decisionRules.json` le supposent |
 

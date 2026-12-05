@@ -36,8 +36,8 @@ msgstr "Code MSPP, préfixé par id- lorsqu'il n'est composé que de chiffres (p
 
 # Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
 #: StructureDefinition.element.Location.identifier/comment
-msgid "Not sent today."
-msgstr "Non envoyé aujourd'hui."
+msgid "Not populated by SEDISH senders."
+msgstr "Non renseigné par les émetteurs SEDISH."
 
 # Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
 #: StructureDefinition.element.Location.address.extension/comment
@@ -46,6 +46,6 @@ msgstr "La section communale, si elle est connue, dans l'extension OpenMRS `http
 
 # Explanatory notes and implementation guidance about the data element, including notes about how to use the data properly, exceptions to proper use, etc. (Note: The text you are reading is specified in ElementDefinition.comment).
 #: StructureDefinition.element.Location.partOf/comment
-msgid "Not sent today."
-msgstr "Non envoyé aujourd'hui."
+msgid "Not populated by SEDISH senders."
+msgstr "Non renseigné par les émetteurs SEDISH."
 

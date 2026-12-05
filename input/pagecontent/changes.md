@@ -1,10 +1,11 @@
-### 0.1.0 (2026-12-04) {#0-1-0-2026-12-04}
+### 0.1.0 {#0-1-0}
 
-First draft. Describes the SEDISH roaming-care stack as charess-org/sedish PR #10 (`08dec62`) deploys it:
-client-registry-fork `develop` (`1a5a945`), shared-health-record `develop` (`127f58a`), fhir-router-mediator
-(`b7e7cf3`), sedish-fhir-pipeline (`871c35c`), and the iSantePlus EMRs at charess-org/iSantePlus (`a82e71c`).
+Initial draft for review by the SEDISH implementers. It specifies:
 
-The guide is published in English and French. It follows the HL7
-[IG guidance](https://build.fhir.org/ig/FHIR/ig-guidance/en/index.html): the `fhir2.base.template` template, a
-Background page that defines must support, a Security and Privacy page, a Downloads page, usage notes instead of
-`0..0` and fixed values for what senders do today, and examples that do not declare `meta.profile`.
+* the Patient resources of the EMR real-time feed and of the consolidated pipeline, and the SHR Patient stub;
+* the clinical resources the consolidated pipeline sends to the SHR;
+* the transactions between the EMRs, the pipeline, the FHIR router, OpenCR and the SHR, and the cross-site summary;
+* the identifier systems, tags and code systems the participating systems share;
+* CapabilityStatements for the iSantePlus EMR, the consolidated pipeline, the FHIR router, OpenCR and the SHR.
+
+The guide is published in English and French.

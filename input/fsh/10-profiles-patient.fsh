@@ -102,7 +102,7 @@ The EMR sets no `meta.tag`: OpenCR tags the record with the OpenHIM client id th
 * identifier.type.coding.code ^short = "OpenMRS identifier type uuid (no system)"
 * identifier.type.text ^short = "OpenMRS identifier type name"
 * name ^comment = "Each OpenMRS person name, with given = [given, middle]. The first name is forced to use = official. fhir2 may add its own name extension (`http://fhir.openmrs.org/ext/name`) for prefix and second family name."
-* managingOrganization ^comment = "Not sent today."
+* managingOrganization ^comment = "Not populated by SEDISH senders."
 * identifier[isantePlusId] 0..1
 * identifier[codeNational] 0..1
 * identifier[codeST] 0..1
@@ -114,7 +114,7 @@ Parent: SEDISHPatient
 Id: sedish-patient-consolidated
 Title: "SEDISH Patient (consolidated pipeline)"
 Description: """
-The Patient the consolidated pipeline (DIGI-UW/sedish-fhir-pipeline, model `models/fhir/patient.sql`) builds from
+The Patient the consolidated pipeline builds from
 the Consolidé database for each `(mspp_code, patient_id)` and sends to the FHIR router, which PUTs it to OpenCR.
 If an EMR already wrote that OpenCR record, the router only adds what is missing (identifiers, extensions, phone,
 contacts, and an address when the record has none) and never replaces it.
@@ -129,11 +129,11 @@ identifier of that type.
 * ^description.extension[=].extension[+].url = "lang"
 * ^description.extension[=].extension[=].valueCode = #fr
 * ^description.extension[=].extension[+].url = "content"
-* ^description.extension[=].extension[=].valueMarkdown = "Le Patient que le pipeline consolidé (DIGI-UW/sedish-fhir-pipeline, modèle `models/fhir/patient.sql`) construit à partir de\nla base de données Consolidé pour chaque `(mspp_code, patient_id)` et envoie au routeur FHIR, qui l'envoie par PUT à OpenCR.\nSi un DME a déjà écrit ce dossier OpenCR, le routeur n'ajoute que ce qui manque (identifiants, extensions, téléphone,\ncontacts, et une adresse lorsque le dossier n'en a pas) et ne le remplace jamais.\n\nDifférences avec le flux du DME : il porte l'étiquette de site MSPP et l'étiquette de source du pipeline ; il envoie le code\nnational biométrique depuis `national_fingerprint_mapping` (seulement pour le statut UNIQUE ou DOUBLON) au lieu de l'identifiant du DME ;\nles systèmes d'identifiants sont associés par nom de type d'identifiant, de sorte qu'un site dont le type porte un autre nom n'envoie aucun\nidentifiant de ce type."
+* ^description.extension[=].extension[=].valueMarkdown = "Le Patient que le pipeline consolidé construit à partir de\nla base de données Consolidé pour chaque `(mspp_code, patient_id)` et envoie au routeur FHIR, qui l'envoie par PUT à OpenCR.\nSi un DME a déjà écrit ce dossier OpenCR, le routeur n'ajoute que ce qui manque (identifiants, extensions, téléphone,\ncontacts, et une adresse lorsque le dossier n'en a pas) et ne le remplace jamais.\n\nDifférences avec le flux du DME : il porte l'étiquette de site MSPP et l'étiquette de source du pipeline ; il envoie le code\nnational biométrique depuis `national_fingerprint_mapping` (seulement pour le statut UNIQUE ou DOUBLON) au lieu de l'identifiant du DME ;\nles systèmes d'identifiants sont associés par nom de type d'identifiant, de sorte qu'un site dont le type porte un autre nom n'envoie aucun\nidentifiant de ce type."
 * insert SiteTagged
 * meta.tag[msppSite].display ^short = "Facility name from Consolidé `locations`, else the code"
 * meta.tag[source] 1..1
-* managingOrganization ^comment = "Not sent today."
+* managingOrganization ^comment = "Not populated by SEDISH senders."
 
 Profile: SHRPatientStub
 Parent: Patient

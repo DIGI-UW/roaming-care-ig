@@ -29,7 +29,7 @@ run before OpenCR has answered.
 3. Golden records are hidden. Each site record is listed with these details:
    * iSantePlus ID, Code National, Code ST, Code PC, biometric national code and source key;
    * the site, taken from the record's `mspp-site` tag. Only the pipeline adds that tag, and the EMR's next PUT
-     removes it again (see [Known Issues](known-issues.html)), so the site is often blank.
+     removes it again (see [Known Issues](known-issues.html#identity)), so the site is often blank.
 4. **Créer le dossier local** sends `GET /CR/fhir/Patient/{id}`. It then fetches the record's golden record and
    siblings with `GET /CR/fhir/Patient?_id={golden}&_include=Patient:link`
    ([example reply](Bundle-opencr-golden-search.html)). It looks for a local match in this order:
@@ -67,12 +67,12 @@ the same id and source key, so a later EMR PUT updates it rather than duplicatin
 ### 4. Viewing the summary at site B {#4-viewing-the-summary-at-site-b}
 
 On the patient's page, **Continuité des Soins → Importer** fetches the consolidated summary through
-`/SHR/ips`. What runs today depends on the installed modules (see [Known Issues](known-issues.html)):
+`/SHR/ips`. The request depends on the module the EMR uses (see [Known Issues](known-issues.html#summary-retrieval)):
 
 * **ips module (`openmrs-module-ips`)**: `GET /SHR/ips/Patient/source-key/00002-5678` as the OpenHIM client
   `ips`. The summary is shown only if it contains a Patient carrying this site's source key, or failing that
   with the same birth date and family name.
-* **xds-sender (deployed today)**: looks the patient up by iSantePlus ID. iSantePlus IDs are issued per site,
+* **xds-sender**: looks the patient up by iSantePlus ID. iSantePlus IDs are issued per site,
   so the same value can belong to different people at different sites.
 
 The SHR does the following:
