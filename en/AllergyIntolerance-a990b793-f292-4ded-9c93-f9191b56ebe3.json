@@ -1,0 +1,52 @@
+{
+  "resourceType" : "AllergyIntolerance",
+  "id" : "a990b793-f292-4ded-9c93-f9191b56ebe3",
+  "meta" : {
+    "tag" : [{
+      "system" : "http://sedish-haiti.org/fhir/mspp-site",
+      "code" : "00001"
+    },
+    {
+      "system" : "http://sedish-haiti.org/fhir/source",
+      "code" : "consolidated-pipeline"
+    }]
+  },
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: AllergyIntolerance a990b793-f292-4ded-9c93-f9191b56ebe3</b></p><a name=\"a990b793-f292-4ded-9c93-f9191b56ebe3\"> </a><a name=\"hca990b793-f292-4ded-9c93-f9191b56ebe3\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Tags: <a href=\"CodeSystem-mspp-site.html\">Site A (Details: MSPP site codes code 00001 = 'Site A')</a>, <a href=\"CodeSystem-sedish-source.html\">Consolidated pipeline (Details: SEDISH record source code consolidated-pipeline = 'Consolidated pipeline')</a></p></div><p><b>clinicalStatus</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical active}\">Active</span></p><p><b>verificationStatus</b>: <span title=\"Codes:{http://terminology.hl7.org/CodeSystem/allergyintolerance-verification confirmed}\">Confirmed</span></p><p><b>type</b>: Allergy</p><p><b>category</b>: Medication</p><p><b>code</b>: <span title=\"Codes:\">Penicillin</span></p><p><b>patient</b>: <a href=\"Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html\">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National:\u00a0CodeNational#EM0314A\u00a0(use:\u00a0usual))</a></p><p><b>recordedDate</b>: 2026-11-20 10:20:00-0500</p><h3>Reactions</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Manifestation</b></td></tr><tr><td style=\"display: none\">*</td><td><span title=\"Codes:\">Rash</span></td></tr></table></div>"
+  },
+  "clinicalStatus" : {
+    "coding" : [{
+      "system" : "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+      "code" : "active"
+    }]
+  },
+  "verificationStatus" : {
+    "coding" : [{
+      "system" : "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+      "code" : "confirmed"
+    }]
+  },
+  "type" : "allergy",
+  "category" : ["medication"],
+  "code" : {
+    "coding" : [{
+      "code" : "81724AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }],
+    "text" : "Penicillin"
+  },
+  "patient" : {
+    "reference" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+    "type" : "Patient"
+  },
+  "recordedDate" : "2026-11-20T10:20:00-05:00",
+  "reaction" : [{
+    "manifestation" : [{
+      "coding" : [{
+        "code" : "512AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }],
+      "text" : "Rash"
+    }]
+  }]
+}

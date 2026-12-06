@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<NamingSystem xmlns="http://hl7.org/fhir">
+  <id value="CodeNationalNamingSystem"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><p class="res-header-id"><b>Generated Narrative: NamingSystem CodeNationalNamingSystem</b></p><a name="CodeNationalNamingSystem"> </a><a name="hcCodeNationalNamingSystem"> </a><h3>Summary</h3><table class="grid"><tr><td>Defining URL</td><td>https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeNationalNamingSystem</td></tr><tr><td>Version</td><td>0.1.0</td></tr><tr><td>Name</td><td>CodeNational</td></tr><tr><td>Status</td><td>active</td></tr><tr><td>Definition</td><td><div><p>The Code National OpenMRS identifier type (uuid <code>9fb4533d-4fd5-4276-875b-2ab41597f5dd</code>). The EMR generates a new local value when a patient is registered at a second site, so it does not identify a person across sites.</p>
+</div></td></tr><tr><td>Publisher</td><td>Digital Initiatives Group, University of Washington (DIGI)</td></tr></table><h3>Identifiers</h3><table class="grid"><tr><td><b>Type</b></td><td><b>Value</b></td><td><b>Preferred</b></td></tr><tr><td>URI</td><td>http://isanteplus.org/openmrs/fhir2/5-code-national</td><td>true</td></tr></table></div>
+  </text>
+  <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url">
+    <valueUri value="https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeNationalNamingSystem"/>
+  </extension>
+  <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version">
+    <valueString value="0.1.0"/>
+  </extension>
+  <name value="CodeNational"/>
+  <status value="active"/>
+  <kind value="identifier"/>
+  <date value="2026-12-04"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)"/>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <description value="The Code National OpenMRS identifier type (uuid `9fb4533d-4fd5-4276-875b-2ab41597f5dd`). The EMR generates a new local value when a patient is registered at a second site, so it does not identify a person across sites."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <uniqueId>
+    <type value="uri"/>
+    <value value="http://isanteplus.org/openmrs/fhir2/5-code-national"/>
+    <preferred value="true"/>
+  </uniqueId>
+</NamingSystem>

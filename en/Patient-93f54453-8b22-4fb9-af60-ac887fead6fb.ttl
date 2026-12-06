@@ -1,0 +1,126 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb> a fhir:Patient ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "93f54453-8b22-4fb9-af60-ac887fead6fb"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: Patient 93f54453-8b22-4fb9-af60-ac887fead6fb</b></p><a name=\"93f54453-8b22-4fb9-af60-ac887fead6fb\"> </a><a name=\"hc93f54453-8b22-4fb9-af60-ac887fead6fb\"> </a><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Record is active\">Active:</td><td>true</td><td style=\"background-color: #f3f5da\" title=\"Known status of Patient\">Deceased:</td><td colspan=\"3\">false</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Other Ids (see the one above)\">Other Ids:</td><td colspan=\"3\"><ul><li>SEDISH Source Key/00001-1234 (use: official)</li><li>iSantePlus ID/1012R (use: official)</li><li>Biometrics National Reference Code/FP-000418273 (use: usual)</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Ways to contact the Patient\">Contact Detail</td><td colspan=\"3\"><ul><li><a href=\"tel:+50937000000\">+509 3700 0000</a></li><li>Port-au-Prince Ouest Haïti (home)</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Nominated Contact: mother\">mother:</td><td colspan=\"3\"><ul><li>Josette</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Mother's maiden (unmarried) name, commonly collected to help verify patient identity.\"><a href=\"http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-patient-mothersMaidenName.html\">Patient Mother's Maiden Name</a></td><td colspan=\"3\">Josette</td></tr></table></div>"
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index -1 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName" ] ;
+     fhir:Extension.valueString [ fhir:value "Josette" ]
+  ] ;
+  fhir:Patient.identifier [
+     fhir:index -1 ;
+     fhir:Identifier.use [ fhir:value "official" ] ;
+     fhir:Identifier.type [
+       fhir:CodeableConcept.text [ fhir:value "SEDISH Source Key" ]
+     ] ;
+     fhir:Identifier.system [ fhir:value "http://sedish-haiti.org/fhir/source-key" ] ;
+     fhir:Identifier.value [ fhir:value "00001-1234" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Identifier.use [ fhir:value "official" ] ;
+     fhir:Identifier.type [
+       fhir:CodeableConcept.coding [
+         fhir:index -1 ;
+         fhir:Coding.code [ fhir:value "05a29f94-c0ed-11e2-94be-8c13b969e334" ]
+       ] ;
+       fhir:CodeableConcept.text [ fhir:value "iSantePlus ID" ]
+     ] ;
+     fhir:Identifier.system [ fhir:value "http://isanteplus.org/openmrs/fhir2/3-isanteplus-id" ] ;
+     fhir:Identifier.value [ fhir:value "1012R" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Identifier.use [ fhir:value "usual" ] ;
+     fhir:Identifier.type [
+       fhir:CodeableConcept.coding [
+         fhir:index -1 ;
+         fhir:Coding.code [ fhir:value "9fb4533d-4fd5-4276-875b-2ab41597f5dd" ]
+       ] ;
+       fhir:CodeableConcept.text [ fhir:value "Code National" ]
+     ] ;
+     fhir:Identifier.system [ fhir:value "http://isanteplus.org/openmrs/fhir2/5-code-national" ] ;
+     fhir:Identifier.value [ fhir:value "EM0314A" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Identifier.use [ fhir:value "usual" ] ;
+     fhir:Identifier.type [
+       fhir:CodeableConcept.coding [
+         fhir:index -1 ;
+         fhir:Coding.code [ fhir:value "5a597bcc-26ad-11e8-b467-0ed5f89f718b" ]
+       ] ;
+       fhir:CodeableConcept.text [ fhir:value "Biometrics National Reference Code" ]
+     ] ;
+     fhir:Identifier.system [ fhir:value "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code" ] ;
+     fhir:Identifier.value [ fhir:value "FP-000418273" ]
+  ] ;
+  fhir:Patient.active [ fhir:value "true"^^xsd:boolean] ;
+  fhir:Patient.name [
+     fhir:index -1 ;
+     fhir:HumanName.use [ fhir:value "official" ] ;
+     fhir:HumanName.family [ fhir:value "Exemple" ] ;
+     fhir:HumanName.given [
+       fhir:value "Marie" ;
+       fhir:index -1
+     ]
+  ] ;
+  fhir:Patient.telecom [
+     fhir:index -1 ;
+     fhir:ContactPoint.system [ fhir:value "phone" ] ;
+     fhir:ContactPoint.value [ fhir:value "+509 3700 0000" ] ;
+     fhir:ContactPoint.use [ fhir:value "mobile" ]
+  ] ;
+  fhir:Patient.gender [ fhir:value "female"] ;
+  fhir:Patient.birthDate [ fhir:value "1990-03-14"^^xsd:date] ;
+  fhir:Patient.deceasedBoolean [ fhir:value "false"^^xsd:boolean] ;
+  fhir:Patient.address [
+     fhir:index -1 ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://fhir.openmrs.org/ext/address#address1" ] ;
+         fhir:Extension.valueString [ fhir:value "Bas Peu de Chose" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://fhir.openmrs.org/ext/address#address3" ] ;
+         fhir:Extension.valueString [ fhir:value "1ère Section Turgeau" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://fhir.openmrs.org/ext/address" ]
+     ] ;
+     fhir:Address.use [ fhir:value "home" ] ;
+     fhir:Address.city [ fhir:value "Port-au-Prince" ] ;
+     fhir:Address.state [ fhir:value "Ouest" ] ;
+     fhir:Address.country [ fhir:value "Haïti" ]
+  ] ;
+  fhir:Patient.contact [
+     fhir:index -1 ;
+     fhir:Patient.contact.relationship [
+       fhir:index -1 ;
+       fhir:CodeableConcept.coding [
+         fhir:index -1 ;
+         fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/v3-RoleCode" ] ;
+         fhir:Coding.code [ fhir:value "MTH" ]
+       ]
+     ] ;
+     fhir:Patient.contact.name [
+       fhir:HumanName.text [ fhir:value "Josette" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

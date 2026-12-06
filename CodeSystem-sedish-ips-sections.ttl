@@ -1,0 +1,140 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CodeSystem/sedish-ips-sections> a fhir:CodeSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "sedish-ips-sections"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem sedish-ips-sections</b></p><a name=\"sedish-ips-sections\"> </a><a name=\"hcsedish-ips-sections\"> </a><p>This case-sensitive code system <code>http://openhie.org/sedish/CodeSystem/ips-sections</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>French (fr)</b></td></tr><tr><td style=\"white-space:nowrap\">patient-records<a name=\"sedish-ips-sections-patient-records\"> </a></td><td>Patient Records</td><td>Dossiers du patient</td></tr><tr><td style=\"white-space:nowrap\">service-requests<a name=\"sedish-ips-sections-service-requests\"> </a></td><td>Service Requests</td><td>Demandes de service</td></tr><tr><td style=\"white-space:nowrap\">observations<a name=\"sedish-ips-sections-observations\"> </a></td><td>Observations</td><td>Observations</td></tr></table></div><div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CodeSystem sedish-ips-sections</b></p><a name=\"fr-sedish-ips-sections\"> </a><a name=\"fr-hcsedish-ips-sections\"> </a><p>This case-sensitive code system <code>http://openhie.org/sedish/CodeSystem/ips-sections</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Affichage</b></td><td><b>French (fr)</b></td></tr><tr><td style=\"white-space:nowrap\">patient-records<a name=\"fr-sedish-ips-sections-patient-records\"> </a></td><td>Patient Records</td><td>Dossiers du patient</td></tr><tr><td style=\"white-space:nowrap\">service-requests<a name=\"fr-sedish-ips-sections-service-requests\"> </a></td><td>Service Requests</td><td>Demandes de service</td></tr><tr><td style=\"white-space:nowrap\">observations<a name=\"fr-sedish-ips-sections-observations\"> </a></td><td>Observations</td><td>Observations</td></tr></table></div></div>"
+  ] ;
+  fhir:CodeSystem.url [ fhir:value "http://openhie.org/sedish/CodeSystem/ips-sections"] ;
+  fhir:CodeSystem.version [ fhir:value "0.1.0"] ;
+  fhir:CodeSystem.name [
+     fhir:value "IpsSectionsCodeSystem" ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "IpsSectionsCodeSystem" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:CodeSystem.title [
+     fhir:value "SEDISH IPS local sections" ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "Sections IPS locales de SEDISH" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:CodeSystem.status [ fhir:value "active"] ;
+  fhir:CodeSystem.experimental [ fhir:value "false"^^xsd:boolean] ;
+  fhir:CodeSystem.date [ fhir:value "2026-12-06T12:55:03+00:00"^^xsd:dateTime] ;
+  fhir:CodeSystem.publisher [
+     fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:CodeSystem.contact [
+     fhir:index 0 ;
+     fhir:ContactDetail.name [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://github.com/DIGI-UW" ]
+     ]
+  ] ;
+  fhir:CodeSystem.description [
+     fhir:value "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code." ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "Codes de section que le SHR utilise dans le résumé du patient consolidé lorsqu'il n'existe pas de code de section LOINC." ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:CodeSystem.jurisdiction [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "HT" ] ;
+       fhir:Coding.display [ fhir:value "Haiti" ]
+     ]
+  ] ;
+  fhir:CodeSystem.caseSensitive [ fhir:value "true"^^xsd:boolean] ;
+  fhir:CodeSystem.content [ fhir:value "complete"] ;
+  fhir:CodeSystem.count [ fhir:value "3"^^xsd:nonNegativeInteger] ;
+  fhir:CodeSystem.concept [
+     fhir:index 0 ;
+     fhir:CodeSystem.concept.code [ fhir:value "patient-records" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Patient Records" ] ;
+     fhir:CodeSystem.concept.designation [
+       fhir:index 0 ;
+       fhir:CodeSystem.concept.designation.language [ fhir:value "fr" ] ;
+       fhir:CodeSystem.concept.designation.value [ fhir:value "Dossiers du patient" ]
+     ]
+  ], [
+     fhir:index 1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "service-requests" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Service Requests" ] ;
+     fhir:CodeSystem.concept.designation [
+       fhir:index 0 ;
+       fhir:CodeSystem.concept.designation.language [ fhir:value "fr" ] ;
+       fhir:CodeSystem.concept.designation.value [ fhir:value "Demandes de service" ]
+     ]
+  ], [
+     fhir:index 2 ;
+     fhir:CodeSystem.concept.code [ fhir:value "observations" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Observations" ] ;
+     fhir:CodeSystem.concept.designation [
+       fhir:index 0 ;
+       fhir:CodeSystem.concept.designation.language [ fhir:value "fr" ] ;
+       fhir:CodeSystem.concept.designation.value [ fhir:value "Observations" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CodeSystem/sedish-ips-sections.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

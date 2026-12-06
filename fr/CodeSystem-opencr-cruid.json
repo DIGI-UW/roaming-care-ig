@@ -1,0 +1,34 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "opencr-cruid",
+  "language" : "fr",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CodeSystem opencr-cruid</b></p><a name=\"fr-opencr-cruid\"> </a><a name=\"fr-hcopencr-cruid\"> </a><p>This case-sensitive code system <code>http://openclientregistry.org/fhir/cruid</code> defines codes, but no codes are represented here</p></div>"
+  },
+  "url" : "http://openclientregistry.org/fhir/cruid",
+  "version" : "0.1.0",
+  "name" : "CruidTagCodeSystem",
+  "title" : "Étiquette CRUID OpenCR",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-06T12:55:03+00:00",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "Étiquette qu'OpenCR ajoute au Patient qu'il renvoie après une écriture (jamais au dossier stocké). Le code est l'id du dossier maître (golden record), c'est-à-dire le CRUID. Le système de codes n'a pas de codes fixes.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "not-present"
+}

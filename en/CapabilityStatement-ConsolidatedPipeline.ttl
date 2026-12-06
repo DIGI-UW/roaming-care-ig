@@ -1,0 +1,67 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ConsolidatedPipeline> a fhir:CapabilityStatement ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ConsolidatedPipeline"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "extensions" ] ;
+     fhir:Narrative.div "<div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: CapabilityStatement ConsolidatedPipeline</b></p><a name=\"ConsolidatedPipeline\"> </a><a name=\"hcConsolidatedPipeline\"> </a><h2 id=\"title\">Consolidated pipeline (client)</h2><ul><li>Implementation Guide Version: 0.1.0 </li><li>FHIR Version: 4.0.1 </li><li>Supported Formats: <code>json</code></li><li>Published on: 2026-12-04 </li><li>Published by: Digital Initiatives Group, University of Washington (DIGI) </li></ul><blockquote class=\"impl-note\"><p><strong>Note to Implementers: FHIR Capabilities</strong></p><p>Any FHIR capability may be 'allowed' by the system unless explicitly marked as 'SHALL NOT'. A few items are marked as MAY in the Implementation Guide to highlight their potential relevance to the use case.</p></blockquote><h2 id=\"rest\">FHIR RESTful Capabilities</h2><div class=\"panel panel-default\"><div class=\"panel-heading\"><h3 id=\"mode1\" class=\"panel-title\">Mode: <code>client</code></h3></div><div class=\"panel-body\"><div><p>POST Bundle (type transaction, PUT entries) to https://openhimcore.{domain}/consolidated/fhir, or http://openhim-core:5001/consolidated/fhir inside the stack. Up to three attempts on a 5xx or a network error; none more on a 4xx. A row is marked sent only after a 200 or 201.</p>\n</div><div class=\"lead\"><em>Security</em></div><blockquote><div><p>HTTP Basic, OpenHIM client consolidated.</p>\n</div></blockquote><div class=\"lead\"><em>Summary of System-wide Interactions</em></div><ul><li>Supports the <code>transaction</code>interaction.</li></ul></div></div></div>"
+  ] ;
+  fhir:CapabilityStatement.url [ fhir:value "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ConsolidatedPipeline"] ;
+  fhir:CapabilityStatement.version [ fhir:value "0.1.0"] ;
+  fhir:CapabilityStatement.name [ fhir:value "ConsolidatedPipeline"] ;
+  fhir:CapabilityStatement.title [ fhir:value "Consolidated pipeline (client)"] ;
+  fhir:CapabilityStatement.status [ fhir:value "active"] ;
+  fhir:CapabilityStatement.date [ fhir:value "2026-12-04"^^xsd:date] ;
+  fhir:CapabilityStatement.publisher [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)"] ;
+  fhir:CapabilityStatement.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://github.com/DIGI-UW" ]
+     ]
+  ] ;
+  fhir:CapabilityStatement.description [ fhir:value "The consolidated pipeline. On each cycle it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as the OpenHIM client `consolidated`."] ;
+  fhir:CapabilityStatement.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "HT" ] ;
+       fhir:Coding.display [ fhir:value "Haiti" ]
+     ]
+  ] ;
+  fhir:CapabilityStatement.kind [ fhir:value "requirements"] ;
+  fhir:CapabilityStatement.fhirVersion [ fhir:value "4.0.1"] ;
+  fhir:CapabilityStatement.format [
+     fhir:value "json" ;
+     fhir:index -1
+  ] ;
+  fhir:CapabilityStatement.rest [
+     fhir:index -1 ;
+     fhir:CapabilityStatement.rest.mode [ fhir:value "client" ] ;
+     fhir:CapabilityStatement.rest.documentation [ fhir:value "POST Bundle (type transaction, PUT entries) to https://openhimcore.{domain}/consolidated/fhir, or http://openhim-core:5001/consolidated/fhir inside the stack. Up to three attempts on a 5xx or a network error; none more on a 4xx. A row is marked sent only after a 200 or 201." ] ;
+     fhir:CapabilityStatement.rest.security [
+       fhir:CapabilityStatement.rest.security.description [ fhir:value "HTTP Basic, OpenHIM client consolidated." ]
+     ] ;
+     fhir:CapabilityStatement.rest.interaction [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.interaction.code [ fhir:value "transaction" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ConsolidatedPipeline.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

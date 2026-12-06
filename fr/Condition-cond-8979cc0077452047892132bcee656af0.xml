@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Condition xmlns="http://hl7.org/fhir">
+  <id value="cond-8979cc0077452047892132bcee656af0"/>
+  <meta>
+    <tag>
+      <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+      <code value="00001"/>
+    </tag>
+    <tag>
+      <system value="http://sedish-haiti.org/fhir/source"/>
+      <code value="consolidated-pipeline"/>
+    </tag>
+  </meta>
+  <language value="fr"/>
+  <text>
+    <status value="generated"/><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : Condition cond-8979cc0077452047892132bcee656af0</b></p><a name="fr-cond-8979cc0077452047892132bcee656af0"> </a><a name="fr-hccond-8979cc0077452047892132bcee656af0"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Balises: <a href="CodeSystem-mspp-site.html">Site A (Détails : code Codes de site MSPP 00001 = 'Site A')</a>, <a href="CodeSystem-sedish-source.html">Pipeline consolidé (Détails : code Source des enregistrements SEDISH consolidated-pipeline = 'Pipeline consolidé')</a></p></div><p><b>clinicalStatus</b>: <span title="Codes :{http://terminology.hl7.org/CodeSystem/condition-clinical active}">Active</span></p><p><b>verificationStatus</b>: <span title="Codes :{http://terminology.hl7.org/CodeSystem/condition-ver-status confirmed}">Confirmed</span></p><p><b>category</b>: <span title="Codes :{http://terminology.hl7.org/CodeSystem/condition-category encounter-diagnosis}">Encounter Diagnosis</span></p><p><b>code</b>: <span title="Codes :">Tuberculosis</span></p><p><b>subject</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, Date de Naissance :1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>recordedDate</b>: 2026-11-20 10:15:00-0500</p></div>
+  </text>
+  <clinicalStatus>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/condition-clinical"/>
+      <code value="active"/>
+    </coding>
+  </clinicalStatus>
+  <verificationStatus>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/condition-ver-status"/>
+      <code value="confirmed"/>
+    </coding>
+  </verificationStatus>
+  <category>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/condition-category"/>
+      <code value="encounter-diagnosis"/>
+    </coding>
+  </category>
+  <code>
+    <coding>
+      <code value="112141AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+      <display value="Tuberculosis"/>
+    </coding>
+    <text value="Tuberculosis"/>
+  </code>
+  <subject>
+    <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    <type value="Patient"/>
+  </subject>
+  <recordedDate value="2026-11-20T10:15:00-05:00"/>
+</Condition>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="isanteplus-drug"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><p class="res-header-id"><b>Generated Narrative: CodeSystem isanteplus-drug</b></p><a name="isanteplus-drug"> </a><a name="hcisanteplus-drug"> </a><p>This case-sensitive code system <code>http://isanteplus.org/openmrs/drug</code> defines codes, but no codes are represented here</p></div><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : CodeSystem isanteplus-drug</b></p><a name="fr-isanteplus-drug"> </a><a name="fr-hcisanteplus-drug"> </a><p>This case-sensitive code system <code>http://isanteplus.org/openmrs/drug</code> defines codes, but no codes are represented here</p></div></div>
+  </text>
+  <url value="http://isanteplus.org/openmrs/drug"/>
+  <version value="0.1.0"/>
+  <name value="ISantePlusDrugCodeSystem">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="ISantePlusDrugCodeSystem"/>
+      </extension>
+    </extension>
+  </name>
+  <title value="iSantePlus drug">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="Médicament iSantePlus"/>
+      </extension>
+    </extension>
+  </title>
+  <status value="active"/>
+  <experimental value="false"/>
+  <date value="2026-12-06T12:55:03+00:00"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="Digital Initiatives Group, University of Washington (DIGI)"/>
+      </extension>
+    </extension>
+  </publisher>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <description value="OpenMRS `drug.drug_id` values as sent by the pipeline for MedicationRequest and drug-valued Observations. Ids are local to the OpenMRS dictionary.">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="Valeurs OpenMRS `drug.drug_id` telles qu'envoyées par le pipeline pour MedicationRequest et pour les Observations dont la valeur est un médicament. Les id sont propres au dictionnaire OpenMRS."/>
+      </extension>
+    </extension>
+  </description>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="not-present"/>
+</CodeSystem>

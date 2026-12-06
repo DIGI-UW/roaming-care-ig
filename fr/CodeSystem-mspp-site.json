@@ -1,0 +1,58 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "mspp-site",
+  "language" : "fr",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CodeSystem mspp-site</b></p><a name=\"fr-mspp-site\"> </a><a name=\"fr-hcmspp-site\"> </a><p>This case-sensitive code system <code>http://sedish-haiti.org/fhir/mspp-site</code> provides <b>a fragment</b> that includes following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Affichage</b></td><td><b>French (fr)</b></td></tr><tr><td style=\"white-space:nowrap\">00002<a name=\"fr-mspp-site-00002\"> </a></td><td>Site B</td><td>Site B</td></tr><tr><td style=\"white-space:nowrap\">00001<a name=\"fr-mspp-site-00001\"> </a></td><td>Site A</td><td>Site A</td></tr><tr><td style=\"white-space:nowrap\">00003<a name=\"fr-mspp-site-00003\"> </a></td><td>Site C</td><td>Site C</td></tr></table></div>"
+  },
+  "url" : "http://sedish-haiti.org/fhir/mspp-site",
+  "version" : "0.1.0",
+  "name" : "MsppSiteCodeSystem",
+  "title" : "Codes de site MSPP",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-06T12:55:03+00:00",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. The codes listed are placeholders for this guide's examples; the code system holds every MSPP facility code.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "fragment",
+  "concept" : [{
+    "code" : "00002",
+    "display" : "Site B",
+    "designation" : [{
+      "language" : "fr",
+      "value" : "Site B"
+    }]
+  },
+  {
+    "code" : "00001",
+    "display" : "Site A",
+    "designation" : [{
+      "language" : "fr",
+      "value" : "Site A"
+    }]
+  },
+  {
+    "code" : "00003",
+    "display" : "Site C",
+    "designation" : [{
+      "language" : "fr",
+      "value" : "Site C"
+    }]
+  }]
+}

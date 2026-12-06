@@ -1,0 +1,399 @@
+{
+  "resourceType" : "Bundle",
+  "id" : "consolidated-bundle-site-a",
+  "language" : "fr",
+  "type" : "transaction",
+  "entry" : [{
+    "fullUrl" : "https://openhimcore.example.org/consolidated/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+    "resource" : {
+      "resourceType" : "Patient",
+      "id" : "93f54453-8b22-4fb9-af60-ac887fead6fb",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://sedish-haiti.org/fhir/mspp-site",
+          "code" : "00001",
+          "display" : "Site A"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/source",
+          "code" : "consolidated-pipeline"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName",
+        "valueString" : "Josette"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/patient-birthPlace",
+        "valueAddress" : {
+          "city" : "Jacmel",
+          "state" : "Sud-Est"
+        }
+      }],
+      "identifier" : [{
+        "use" : "official",
+        "type" : {
+          "text" : "SEDISH Source Key"
+        },
+        "system" : "http://sedish-haiti.org/fhir/source-key",
+        "value" : "00001-1234"
+      },
+      {
+        "extension" : [{
+          "url" : "http://fhir.openmrs.org/ext/patient/identifier#location",
+          "valueReference" : {
+            "reference" : "Location/id-00001",
+            "display" : "Site A"
+          }
+        }],
+        "use" : "official",
+        "type" : {
+          "text" : "iSantePlus ID"
+        },
+        "system" : "http://isanteplus.org/openmrs/fhir2/3-isanteplus-id",
+        "value" : "1012R"
+      },
+      {
+        "use" : "usual",
+        "type" : {
+          "text" : "Code National"
+        },
+        "system" : "http://isanteplus.org/openmrs/fhir2/5-code-national",
+        "value" : "EM0314A"
+      },
+      {
+        "use" : "official",
+        "type" : {
+          "text" : "National FP ID"
+        },
+        "system" : "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code",
+        "value" : "FP-000418273"
+      }],
+      "active" : true,
+      "name" : [{
+        "use" : "official",
+        "text" : "Marie Exemple",
+        "family" : "Exemple",
+        "given" : ["Marie"]
+      }],
+      "telecom" : [{
+        "system" : "phone",
+        "value" : "+509 3700 0000",
+        "use" : "mobile"
+      }],
+      "gender" : "female",
+      "birthDate" : "1990-03-14",
+      "deceasedBoolean" : false,
+      "address" : [{
+        "extension" : [{
+          "extension" : [{
+            "url" : "http://fhir.openmrs.org/ext/address#address1",
+            "valueString" : "Bas Peu de Chose"
+          },
+          {
+            "url" : "http://fhir.openmrs.org/ext/address#address3",
+            "valueString" : "1ère Section Turgeau"
+          }],
+          "url" : "http://fhir.openmrs.org/ext/address"
+        }],
+        "use" : "home",
+        "city" : "Port-au-Prince",
+        "state" : "Ouest",
+        "country" : "Haïti"
+      }],
+      "contact" : [{
+        "relationship" : [{
+          "coding" : [{
+            "system" : "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+            "code" : "MTH"
+          }]
+        }],
+        "name" : {
+          "text" : "Josette"
+        }
+      }]
+    },
+    "request" : {
+      "method" : "PUT",
+      "url" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
+    }
+  },
+  {
+    "fullUrl" : "https://openhimcore.example.org/consolidated/fhir/Encounter/084c3a13-8572-45ad-8f95-88c409059687",
+    "resource" : {
+      "resourceType" : "Encounter",
+      "id" : "084c3a13-8572-45ad-8f95-88c409059687",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://sedish-haiti.org/fhir/mspp-site",
+          "code" : "00001"
+        },
+        {
+          "system" : "http://fhir.openmrs.org/ext/encounter-tag",
+          "code" : "encounter",
+          "display" : "Encounter"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/source",
+          "code" : "consolidated-pipeline"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "status" : "finished",
+      "class" : {
+        "system" : "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code" : "AMB"
+      },
+      "type" : [{
+        "coding" : [{
+          "code" : "204ad066-c5c2-4229-9a62-644bc5617ca2",
+          "display" : "Saisie Première visite adulte"
+        }],
+        "text" : "Saisie Première visite adulte"
+      }],
+      "subject" : {
+        "reference" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+        "type" : "Patient"
+      },
+      "period" : {
+        "start" : "2026-11-20T10:15:00-05:00"
+      },
+      "location" : [{
+        "location" : {
+          "reference" : "Location/id-00001",
+          "type" : "Location",
+          "display" : "Site A"
+        }
+      }],
+      "partOf" : {
+        "reference" : "Encounter/026fd525-f798-4521-8ba1-15bc25699b77",
+        "type" : "Encounter"
+      }
+    },
+    "request" : {
+      "method" : "PUT",
+      "url" : "Encounter/084c3a13-8572-45ad-8f95-88c409059687"
+    }
+  },
+  {
+    "fullUrl" : "https://openhimcore.example.org/consolidated/fhir/Encounter/026fd525-f798-4521-8ba1-15bc25699b77",
+    "resource" : {
+      "resourceType" : "Encounter",
+      "id" : "026fd525-f798-4521-8ba1-15bc25699b77",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://sedish-haiti.org/fhir/mspp-site",
+          "code" : "00001"
+        },
+        {
+          "system" : "http://fhir.openmrs.org/ext/encounter-tag",
+          "code" : "visit",
+          "display" : "Visit"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/source",
+          "code" : "consolidated-pipeline"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "status" : "finished",
+      "class" : {
+        "system" : "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code" : "AMB"
+      },
+      "subject" : {
+        "reference" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+        "type" : "Patient"
+      },
+      "period" : {
+        "start" : "2026-11-20T09:40:00-05:00",
+        "end" : "2026-11-20T12:05:00-05:00"
+      },
+      "location" : [{
+        "location" : {
+          "reference" : "Location/id-00001",
+          "type" : "Location",
+          "display" : "Site A"
+        }
+      }]
+    },
+    "request" : {
+      "method" : "PUT",
+      "url" : "Encounter/026fd525-f798-4521-8ba1-15bc25699b77"
+    }
+  },
+  {
+    "fullUrl" : "https://openhimcore.example.org/consolidated/fhir/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f",
+    "resource" : {
+      "resourceType" : "Observation",
+      "id" : "13b9c147-fe21-4885-8687-1e153ca7a89f",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://sedish-haiti.org/fhir/mspp-site",
+          "code" : "00001"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/source",
+          "code" : "consolidated-pipeline"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "status" : "final",
+      "category" : [{
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code" : "exam"
+        }]
+      }],
+      "code" : {
+        "coding" : [{
+          "code" : "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "display" : "Weight (kg)"
+        }],
+        "text" : "Weight (kg)"
+      },
+      "subject" : {
+        "reference" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+        "type" : "Patient"
+      },
+      "encounter" : {
+        "reference" : "Encounter/084c3a13-8572-45ad-8f95-88c409059687"
+      },
+      "effectiveDateTime" : "2026-11-20T10:15:00-05:00",
+      "issued" : "2026-11-20T10:31:12-05:00",
+      "valueQuantity" : {
+        "value" : 61.5
+      }
+    },
+    "request" : {
+      "method" : "PUT",
+      "url" : "Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"
+    }
+  },
+  {
+    "fullUrl" : "https://openhimcore.example.org/consolidated/fhir/AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3",
+    "resource" : {
+      "resourceType" : "AllergyIntolerance",
+      "id" : "a990b793-f292-4ded-9c93-f9191b56ebe3",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://sedish-haiti.org/fhir/mspp-site",
+          "code" : "00001"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/source",
+          "code" : "consolidated-pipeline"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "clinicalStatus" : {
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+          "code" : "active"
+        }]
+      },
+      "verificationStatus" : {
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+          "code" : "confirmed"
+        }]
+      },
+      "type" : "allergy",
+      "category" : ["medication"],
+      "code" : {
+        "coding" : [{
+          "code" : "81724AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }],
+        "text" : "Penicillin"
+      },
+      "patient" : {
+        "reference" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+        "type" : "Patient"
+      },
+      "recordedDate" : "2026-11-20T10:20:00-05:00",
+      "reaction" : [{
+        "manifestation" : [{
+          "coding" : [{
+            "code" : "512AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }],
+          "text" : "Rash"
+        }]
+      }]
+    },
+    "request" : {
+      "method" : "PUT",
+      "url" : "AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3"
+    }
+  },
+  {
+    "fullUrl" : "https://openhimcore.example.org/consolidated/fhir/Condition/cond-8979cc0077452047892132bcee656af0",
+    "resource" : {
+      "resourceType" : "Condition",
+      "id" : "cond-8979cc0077452047892132bcee656af0",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://sedish-haiti.org/fhir/mspp-site",
+          "code" : "00001"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/source",
+          "code" : "consolidated-pipeline"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "clinicalStatus" : {
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code" : "active"
+        }]
+      },
+      "verificationStatus" : {
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code" : "confirmed"
+        }]
+      },
+      "category" : [{
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code" : "encounter-diagnosis"
+        }]
+      }],
+      "code" : {
+        "coding" : [{
+          "code" : "112141AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "display" : "Tuberculosis"
+        }],
+        "text" : "Tuberculosis"
+      },
+      "subject" : {
+        "reference" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+        "type" : "Patient"
+      },
+      "recordedDate" : "2026-11-20T10:15:00-05:00"
+    },
+    "request" : {
+      "method" : "PUT",
+      "url" : "Condition/cond-8979cc0077452047892132bcee656af0"
+    }
+  }]
+}

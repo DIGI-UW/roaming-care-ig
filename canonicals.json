@@ -1,0 +1,231 @@
+[{
+  "id" : "openmrs-encounter-tag",
+  "type" : "CodeSystem",
+  "url" : "http://fhir.openmrs.org/ext/encounter-tag",
+  "version" : "0.1.0",
+  "name" : "OpenMRSEncounterTagCodeSystem"
+},
+{
+  "id" : "isanteplus-drug",
+  "type" : "CodeSystem",
+  "url" : "http://isanteplus.org/openmrs/drug",
+  "version" : "0.1.0",
+  "name" : "ISantePlusDrugCodeSystem"
+},
+{
+  "id" : "opencr-clientid",
+  "type" : "CodeSystem",
+  "url" : "http://openclientregistry.org/fhir/clientid",
+  "version" : "0.1.0",
+  "name" : "ClientIdTagCodeSystem"
+},
+{
+  "id" : "opencr-cruid",
+  "type" : "CodeSystem",
+  "url" : "http://openclientregistry.org/fhir/cruid",
+  "version" : "0.1.0",
+  "name" : "CruidTagCodeSystem"
+},
+{
+  "id" : "sedish-ips-sections",
+  "type" : "CodeSystem",
+  "url" : "http://openhie.org/sedish/CodeSystem/ips-sections",
+  "version" : "0.1.0",
+  "name" : "IpsSectionsCodeSystem"
+},
+{
+  "id" : "mspp-site",
+  "type" : "CodeSystem",
+  "url" : "http://sedish-haiti.org/fhir/mspp-site",
+  "version" : "0.1.0",
+  "name" : "MsppSiteCodeSystem"
+},
+{
+  "id" : "sedish-source",
+  "type" : "CodeSystem",
+  "url" : "http://sedish-haiti.org/fhir/source",
+  "version" : "0.1.0",
+  "name" : "SourceTagCodeSystem"
+},
+{
+  "id" : "ConsolidatedPipeline",
+  "type" : "CapabilityStatement",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ConsolidatedPipeline",
+  "version" : "0.1.0",
+  "name" : "ConsolidatedPipeline"
+},
+{
+  "id" : "FHIRRouterMediator",
+  "type" : "CapabilityStatement",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/FHIRRouterMediator",
+  "version" : "0.1.0",
+  "name" : "FHIRRouterMediator"
+},
+{
+  "id" : "ISantePlusEMR",
+  "type" : "CapabilityStatement",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ISantePlusEMR",
+  "version" : "0.1.0",
+  "name" : "ISantePlusEMR"
+},
+{
+  "id" : "OpenCRviaOpenHIM",
+  "type" : "CapabilityStatement",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/OpenCRviaOpenHIM",
+  "version" : "0.1.0",
+  "name" : "OpenCRviaOpenHIM"
+},
+{
+  "id" : "SharedHealthRecord",
+  "type" : "CapabilityStatement",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/SharedHealthRecord",
+  "version" : "0.1.0",
+  "name" : "SharedHealthRecord"
+},
+{
+  "id" : "org.sedish-haiti.roamingcare",
+  "type" : "ImplementationGuide",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare",
+  "version" : "0.1.0",
+  "name" : "SEDISHRoamingCareImplementationGuide"
+},
+{
+  "id" : "BiometricNationalNamingSystem",
+  "type" : "NamingSystem",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/NamingSystem/BiometricNationalNamingSystem",
+  "version" : "0.1.0",
+  "name" : "BiometricsNationalReferenceCode"
+},
+{
+  "id" : "CodeNationalNamingSystem",
+  "type" : "NamingSystem",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeNationalNamingSystem",
+  "version" : "0.1.0",
+  "name" : "CodeNational"
+},
+{
+  "id" : "CodePCNamingSystem",
+  "type" : "NamingSystem",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodePCNamingSystem",
+  "version" : "0.1.0",
+  "name" : "CodePC"
+},
+{
+  "id" : "CodeSTNamingSystem",
+  "type" : "NamingSystem",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeSTNamingSystem",
+  "version" : "0.1.0",
+  "name" : "CodeST"
+},
+{
+  "id" : "ISantePlusIdNamingSystem",
+  "type" : "NamingSystem",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/NamingSystem/ISantePlusIdNamingSystem",
+  "version" : "0.1.0",
+  "name" : "ISantePlusID"
+},
+{
+  "id" : "SourceKeyNamingSystem",
+  "type" : "NamingSystem",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/NamingSystem/SourceKeyNamingSystem",
+  "version" : "0.1.0",
+  "name" : "SEDISHSourceKey"
+},
+{
+  "id" : "consolidated-transaction-bundle",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/consolidated-transaction-bundle",
+  "version" : "0.1.0",
+  "name" : "ConsolidatedTransactionBundle"
+},
+{
+  "id" : "sedish-allergyintolerance",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-allergyintolerance",
+  "version" : "0.1.0",
+  "name" : "SEDISHAllergyIntolerance"
+},
+{
+  "id" : "sedish-condition",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-condition",
+  "version" : "0.1.0",
+  "name" : "SEDISHCondition"
+},
+{
+  "id" : "sedish-encounter",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-encounter",
+  "version" : "0.1.0",
+  "name" : "SEDISHEncounter"
+},
+{
+  "id" : "sedish-immunization",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-immunization",
+  "version" : "0.1.0",
+  "name" : "SEDISHImmunization"
+},
+{
+  "id" : "sedish-location",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-location",
+  "version" : "0.1.0",
+  "name" : "SEDISHLocation"
+},
+{
+  "id" : "sedish-medicationrequest",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationrequest",
+  "version" : "0.1.0",
+  "name" : "SEDISHMedicationRequest"
+},
+{
+  "id" : "sedish-medicationstatement",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationstatement",
+  "version" : "0.1.0",
+  "name" : "SEDISHMedicationStatement"
+},
+{
+  "id" : "sedish-observation",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-observation",
+  "version" : "0.1.0",
+  "name" : "SEDISHObservation"
+},
+{
+  "id" : "sedish-patient",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient",
+  "version" : "0.1.0",
+  "name" : "SEDISHPatient"
+},
+{
+  "id" : "sedish-patient-consolidated",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-consolidated",
+  "version" : "0.1.0",
+  "name" : "SEDISHPatientConsolidated"
+},
+{
+  "id" : "sedish-patient-emr",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr",
+  "version" : "0.1.0",
+  "name" : "SEDISHPatientEMR"
+},
+{
+  "id" : "sedish-visit",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-visit",
+  "version" : "0.1.0",
+  "name" : "SEDISHVisit"
+},
+{
+  "id" : "shr-patient-stub",
+  "type" : "StructureDefinition",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/shr-patient-stub",
+  "version" : "0.1.0",
+  "name" : "SHRPatientStub"
+}]

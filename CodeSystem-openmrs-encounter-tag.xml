@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="openmrs-encounter-tag"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><p class="res-header-id"><b>Generated Narrative: CodeSystem openmrs-encounter-tag</b></p><a name="openmrs-encounter-tag"> </a><a name="hcopenmrs-encounter-tag"> </a><p>This case-sensitive code system <code>http://fhir.openmrs.org/ext/encounter-tag</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>French (fr)</b></td></tr><tr><td style="white-space:nowrap">encounter<a name="openmrs-encounter-tag-encounter"> </a></td><td>Encounter</td><td>An OpenMRS encounter.</td><td>Rencontre</td></tr><tr><td style="white-space:nowrap">visit<a name="openmrs-encounter-tag-visit"> </a></td><td>Visit</td><td>An OpenMRS visit. Encounters point to it through Encounter.partOf.</td><td>Visite</td></tr></table></div><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : CodeSystem openmrs-encounter-tag</b></p><a name="fr-openmrs-encounter-tag"> </a><a name="fr-hcopenmrs-encounter-tag"> </a><p>This case-sensitive code system <code>http://fhir.openmrs.org/ext/encounter-tag</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Affichage</b></td><td><b>Définition</b></td><td><b>French (fr)</b></td></tr><tr><td style="white-space:nowrap">encounter<a name="fr-openmrs-encounter-tag-encounter"> </a></td><td>Encounter</td><td>Une rencontre OpenMRS.</td><td>Rencontre</td></tr><tr><td style="white-space:nowrap">visit<a name="fr-openmrs-encounter-tag-visit"> </a></td><td>Visit</td><td>Une visite OpenMRS. Les rencontres y renvoient par Encounter.partOf.</td><td>Visite</td></tr></table></div></div>
+  </text>
+  <url value="http://fhir.openmrs.org/ext/encounter-tag"/>
+  <version value="0.1.0"/>
+  <name value="OpenMRSEncounterTagCodeSystem">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="OpenMRSEncounterTagCodeSystem"/>
+      </extension>
+    </extension>
+  </name>
+  <title value="OpenMRS encounter tag">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="Étiquette de rencontre OpenMRS"/>
+      </extension>
+    </extension>
+  </title>
+  <status value="active"/>
+  <experimental value="false"/>
+  <date value="2026-12-06T12:55:03+00:00"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="Digital Initiatives Group, University of Washington (DIGI)"/>
+      </extension>
+    </extension>
+  </publisher>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <description value="The tag OpenMRS fhir2 puts on an Encounter to tell an OpenMRS encounter from an OpenMRS visit, both of which it maps to FHIR Encounter. The pipeline copies it.">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="L'étiquette qu'OpenMRS fhir2 place sur une Encounter pour distinguer une rencontre OpenMRS d'une visite OpenMRS, qu'il convertit toutes deux en Encounter FHIR. Le pipeline la recopie."/>
+      </extension>
+    </extension>
+  </description>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="2"/>
+  <concept>
+    <code value="encounter"/>
+    <display value="Encounter"/>
+    <definition value="An OpenMRS encounter.">
+      <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+        <extension url="lang">
+          <valueCode value="fr"/>
+        </extension>
+        <extension url="content">
+          <valueString value="Une rencontre OpenMRS."/>
+        </extension>
+      </extension>
+    </definition>
+    <designation>
+      <language value="fr"/>
+      <value value="Rencontre"/>
+    </designation>
+  </concept>
+  <concept>
+    <code value="visit"/>
+    <display value="Visit"/>
+    <definition value="An OpenMRS visit. Encounters point to it through Encounter.partOf.">
+      <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+        <extension url="lang">
+          <valueCode value="fr"/>
+        </extension>
+        <extension url="content">
+          <valueString value="Une visite OpenMRS. Les rencontres y renvoient par Encounter.partOf."/>
+        </extension>
+      </extension>
+    </definition>
+    <designation>
+      <language value="fr"/>
+      <value value="Visite"/>
+    </designation>
+  </concept>
+</CodeSystem>

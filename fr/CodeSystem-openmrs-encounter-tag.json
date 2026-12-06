@@ -1,0 +1,53 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "openmrs-encounter-tag",
+  "language" : "fr",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CodeSystem openmrs-encounter-tag</b></p><a name=\"fr-openmrs-encounter-tag\"> </a><a name=\"fr-hcopenmrs-encounter-tag\"> </a><p>This case-sensitive code system <code>http://fhir.openmrs.org/ext/encounter-tag</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Affichage</b></td><td><b>Définition</b></td><td><b>French (fr)</b></td></tr><tr><td style=\"white-space:nowrap\">encounter<a name=\"fr-openmrs-encounter-tag-encounter\"> </a></td><td>Encounter</td><td>Une rencontre OpenMRS.</td><td>Rencontre</td></tr><tr><td style=\"white-space:nowrap\">visit<a name=\"fr-openmrs-encounter-tag-visit\"> </a></td><td>Visit</td><td>Une visite OpenMRS. Les rencontres y renvoient par Encounter.partOf.</td><td>Visite</td></tr></table></div>"
+  },
+  "url" : "http://fhir.openmrs.org/ext/encounter-tag",
+  "version" : "0.1.0",
+  "name" : "OpenMRSEncounterTagCodeSystem",
+  "title" : "Étiquette de rencontre OpenMRS",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-06T12:55:03+00:00",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "L'étiquette qu'OpenMRS fhir2 place sur une Encounter pour distinguer une rencontre OpenMRS d'une visite OpenMRS, qu'il convertit toutes deux en Encounter FHIR. Le pipeline la recopie.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 2,
+  "concept" : [{
+    "code" : "encounter",
+    "display" : "Encounter",
+    "definition" : "Une rencontre OpenMRS.",
+    "designation" : [{
+      "language" : "fr",
+      "value" : "Rencontre"
+    }]
+  },
+  {
+    "code" : "visit",
+    "display" : "Visit",
+    "definition" : "Une visite OpenMRS. Les rencontres y renvoient par Encounter.partOf.",
+    "designation" : [{
+      "language" : "fr",
+      "value" : "Visite"
+    }]
+  }]
+}

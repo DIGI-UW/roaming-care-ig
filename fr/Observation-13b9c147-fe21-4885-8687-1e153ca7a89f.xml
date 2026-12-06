@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Observation xmlns="http://hl7.org/fhir">
+  <id value="13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+  <meta>
+    <tag>
+      <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+      <code value="00001"/>
+    </tag>
+    <tag>
+      <system value="http://sedish-haiti.org/fhir/source"/>
+      <code value="consolidated-pipeline"/>
+    </tag>
+  </meta>
+  <language value="fr"/>
+  <text>
+    <status value="generated"/><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : Observation 13b9c147-fe21-4885-8687-1e153ca7a89f</b></p><a name="fr-13b9c147-fe21-4885-8687-1e153ca7a89f"> </a><a name="fr-hc13b9c147-fe21-4885-8687-1e153ca7a89f"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Balises: <a href="CodeSystem-mspp-site.html">Site A (Détails : code Codes de site MSPP 00001 = 'Site A')</a>, <a href="CodeSystem-sedish-source.html">Pipeline consolidé (Détails : code Source des enregistrements SEDISH consolidated-pipeline = 'Pipeline consolidé')</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes :{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span></p><p><b>code</b>: <span title="Codes :">Weight (kg)</span></p><p><b>subject</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, Date de Naissance :1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>encounter</b>: <a href="Encounter-084c3a13-8572-45ad-8f95-88c409059687.html">Encounter : status = finished; class = ambulatory (ActCode#AMB); type = Saisie Première visite adulte; period = 2026-11-20 10:15:00-0500 --&gt; (en cours)</a></p><p><b>effective</b>: 2026-11-20 10:15:00-0500</p><p><b>issued</b>: 2026-11-20 10:31:12-0500</p><p><b>value</b>: 61.5</p></div>
+  </text>
+  <status value="final"/>
+  <category>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+      <code value="exam"/>
+    </coding>
+  </category>
+  <code>
+    <coding>
+      <code value="5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+      <display value="Weight (kg)"/>
+    </coding>
+    <text value="Weight (kg)"/>
+  </code>
+  <subject>
+    <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    <type value="Patient"/>
+  </subject>
+  <encounter>
+    <reference value="Encounter/084c3a13-8572-45ad-8f95-88c409059687"/>
+  </encounter>
+  <effectiveDateTime value="2026-11-20T10:15:00-05:00"/>
+  <issued value="2026-11-20T10:31:12-05:00"/>
+  <valueQuantity>
+    <value value="61.5"/>
+  </valueQuantity>
+</Observation>

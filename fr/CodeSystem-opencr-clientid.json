@@ -1,0 +1,34 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "opencr-clientid",
+  "language" : "fr",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CodeSystem opencr-clientid</b></p><a name=\"fr-opencr-clientid\"> </a><a name=\"fr-hcopencr-clientid\"> </a><p>This case-sensitive code system <code>http://openclientregistry.org/fhir/clientid</code> defines codes, but no codes are represented here</p></div>"
+  },
+  "url" : "http://openclientregistry.org/fhir/clientid",
+  "version" : "0.1.0",
+  "name" : "ClientIdTagCodeSystem",
+  "title" : "Étiquette d'identifiant client OpenCR",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-06T12:55:03+00:00",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "Étiquette qu'OpenCR ajoute à un dossier source pour nommer le client OpenHIM qui l'a écrit (par exemple `isanteplus-00001` ou `consolidated`). Le routeur FHIR la lit pour distinguer un dossier écrit par un DME d'un dossier qui appartient au pipeline. Son URI est `systems.CRBaseURI` + `/clientid`.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "not-present"
+}

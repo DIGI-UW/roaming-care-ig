@@ -1,0 +1,35 @@
+{
+  "resourceType" : "MedicationStatement",
+  "id" : "60eb4f70-7aa3-4580-9482-46aeb29ec822",
+  "meta" : {
+    "tag" : [{
+      "system" : "http://sedish-haiti.org/fhir/mspp-site",
+      "code" : "00001"
+    },
+    {
+      "system" : "http://sedish-haiti.org/fhir/source",
+      "code" : "consolidated-pipeline"
+    }]
+  },
+  "language" : "fr",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : ÉtatMédication 60eb4f70-7aa3-4580-9482-46aeb29ec822</b></p><a name=\"fr-60eb4f70-7aa3-4580-9482-46aeb29ec822\"> </a><a name=\"fr-hc60eb4f70-7aa3-4580-9482-46aeb29ec822\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Balises: <a href=\"CodeSystem-mspp-site.html\">Site A (Détails : code Codes de site MSPP 00001 = 'Site A')</a>, <a href=\"CodeSystem-sedish-source.html\">Pipeline consolidé (Détails : code Source des enregistrements SEDISH consolidated-pipeline = 'Pipeline consolidé')</a></p></div><p><b>status</b>: Active</p><p><b>medication</b>: <span title=\"Codes :\">Acetaminophen</span></p><p><b>subject</b>: <a href=\"Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html\">Marie Exemple (official) Female, Date de Naissance :1990-03-14 ( Code National:\u00a0CodeNational#EM0314A\u00a0(use:\u00a0usual))</a></p><p><b>effective</b>: 2026-11-20 10:15:00-0500</p><h3>Dosages</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Text</b></td></tr><tr><td style=\"display: none\">*</td><td>500 mg | 3 fois par jour | 5 day(s)</td></tr></table></div>"
+  },
+  "status" : "active",
+  "medicationCodeableConcept" : {
+    "coding" : [{
+      "code" : "70116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "display" : "Acetaminophen"
+    }],
+    "text" : "Acetaminophen"
+  },
+  "subject" : {
+    "reference" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+    "type" : "Patient"
+  },
+  "effectiveDateTime" : "2026-11-20T10:15:00-05:00",
+  "dosage" : [{
+    "text" : "500 mg | 3 fois par jour | 5 day(s)"
+  }]
+}

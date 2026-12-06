@@ -1,0 +1,78 @@
+{
+  "resourceType" : "Patient",
+  "id" : "5cf6f96e-4b24-4459-b040-afb6d2878258",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: Patient 5cf6f96e-4b24-4459-b040-afb6d2878258</b></p><a name=\"5cf6f96e-4b24-4459-b040-afb6d2878258\"> </a><a name=\"hc5cf6f96e-4b24-4459-b040-afb6d2878258\"> </a><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National:\u00a0CodeNational#EM0314C\u00a0(use:\u00a0usual))</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"Record is active\">Active:</td><td>true</td><td style=\"background-color: #f3f5da\" title=\"Known status of Patient\">Deceased:</td><td colspan=\"3\">false</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Other Ids (see the one above)\">Other Ids:</td><td colspan=\"3\"><ul><li>SEDISH Source Key/00002-5678\u00a0(use:\u00a0official)</li><li>iSantePlus ID/2207KN\u00a0(use:\u00a0official)</li><li>Biometrics National Reference Code/FP-000418273\u00a0(use:\u00a0usual)</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Ways to contact the Patient\">Contact Detail</td><td colspan=\"3\"><a href=\"tel:+50937000000\">+509 3700 0000</a></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Nominated Contact: mother\">mother:</td><td colspan=\"3\"><ul><li>Josette</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Mother's maiden (unmarried) name, commonly collected to help verify patient identity.\"><a href=\"http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-patient-mothersMaidenName.html\">Patient Mother's Maiden Name</a></td><td colspan=\"3\">Josette</td></tr></table></div><div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : Patient 5cf6f96e-4b24-4459-b040-afb6d2878258</b></p><a name=\"fr-5cf6f96e-4b24-4459-b040-afb6d2878258\"> </a><a name=\"fr-hc5cf6f96e-4b24-4459-b040-afb6d2878258\"> </a><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Marie Exemple (official) Female, Date de Naissance :1990-03-14 ( Code National:\u00a0CodeNational#EM0314C\u00a0(use:\u00a0usual))</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"L'enregistrement est actif\">Actif :</td><td>true</td><td style=\"background-color: #f3f5da\" title=\"Statut connu du patient\">Décédé :</td><td colspan=\"3\">false</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Autres identifiants (voir ci-dessus)\">Autres identifiants :</td><td colspan=\"3\"><ul><li>SEDISH Source Key/00002-5678\u00a0(utilisation :\u00a0official)</li><li>iSantePlus ID/2207KN\u00a0(utilisation :\u00a0official)</li><li>Biometrics National Reference Code/FP-000418273\u00a0(utilisation :\u00a0usual)</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Moyens de contacter le Patient\">Coordonnées</td><td colspan=\"3\"><a href=\"tel:+50937000000\">+509 3700 0000</a></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Contact désigné : mother\">mother:</td><td colspan=\"3\"><ul><li>Josette</li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Mother's maiden (unmarried) name, commonly collected to help verify patient identity.\"><a href=\"http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-patient-mothersMaidenName.html\">Patient Mother's Maiden Name</a></td><td colspan=\"3\">Josette</td></tr></table></div></div>"
+  },
+  "extension" : [{
+    "url" : "http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName",
+    "valueString" : "Josette"
+  }],
+  "identifier" : [{
+    "use" : "official",
+    "type" : {
+      "text" : "SEDISH Source Key"
+    },
+    "system" : "http://sedish-haiti.org/fhir/source-key",
+    "value" : "00002-5678"
+  },
+  {
+    "use" : "official",
+    "type" : {
+      "coding" : [{
+        "code" : "05a29f94-c0ed-11e2-94be-8c13b969e334"
+      }],
+      "text" : "iSantePlus ID"
+    },
+    "system" : "http://isanteplus.org/openmrs/fhir2/3-isanteplus-id",
+    "value" : "2207KN"
+  },
+  {
+    "use" : "usual",
+    "type" : {
+      "coding" : [{
+        "code" : "9fb4533d-4fd5-4276-875b-2ab41597f5dd"
+      }],
+      "text" : "Code National"
+    },
+    "system" : "http://isanteplus.org/openmrs/fhir2/5-code-national",
+    "value" : "EM0314C"
+  },
+  {
+    "use" : "usual",
+    "type" : {
+      "coding" : [{
+        "code" : "5a597bcc-26ad-11e8-b467-0ed5f89f718b"
+      }],
+      "text" : "Biometrics National Reference Code"
+    },
+    "system" : "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code",
+    "value" : "FP-000418273"
+  }],
+  "active" : true,
+  "name" : [{
+    "use" : "official",
+    "family" : "Exemple",
+    "given" : ["Marie"]
+  }],
+  "telecom" : [{
+    "system" : "phone",
+    "value" : "+509 3700 0000",
+    "use" : "mobile"
+  }],
+  "gender" : "female",
+  "birthDate" : "1990-03-14",
+  "deceasedBoolean" : false,
+  "contact" : [{
+    "relationship" : [{
+      "coding" : [{
+        "system" : "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+        "code" : "MTH"
+      }]
+    }],
+    "name" : {
+      "text" : "Josette"
+    }
+  }]
+}

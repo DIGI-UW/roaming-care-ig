@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="shr-store-transaction-site-a"/>
+  <language value="fr"/>
+  <type value="transaction"/>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/SHR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    <resource>
+      <Patient>
+        <id value="93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+            <display value="Site A"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="fr"/>
+        <text>
+          <status value="generated"/>
+        </text>
+        <identifier>
+          <system value="http://sedish-haiti.org/fhir/source-key"/>
+          <value value="00001-1234"/>
+        </identifier>
+        <identifier>
+          <system value="http://isanteplus.org/openmrs/fhir2/3-isanteplus-id"/>
+          <value value="1012R"/>
+        </identifier>
+        <identifier>
+          <system value="http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code"/>
+          <value value="FP-000418273"/>
+        </identifier>
+        <active value="true"/>
+        <link>
+          <other>
+            <reference value="Patient/f8205aeb-963e-45c8-9068-38c2a1280242"/>
+          </other>
+          <type value="refer"/>
+        </link>
+      </Patient>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/SHR/fhir/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+    <resource>
+      <Observation>
+        <id value="13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="fr"/>
+        <text>
+          <status value="generated"/>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <code value="5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+            <display value="Weight (kg)"/>
+          </coding>
+          <text value="Weight (kg)"/>
+        </code>
+        <subject>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </subject>
+        <encounter>
+          <reference value="Encounter/084c3a13-8572-45ad-8f95-88c409059687"/>
+        </encounter>
+        <effectiveDateTime value="2026-11-20T10:15:00-05:00"/>
+        <issued value="2026-11-20T10:31:12-05:00"/>
+        <valueQuantity>
+          <value value="61.5"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/SHR/fhir/Patient/f8205aeb-963e-45c8-9068-38c2a1280242"/>
+    <resource>
+      <Patient>
+        <id value="f8205aeb-963e-45c8-9068-38c2a1280242"/>
+        <meta>
+          <tag>
+            <code value="5c827da5-4858-4f3d-a50c-62ece001efea"/>
+          </tag>
+        </meta>
+        <language value="fr"/>
+        <text>
+          <status value="generated"/>
+        </text>
+        <active value="true"/>
+      </Patient>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Patient/f8205aeb-963e-45c8-9068-38c2a1280242"/>
+    </request>
+  </entry>
+</Bundle>

@@ -1,0 +1,20 @@
+{
+  "url" : "https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare",
+  "name" : "SEDISHRoamingCareImplementationGuide",
+  "title" : "SEDISH Roaming Care Implementation Guide",
+  "description" : "How patient identity and clinical records follow a patient between iSantePlus sites in Haiti through SEDISH: the real-time registration path (EMR to OpenHIM to OpenCR, with the golden record returned at registration), the scheduled consolidated path (site sync to the Consolidé database, the SQLMesh FHIR pipeline, the FHIR router, OpenCR and the Shared Health Record), and retrieval of a cross-site patient summary at another site.",
+  "status" : "draft",
+  "package-id" : "org.sedish-haiti.roamingcare",
+  "ig-ver" : "0.1.0",
+  "date" : "Sun, 06 Dec, 2026 12:55:03 +0000",
+  "dateISO8601" : "2026-12-06T12:55:03+00:00",
+  "errs" : 0,
+  "warnings" : 54,
+  "hints" : 289,
+  "broken-links" : 0,
+  "suppressed-hints" : 0,
+  "suppressed-warnings" : 0,
+  "version" : "4.0.1",
+  "tool" : "6.0.0-snapshot1 (3)",
+  "maxMemory" : 1852382552
+}

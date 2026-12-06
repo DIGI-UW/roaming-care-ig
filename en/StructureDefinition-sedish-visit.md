@@ -1,0 +1,391 @@
+# SEDISH Visit - SEDISH Roaming Care Implementation Guide v0.1.0
+
+## Resource Profile: SEDISH Visit 
+
+**Usages:**
+
+* Use this Profile: [Consolidated pipeline transaction Bundle](StructureDefinition-consolidated-transaction-bundle.md)
+* Refer to this Profile: [SEDISH Encounter](StructureDefinition-sedish-encounter.md)
+* CapabilityStatements using this Profile: [Shared Health Record](CapabilityStatement-SharedHealthRecord.md)
+
+You can also check for [usages in the FHIR IG Statistics](https://packages2.fhir.org/xig/resource/org.sedish-haiti.roamingcare|current/StructureDefinition/StructureDefinition-sedish-visit.json)
+
+### Formal Views of Profile Content
+
+ [Description Differentials, Snapshots, and other representations](http://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#structure-definitions). 
+
+ 
+
+Other representations of profile: [CSV](../StructureDefinition-sedish-visit.csv), [Excel](../StructureDefinition-sedish-visit.xlsx), [Schematron](../StructureDefinition-sedish-visit.sch) 
+
+
+
+## Resource Content
+
+```json
+{
+  "resourceType" : "StructureDefinition",
+  "id" : "sedish-visit",
+  "url" : "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-visit",
+  "version" : "0.1.0",
+  "name" : "SEDISHVisit",
+  "_name" : {
+    "extension" : [{
+      "extension" : [{
+        "url" : "lang",
+        "valueCode" : "fr"
+      },
+      {
+        "url" : "content",
+        "valueString" : "SEDISHVisit"
+      }],
+      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+    }]
+  },
+  "title" : "SEDISH Visit",
+  "_title" : {
+    "extension" : [{
+      "extension" : [{
+        "url" : "lang",
+        "valueCode" : "fr"
+      },
+      {
+        "url" : "content",
+        "valueString" : "Visite SEDISH"
+      }],
+      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+    }]
+  },
+  "status" : "draft",
+  "date" : "2026-12-06T12:55:03+00:00",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "_publisher" : {
+    "extension" : [{
+      "extension" : [{
+        "url" : "lang",
+        "valueCode" : "fr"
+      },
+      {
+        "url" : "content",
+        "valueString" : "Digital Initiatives Group, University of Washington (DIGI)"
+      }],
+      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+    }]
+  },
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "An OpenMRS visit, sent as an Encounter tagged `visit` the way OpenMRS fhir2 does it. Encounters of the visit point to it through `partOf`.",
+  "_description" : {
+    "extension" : [{
+      "extension" : [{
+        "url" : "lang",
+        "valueCode" : "fr"
+      },
+      {
+        "url" : "content",
+        "valueMarkdown" : "Une visite OpenMRS, envoyée comme un Encounter étiqueté `visit` à la manière d'OpenMRS fhir2. Les Encounters de la visite pointent vers elle par `partOf`."
+      }],
+      "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+    }]
+  },
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "fhirVersion" : "4.0.1",
+  "mapping" : [{
+    "identity" : "workflow",
+    "uri" : "http://hl7.org/fhir/workflow",
+    "name" : "Workflow Pattern"
+  },
+  {
+    "identity" : "rim",
+    "uri" : "http://hl7.org/v3",
+    "name" : "RIM Mapping"
+  },
+  {
+    "identity" : "w5",
+    "uri" : "http://hl7.org/fhir/fivews",
+    "name" : "FiveWs Pattern Mapping"
+  },
+  {
+    "identity" : "v2",
+    "uri" : "http://hl7.org/v2",
+    "name" : "HL7 v2 Mapping"
+  }],
+  "kind" : "resource",
+  "abstract" : false,
+  "type" : "Encounter",
+  "baseDefinition" : "http://hl7.org/fhir/StructureDefinition/Encounter",
+  "derivation" : "constraint",
+  "differential" : {
+    "element" : [{
+      "id" : "Encounter.id",
+      "path" : "Encounter.id",
+      "short" : "OpenMRS visit uuid",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "fr"
+          },
+          {
+            "url" : "content",
+            "valueString" : "uuid de la visite OpenMRS"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.meta",
+      "path" : "Encounter.meta",
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.meta.tag",
+      "path" : "Encounter.meta.tag",
+      "slicing" : {
+        "discriminator" : [{
+          "type" : "value",
+          "path" : "system"
+        }],
+        "description" : "Slice by tag system",
+        "rules" : "open"
+      },
+      "min" : 2,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.meta.tag:msppSite",
+      "path" : "Encounter.meta.tag",
+      "sliceName" : "msppSite",
+      "short" : "The MSPP code of the site that recorded the resource",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "fr"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Le code MSPP du site qui a enregistré la ressource"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.meta.tag:msppSite.system",
+      "path" : "Encounter.meta.tag.system",
+      "min" : 1,
+      "fixedUri" : "http://sedish-haiti.org/fhir/mspp-site"
+    },
+    {
+      "id" : "Encounter.meta.tag:msppSite.code",
+      "path" : "Encounter.meta.tag.code",
+      "min" : 1
+    },
+    {
+      "id" : "Encounter.meta.tag:source",
+      "path" : "Encounter.meta.tag",
+      "sliceName" : "source",
+      "short" : "Added by the pipeline loader on every resource it sends",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "fr"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Ajouté par le chargeur du pipeline à chaque ressource qu'il envoie"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "min" : 0,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.meta.tag:source.system",
+      "path" : "Encounter.meta.tag.system",
+      "min" : 1,
+      "fixedUri" : "http://sedish-haiti.org/fhir/source"
+    },
+    {
+      "id" : "Encounter.meta.tag:source.code",
+      "path" : "Encounter.meta.tag.code",
+      "patternCode" : "consolidated-pipeline"
+    },
+    {
+      "id" : "Encounter.meta.tag:encounterTag",
+      "path" : "Encounter.meta.tag",
+      "sliceName" : "encounterTag",
+      "min" : 1,
+      "max" : "1",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.meta.tag:encounterTag.system",
+      "path" : "Encounter.meta.tag.system",
+      "min" : 1,
+      "fixedUri" : "http://fhir.openmrs.org/ext/encounter-tag"
+    },
+    {
+      "id" : "Encounter.meta.tag:encounterTag.code",
+      "path" : "Encounter.meta.tag.code",
+      "fixedCode" : "visit"
+    },
+    {
+      "id" : "Encounter.status",
+      "path" : "Encounter.status",
+      "short" : "finished when the visit has a stop date, else in-progress",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "fr"
+          },
+          {
+            "url" : "content",
+            "valueString" : "finished si la visite a une date de fin, sinon in-progress"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.class",
+      "path" : "Encounter.class",
+      "patternCoding" : {
+        "system" : "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code" : "AMB"
+      }
+    },
+    {
+      "id" : "Encounter.type",
+      "path" : "Encounter.type",
+      "comment" : "Not populated by SEDISH senders.",
+      "_comment" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "fr"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Non renseigné par les émetteurs SEDISH."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      }
+    },
+    {
+      "id" : "Encounter.subject",
+      "path" : "Encounter.subject",
+      "short" : "Patient/{OpenMRS person uuid}: the site-local patient, never the golden record",
+      "_short" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "fr"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Patient/{uuid de la personne OpenMRS} : le patient local au site, jamais le dossier maître (golden record)"
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "comment" : "The same reference resolves to a full SEDISH Patient where the pipeline sends it, and to an SHR Patient stub once stored in the SHR.",
+      "_comment" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "fr"
+          },
+          {
+            "url" : "content",
+            "valueString" : "La même référence se résout en un SEDISH Patient complet là où le pipeline l'envoie, et en une stub de Patient SHR une fois stockée dans le SHR."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      },
+      "min" : 1,
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient",
+        "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/shr-patient-stub"]
+      }],
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.subject.reference",
+      "path" : "Encounter.subject.reference",
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.participant",
+      "path" : "Encounter.participant",
+      "comment" : "Not populated by SEDISH senders.",
+      "_comment" : {
+        "extension" : [{
+          "extension" : [{
+            "url" : "lang",
+            "valueCode" : "fr"
+          },
+          {
+            "url" : "content",
+            "valueString" : "Non renseigné par les émetteurs SEDISH."
+          }],
+          "url" : "http://hl7.org/fhir/StructureDefinition/translation"
+        }]
+      }
+    },
+    {
+      "id" : "Encounter.period",
+      "path" : "Encounter.period",
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.period.start",
+      "path" : "Encounter.period.start",
+      "min" : 1,
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.location",
+      "path" : "Encounter.location",
+      "mustSupport" : true
+    },
+    {
+      "id" : "Encounter.location.location",
+      "path" : "Encounter.location.location",
+      "type" : [{
+        "code" : "Reference",
+        "targetProfile" : ["https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-location"]
+      }]
+    }]
+  }
+}
+
+```

@@ -1,0 +1,58 @@
+{
+  "codeSystems" : [{
+    "url" : "http://fhir.openmrs.org/ext/encounter-tag",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "OpenMRSEncounterTagCodeSystem",
+    "title" : "OpenMRS encounter tag",
+    "description" : "The tag OpenMRS fhir2 puts on an Encounter to tell an OpenMRS encounter from an OpenMRS visit, both of which it maps to FHIR Encounter. The pipeline copies it."
+  },
+  {
+    "url" : "http://isanteplus.org/openmrs/drug",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "ISantePlusDrugCodeSystem",
+    "title" : "iSantePlus drug",
+    "description" : "OpenMRS `drug.drug_id` values as sent by the pipeline for MedicationRequest and drug-valued Observations. Ids are local to the OpenMRS dictionary."
+  },
+  {
+    "url" : "http://openclientregistry.org/fhir/clientid",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "ClientIdTagCodeSystem",
+    "title" : "OpenCR client id tag",
+    "description" : "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
+  },
+  {
+    "url" : "http://openclientregistry.org/fhir/cruid",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "CruidTagCodeSystem",
+    "title" : "OpenCR CRUID tag",
+    "description" : "Tag OpenCR adds to the Patient it returns from a write (never to the stored record). The code is the id of the golden record (the CRUID). The code system has no fixed codes."
+  },
+  {
+    "url" : "http://openhie.org/sedish/CodeSystem/ips-sections",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "IpsSectionsCodeSystem",
+    "title" : "SEDISH IPS local sections",
+    "description" : "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code."
+  },
+  {
+    "url" : "http://sedish-haiti.org/fhir/mspp-site",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "MsppSiteCodeSystem",
+    "title" : "MSPP site codes",
+    "description" : "MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. The codes listed are placeholders for this guide's examples; the code system holds every MSPP facility code."
+  },
+  {
+    "url" : "http://sedish-haiti.org/fhir/source",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "SourceTagCodeSystem",
+    "title" : "SEDISH record source",
+    "description" : "Tags the consolidated pipeline adds to every resource it sends, so its records can be found again (for example by reconciliation, which retracts what the source no longer produces)."
+  }]
+}

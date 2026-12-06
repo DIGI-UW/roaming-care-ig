@@ -1,0 +1,84 @@
+# org.sedish-haiti.roamingcare#0.1.0: SEDISH Roaming Care Implementation Guide(fr)
+
+## Pages
+
+* [Accueil](index.md)
+* [Téléchargements](downloads.md)
+* [Flux de travail](workflows.md)
+* [Sécurité et confidentialité](security.md)
+* [Architecture et acteurs](architecture.md)
+* [Contexte](background.md)
+* [Identifiants, étiquettes et systèmes de codes](identifiers.md)
+* [Transactions et points de terminaison](api.md)
+* [À propos de la traduction](translationinfo.md)
+* [Résumé des artefacts](artifacts.md)
+* [Journal des modifications](changes.md)
+* [Problèmes connus](known-issues.md)
+* [Configuration du déploiement](configuration.md)
+
+## Resources
+
+### CodeSystems
+
+* [iSantePlus drug](CodeSystem-isanteplus-drug.md)
+* [MSPP site codes](CodeSystem-mspp-site.md)
+* [OpenCR client id tag](CodeSystem-opencr-clientid.md)
+* [OpenCR CRUID tag](CodeSystem-opencr-cruid.md)
+* [OpenMRS encounter tag](CodeSystem-openmrs-encounter-tag.md)
+* [SEDISH IPS local sections](CodeSystem-sedish-ips-sections.md)
+* [SEDISH record source](CodeSystem-sedish-source.md)
+
+### Resource Profiles
+
+* [Consolidated pipeline transaction Bundle](StructureDefinition-consolidated-transaction-bundle.md)
+* [SEDISH AllergyIntolerance](StructureDefinition-sedish-allergyintolerance.md)
+* [SEDISH Condition](StructureDefinition-sedish-condition.md)
+* [SEDISH Encounter](StructureDefinition-sedish-encounter.md)
+* [SEDISH Immunization](StructureDefinition-sedish-immunization.md)
+* [SEDISH Location (site)](StructureDefinition-sedish-location.md)
+* [SEDISH MedicationRequest](StructureDefinition-sedish-medicationrequest.md)
+* [SEDISH MedicationStatement](StructureDefinition-sedish-medicationstatement.md)
+* [SEDISH Observation](StructureDefinition-sedish-observation.md)
+* [SEDISH Patient (consolidated pipeline)](StructureDefinition-sedish-patient-consolidated.md)
+* [SEDISH Patient (EMR real-time feed)](StructureDefinition-sedish-patient-emr.md)
+* [SEDISH Patient](StructureDefinition-sedish-patient.md)
+* [SEDISH Visit](StructureDefinition-sedish-visit.md)
+* [SHR Patient stub](StructureDefinition-shr-patient-stub.md)
+
+### CapabilityStatements
+
+* [Consolidated pipeline (client)](CapabilityStatement-ConsolidatedPipeline.md)
+* [FHIR router mediator](CapabilityStatement-FHIRRouterMediator.md)
+* [iSantePlus EMR (registry client)](CapabilityStatement-ISantePlusEMR.md)
+* [OpenCR as SEDISH uses it](CapabilityStatement-OpenCRviaOpenHIM.md)
+* [Shared Health Record](CapabilityStatement-SharedHealthRecord.md)
+
+### ImplementationGuides
+
+* [SEDISH Roaming Care Implementation Guide](ImplementationGuide-org.sedish-haiti.roamingcare.md)
+
+### NamingSystems
+
+* [BiometricsNationalReferenceCode](NamingSystem-BiometricNationalNamingSystem.md)
+* [CodeNational](NamingSystem-CodeNationalNamingSystem.md)
+* [CodePC](NamingSystem-CodePCNamingSystem.md)
+* [CodeST](NamingSystem-CodeSTNamingSystem.md)
+* [ISantePlusID](NamingSystem-ISantePlusIdNamingSystem.md)
+* [SEDISHSourceKey](NamingSystem-SourceKeyNamingSystem.md)
+
+### Examples
+
+* [a990b793-f292-4ded-9c93-f9191b56ebe3 (AllergyIntolerance)](AllergyIntolerance-a990b793-f292-4ded-9c93-f9191b56ebe3.md)
+* [consolidated-bundle-site-a (Bundle)](Bundle-consolidated-bundle-site-a.md)
+* [opencr-golden-search (Bundle)](Bundle-opencr-golden-search.md)
+* [shr-store-transaction-site-a (Bundle)](Bundle-shr-store-transaction-site-a.md)
+* [cond-8979cc0077452047892132bcee656af0 (Condition)](Condition-cond-8979cc0077452047892132bcee656af0.md)
+* [026fd525-f798-4521-8ba1-15bc25699b77 (Encounter)](Encounter-026fd525-f798-4521-8ba1-15bc25699b77.md)
+* [084c3a13-8572-45ad-8f95-88c409059687 (Encounter)](Encounter-084c3a13-8572-45ad-8f95-88c409059687.md)
+* [a5694210-e2e2-4768-87a6-f353ff275585 (Immunization)](Immunization-a5694210-e2e2-4768-87a6-f353ff275585.md)
+* [Site A (Location)](Location-id-00001.md)
+* [medreq-9738136e722335da2d854336fbff8676 (MedicationRequest)](MedicationRequest-medreq-9738136e722335da2d854336fbff8676.md)
+* [60eb4f70-7aa3-4580-9482-46aeb29ec822 (MedicationStatement)](MedicationStatement-60eb4f70-7aa3-4580-9482-46aeb29ec822.md)
+* [13b9c147-fe21-4885-8687-1e153ca7a89f (Observation)](Observation-13b9c147-fe21-4885-8687-1e153ca7a89f.md)
+* [5cf6f96e-4b24-4459-b040-afb6d2878258 (Patient)](Patient-5cf6f96e-4b24-4459-b040-afb6d2878258.md)
+* [93f54453-8b22-4fb9-af60-ac887fead6fb (Patient)](Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.md)

@@ -1,0 +1,543 @@
+SEDISHRoamingCareImplementationGuide : Validation Results
+=========================================
+
+err = 0, warn = 54, info = 289, broken links = 0
+IG Publisher Version: 3.0.9
+Generated Sun Dec 06 12:56:18 UTC 2026. FHIR version 4.0.1 for org.sedish-haiti.roamingcare#0.1.0 (canonical = https://digi-uw.github.io/roaming-care-ig)
+ Build Errors : 0 / 12 / 0
+ /github/workspace/fsh-generated/resources/AllergyIntolerance-a990b793-f292-4ded-9c93-f9191b56ebe3 : 0 / 2 / 3
+ /github/workspace/fsh-generated/resources/Bundle-consolidated-bundle-site-a : 0 / 12 / 30
+ /github/workspace/fsh-generated/resources/Bundle-opencr-golden-search : 0 / 2 / 13
+ /github/workspace/fsh-generated/resources/Bundle-shr-store-transaction-site-a : 0 / 3 / 7
+ /github/workspace/fsh-generated/resources/CapabilityStatement-ConsolidatedPipeline : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/CapabilityStatement-FHIRRouterMediator : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/CapabilityStatement-ISantePlusEMR : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/CapabilityStatement-OpenCRviaOpenHIM : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/CapabilityStatement-SharedHealthRecord : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/CodeSystem-isanteplus-drug : 0 / 1 / 4
+ /github/workspace/fsh-generated/resources/CodeSystem-mspp-site : 0 / 1 / 8
+ /github/workspace/fsh-generated/resources/CodeSystem-opencr-clientid : 0 / 1 / 4
+ /github/workspace/fsh-generated/resources/CodeSystem-opencr-cruid : 0 / 1 / 4
+ /github/workspace/fsh-generated/resources/CodeSystem-openmrs-encounter-tag : 0 / 1 / 6
+ /github/workspace/fsh-generated/resources/CodeSystem-sedish-ips-sections : 0 / 1 / 7
+ /github/workspace/fsh-generated/resources/CodeSystem-sedish-source : 0 / 1 / 5
+ /github/workspace/fsh-generated/resources/Condition-cond-8979cc0077452047892132bcee656af0 : 0 / 1 / 3
+ /github/workspace/fsh-generated/resources/Encounter-026fd525-f798-4521-8ba1-15bc25699b77 : 0 / 0 / 3
+ /github/workspace/fsh-generated/resources/Encounter-084c3a13-8572-45ad-8f95-88c409059687 : 0 / 1 / 5
+ /github/workspace/fsh-generated/resources/Immunization-a5694210-e2e2-4768-87a6-f353ff275585 : 0 / 1 / 3
+ /github/workspace/fsh-generated/resources/ImplementationGuide-org.sedish-haiti.roamingcare : 0 / 0 / 11
+ /github/workspace/fsh-generated/resources/Location-id-00001 : 0 / 0 / 3
+ /github/workspace/fsh-generated/resources/MedicationRequest-medreq-9738136e722335da2d854336fbff8676 : 0 / 1 / 3
+ /github/workspace/fsh-generated/resources/MedicationStatement-60eb4f70-7aa3-4580-9482-46aeb29ec822 : 0 / 1 / 4
+ /github/workspace/fsh-generated/resources/NamingSystem-BiometricNationalNamingSystem : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/NamingSystem-CodeNationalNamingSystem : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/NamingSystem-CodePCNamingSystem : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/NamingSystem-CodeSTNamingSystem : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/NamingSystem-ISantePlusIdNamingSystem : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/NamingSystem-SourceKeyNamingSystem : 0 / 0 / 5
+ /github/workspace/fsh-generated/resources/Observation-13b9c147-fe21-4885-8687-1e153ca7a89f : 0 / 2 / 3
+ /github/workspace/fsh-generated/resources/Patient-5cf6f96e-4b24-4459-b040-afb6d2878258 : 0 / 3 / 8
+ /github/workspace/fsh-generated/resources/Patient-93f54453-8b22-4fb9-af60-ac887fead6fb : 0 / 6 / 11
+ /github/workspace/fsh-generated/resources/StructureDefinition-consolidated-transaction-bundle : 0 / 0 / 9
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-allergyintolerance : 0 / 0 / 7
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-condition : 0 / 0 / 10
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-encounter : 0 / 0 / 8
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-immunization : 0 / 0 / 9
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-location : 0 / 0 / 6
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-medicationrequest : 0 / 0 / 9
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-medicationstatement : 0 / 0 / 8
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-observation : 0 / 0 / 10
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-patient : 0 / 0 / 26
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-patient-consolidated : 0 / 0 / 12
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-patient-emr : 0 / 0 / 11
+ /github/workspace/fsh-generated/resources/StructureDefinition-sedish-visit : 0 / 0 / 8
+ /github/workspace/fsh-generated/resources/StructureDefinition-shr-patient-stub : 0 / 0 / 10
+</table>
+
+== n/a ==
+WARNING: Unable to find ImplementationGuide.definition.resource.description for the resource Encounter/084c3a13-8572-45ad-8f95-88c409059687.  Descriptions are strongly encouraged if they cannot be inferred from the resource to allow proper population of the artifact list.
+WARNING: Unable to find ImplementationGuide.definition.resource.description for the resource MedicationStatement/60eb4f70-7aa3-4580-9482-46aeb29ec822.  Descriptions are strongly encouraged if they cannot be inferred from the resource to allow proper population of the artifact list.
+WARNING: Unable to find ImplementationGuide.definition.resource.description for the resource AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3.  Descriptions are strongly encouraged if they cannot be inferred from the resource to allow proper population of the artifact list.
+WARNING: Unable to find ImplementationGuide.definition.resource.description for the resource MedicationRequest/medreq-9738136e722335da2d854336fbff8676.  Descriptions are strongly encouraged if they cannot be inferred from the resource to allow proper population of the artifact list.
+WARNING: Unable to find ImplementationGuide.definition.resource.description for the resource Condition/cond-8979cc0077452047892132bcee656af0.  Descriptions are strongly encouraged if they cannot be inferred from the resource to allow proper population of the artifact list.
+WARNING: Unable to find ImplementationGuide.definition.resource.description for the resource Immunization/a5694210-e2e2-4768-87a6-f353ff275585.  Descriptions are strongly encouraged if they cannot be inferred from the resource to allow proper population of the artifact list.
+WARNING: Unable to find ImplementationGuide.definition.resource.description for the resource Encounter/026fd525-f798-4521-8ba1-15bc25699b77.  Descriptions are strongly encouraged if they cannot be inferred from the resource to allow proper population of the artifact list.
+WARNING: Unable to find ImplementationGuide.definition.resource.description for the resource Observation/13b9c147-fe21-4885-8687-1e153ca7a89f.  Descriptions are strongly encouraged if they cannot be inferred from the resource to allow proper population of the artifact list.
+WARNING: 1: An HTML fragment from the set [ip-statements.xhtml, ip-statements.xhtml] is not included anywhere in the produced implementation guide
+WARNING: 2: An HTML fragment from the set [cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml, cross-version-analysis.xhtml, cross-version-analysis-inline.xhtml] is not included anywhere in the produced implementation guide
+WARNING: 3: An HTML fragment from the set [dependency-table.xhtml, dependency-table-short.xhtml, dependency-table-nontech.xhtml, dependency-table.xhtml, dependency-table-short.xhtml, dependency-table-nontech.xhtml] is not included anywhere in the produced implementation guide
+WARNING: 4: An HTML fragment from the set [globals-table.xhtml, globals-table.xhtml] is not included anywhere in the produced implementation guide
+
+
+== fsh-generated/resources/AllergyIntolerance-a990b793-f292-4ded-9c93-f9191b56ebe3.json ==
+WARNING: AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3: AllergyIntolerance.code.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3: AllergyIntolerance.reaction[0].manifestation[0].coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Penicillin' -> 'Penicillin'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Rash' -> 'Rash'
+
+
+== fsh-generated/resources/Bundle-consolidated-bundle-site-a.json ==
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[0].resource/*Patient/93f54453-8b22-4fb9-af60-ac887fead6fb*/.identifier[1].extension[0].url: No definition could be found for URL value 'http://fhir.openmrs.org/ext/patient/identifier#location'
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[0].resource/*Patient/93f54453-8b22-4fb9-af60-ac887fead6fb*/.address[0].extension[0].extension[0].url: No definition could be found for URL value 'http://fhir.openmrs.org/ext/address#address1'
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[0].resource/*Patient/93f54453-8b22-4fb9-af60-ac887fead6fb*/.address[0].extension[0].extension[1].url: No definition could be found for URL value 'http://fhir.openmrs.org/ext/address#address3'
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[0].resource/*Patient/93f54453-8b22-4fb9-af60-ac887fead6fb*/.address[0].extension[0].url: No definition could be found for URL value 'http://fhir.openmrs.org/ext/address'
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[3].resource/*Observation/13b9c147-fe21-4885-8687-1e153ca7a89f*/: Best Practice Recommendation: In general, all observations should have a performer
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[3].resource/*Observation/13b9c147-fe21-4885-8687-1e153ca7a89f*/.code.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[3].resource/*Observation/13b9c147-fe21-4885-8687-1e153ca7a89f*/.subject: Found multiple matching profiles for Patient/93f54453-8b22-4fb9-af60-ac887fead6fb among choices: https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient|0.1.0, https://digi-uw.github.io/roaming-care-ig/StructureDefinition/shr-patient-stub|0.1.0
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[4].resource/*AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3*/.code.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[4].resource/*AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3*/.patient: Found multiple matching profiles for Patient/93f54453-8b22-4fb9-af60-ac887fead6fb among choices: https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient|0.1.0, https://digi-uw.github.io/roaming-care-ig/StructureDefinition/shr-patient-stub|0.1.0
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[4].resource/*AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3*/.reaction[0].manifestation[0].coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[5].resource/*Condition/cond-8979cc0077452047892132bcee656af0*/.code.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Bundle/consolidated-bundle-site-a: Bundle.entry[5].resource/*Condition/cond-8979cc0077452047892132bcee656af0*/.subject: Found multiple matching profiles for Patient/93f54453-8b22-4fb9-af60-ac887fead6fb among choices: https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient|0.1.0, https://digi-uw.github.io/roaming-care-ig/StructureDefinition/shr-patient-stub|0.1.0
+INFORMATION: Coding.display: Unused 'fr' translation 'Site A' -> 'Site A'
+INFORMATION: Address.city: Unused 'fr' translation 'Jacmel' -> 'Jacmel'
+INFORMATION: Address.state: Unused 'fr' translation 'Sud-Est' -> 'Sud-Est'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'SEDISH Source Key' -> 'SEDISH Source Key'
+INFORMATION: Reference.display: Unused 'fr' translation 'Site A' -> 'Site A'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'iSantePlus ID' -> 'iSantePlus ID'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Code National' -> 'Code National'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'National FP ID' -> 'National FP ID'
+INFORMATION: HumanName.text: Unused 'fr' translation 'Marie Exemple' -> 'Marie Exemple'
+INFORMATION: HumanName.family: Unused 'fr' translation 'Exemple' -> 'Exemple'
+INFORMATION: HumanName.given: Unused 'fr' translation 'Marie' -> 'Marie'
+INFORMATION: Address.city: Unused 'fr' translation 'Port-au-Prince' -> 'Port-au-Prince'
+INFORMATION: Address.state: Unused 'fr' translation 'Ouest' -> 'Ouest'
+INFORMATION: Address.country: Unused 'fr' translation 'Haïti' -> 'Haïti'
+INFORMATION: HumanName.text: Unused 'fr' translation 'Josette' -> 'Josette'
+INFORMATION: Coding.display: Unused 'fr' translation 'Encounter' -> 'Encounter'
+INFORMATION: Coding.display: Unused 'fr' translation 'Saisie Première visite adulte' -> 'Saisie Première visite adulte'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Saisie Première visite adulte' -> 'Saisie Première visite adulte'
+INFORMATION: Coding.display: Unused 'fr' translation 'Visit' -> 'Visit'
+INFORMATION: Coding.display: Unused 'fr' translation 'Weight (kg)' -> 'Weight (kg)'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Weight (kg)' -> 'Weight (kg)'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Penicillin' -> 'Penicillin'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Rash' -> 'Rash'
+INFORMATION: Coding.display: Unused 'fr' translation 'Tuberculosis' -> 'Tuberculosis'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Tuberculosis' -> 'Tuberculosis'
+
+
+== fsh-generated/resources/Bundle-opencr-golden-search.json ==
+WARNING: Bundle/opencr-golden-search: Bundle.entry[0].resource/*Patient/f8205aeb-963e-45c8-9068-38c2a1280242*/.meta.tag[0]: A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+INFORMATION: Bundle/opencr-golden-search: Bundle.entry[1].resource/*Patient/93f54453-8b22-4fb9-af60-ac887fead6fb*/.meta.tag[0]: The definition for the Code System with URI 'http://openclientregistry.org/fhir/clientid' from 'org.sedish-haiti.roamingcare#0.1.0' doesn't provide any codes so the code cannot be validated
+INFORMATION: Bundle/opencr-golden-search: Bundle.entry[1].resource/*Patient/93f54453-8b22-4fb9-af60-ac887fead6fb*/.meta.tag[3]: The definition for the Code System with URI 'http://openclientregistry.org/fhir/clientid' from 'org.sedish-haiti.roamingcare#0.1.0' doesn't provide any codes so the code cannot be validated
+INFORMATION: Bundle/opencr-golden-search: Bundle.entry[2].resource/*Patient/5cf6f96e-4b24-4459-b040-afb6d2878258*/.meta.tag[0]: The definition for the Code System with URI 'http://openclientregistry.org/fhir/clientid' from 'org.sedish-haiti.roamingcare#0.1.0' doesn't provide any codes so the code cannot be validated
+WARNING: Bundle/opencr-golden-search: Bundle: SearchSet Bundles should have a self link that specifies what the search was
+INFORMATION: Coding.display: Unused 'fr' translation 'Golden Record' -> 'Golden Record'
+INFORMATION: Coding.display: Unused 'fr' translation 'Site A' -> 'Site A'
+INFORMATION: Address.city: Unused 'fr' translation 'Jacmel' -> 'Jacmel'
+INFORMATION: Address.state: Unused 'fr' translation 'Sud-Est' -> 'Sud-Est'
+INFORMATION: HumanName.family: Unused 'fr' translation 'Exemple' -> 'Exemple'
+INFORMATION: HumanName.given: Unused 'fr' translation 'Marie' -> 'Marie'
+
+
+== fsh-generated/resources/Bundle-shr-store-transaction-site-a.json ==
+WARNING: Bundle/shr-store-transaction-site-a: Bundle.entry[1].resource/*Observation/13b9c147-fe21-4885-8687-1e153ca7a89f*/: Best Practice Recommendation: In general, all observations should have a performer
+WARNING: Bundle/shr-store-transaction-site-a: Bundle.entry[1].resource/*Observation/13b9c147-fe21-4885-8687-1e153ca7a89f*/.code.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Bundle/shr-store-transaction-site-a: Bundle.entry[2].resource/*Patient/f8205aeb-963e-45c8-9068-38c2a1280242*/.meta.tag[0]: A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+INFORMATION: Coding.display: Unused 'fr' translation 'Site A' -> 'Site A'
+INFORMATION: Coding.display: Unused 'fr' translation 'Weight (kg)' -> 'Weight (kg)'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Weight (kg)' -> 'Weight (kg)'
+
+
+== fsh-generated/resources/CapabilityStatement-ConsolidatedPipeline.json ==
+INFORMATION: Resource: The resource CapabilityStatement/ConsolidatedPipeline could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CapabilityStatement.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/CapabilityStatement-FHIRRouterMediator.json ==
+INFORMATION: Resource: The resource CapabilityStatement/FHIRRouterMediator could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CapabilityStatement.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/CapabilityStatement-ISantePlusEMR.json ==
+INFORMATION: Resource: The resource CapabilityStatement/ISantePlusEMR could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CapabilityStatement.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/CapabilityStatement-OpenCRviaOpenHIM.json ==
+INFORMATION: Resource: The resource CapabilityStatement/OpenCRviaOpenHIM could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CapabilityStatement.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/CapabilityStatement-SharedHealthRecord.json ==
+INFORMATION: Resource: The resource CapabilityStatement/SharedHealthRecord could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CapabilityStatement.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/CodeSystem-isanteplus-drug.json ==
+WARNING: Resource: The resource CodeSystem/isanteplus-drug should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CodeSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/CodeSystem-mspp-site.json ==
+WARNING: Resource: The resource CodeSystem/mspp-site should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CodeSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: CodeSystem.description: Unused 'fr' translation 'MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. Only the three SEDISH roaming-care sites are listed; the code system holds every MSPP facility code.' -> 'Codes d'établissement MSPP (Ministère de la Santé Publique et de la Population), utilisés comme `meta.tag` indiquant quel site a enregistré une ressource, comme préfixe de la clé source et (avec un préfixe `id-` lorsqu'ils ne comportent que des chiffres) comme id de la Location. Seuls les trois sites SEDISH de continuité des soins entre sites sont listés ; le système de codes contient tous les codes d'établissement MSPP.'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+INFORMATION: CodeSystem.concept.display: Unused 'fr' translation 'Site B' -> 'Site B'
+INFORMATION: CodeSystem.concept.display: Unused 'fr' translation 'Site A' -> 'Site A'
+INFORMATION: CodeSystem.concept.display: Unused 'fr' translation 'Site C' -> 'Site C'
+
+
+== fsh-generated/resources/CodeSystem-opencr-clientid.json ==
+WARNING: Resource: The resource CodeSystem/opencr-clientid should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CodeSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/CodeSystem-opencr-cruid.json ==
+WARNING: Resource: The resource CodeSystem/opencr-cruid should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CodeSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/CodeSystem-openmrs-encounter-tag.json ==
+WARNING: Resource: The resource CodeSystem/openmrs-encounter-tag should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CodeSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+INFORMATION: CodeSystem.concept.display: Unused 'fr' translation 'Encounter' -> 'Rencontre'
+INFORMATION: CodeSystem.concept.display: Unused 'fr' translation 'Visit' -> 'Visite'
+
+
+== fsh-generated/resources/CodeSystem-sedish-ips-sections.json ==
+WARNING: Resource: The resource CodeSystem/sedish-ips-sections should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CodeSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+INFORMATION: CodeSystem.concept.display: Unused 'fr' translation 'Patient Records' -> 'Dossiers du patient'
+INFORMATION: CodeSystem.concept.display: Unused 'fr' translation 'Service Requests' -> 'Demandes de service'
+INFORMATION: CodeSystem.concept.display: Unused 'fr' translation 'Observations' -> 'Observations'
+
+
+== fsh-generated/resources/CodeSystem-sedish-source.json ==
+WARNING: Resource: The resource CodeSystem/sedish-source should have an OID assigned to cater for possible use with OID based terminology systems e.g. CDA usage (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: CodeSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+INFORMATION: CodeSystem.concept.display: Unused 'fr' translation 'Consolidated pipeline' -> 'Pipeline consolidé'
+
+
+== fsh-generated/resources/Condition-cond-8979cc0077452047892132bcee656af0.json ==
+WARNING: Condition/cond-8979cc0077452047892132bcee656af0: Condition.code.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+INFORMATION: Coding.display: Unused 'fr' translation 'Tuberculosis' -> 'Tuberculosis'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Tuberculosis' -> 'Tuberculosis'
+
+
+== fsh-generated/resources/Encounter-026fd525-f798-4521-8ba1-15bc25699b77.json ==
+INFORMATION: Coding.display: Unused 'fr' translation 'Visit' -> 'Visit'
+INFORMATION: Reference.display: Unused 'fr' translation 'Site A' -> 'Site A'
+
+
+== fsh-generated/resources/Encounter-084c3a13-8572-45ad-8f95-88c409059687.json ==
+WARNING: Encounter/084c3a13-8572-45ad-8f95-88c409059687: Encounter.type[0].coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+INFORMATION: Coding.display: Unused 'fr' translation 'Encounter' -> 'Encounter'
+INFORMATION: Coding.display: Unused 'fr' translation 'Saisie Première visite adulte' -> 'Saisie Première visite adulte'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Saisie Première visite adulte' -> 'Saisie Première visite adulte'
+INFORMATION: Reference.display: Unused 'fr' translation 'Site A' -> 'Site A'
+
+
+== fsh-generated/resources/Immunization-a5694210-e2e2-4768-87a6-f353ff275585.json ==
+WARNING: Immunization/a5694210-e2e2-4768-87a6-f353ff275585: Immunization.vaccineCode.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+INFORMATION: Coding.display: Unused 'fr' translation 'BCG vaccine' -> 'BCG vaccine'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'BCG vaccine' -> 'BCG vaccine'
+
+
+== fsh-generated/resources/ImplementationGuide-org.sedish-haiti.roamingcare.json ==
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haïti'
+INFORMATION: ImplementationGuide.definition.resource.description: Unused 'fr' translation 'What the consolidated pipeline POSTs to OpenHIM `/consolidated/fhir`. Every entry' -> 'Ce que le pipeline consolidé envoie par POST à OpenHIM `/consolidated/fhir`. Chaque entrée'
+INFORMATION: ImplementationGuide.definition.resource.description: Unused 'fr' translation 'MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. Only the three SEDISH roaming-care sites are listed; the code system holds every MSPP facility code.' -> 'Codes d'établissement du MSPP (Ministère de la Santé Publique et de la Population), utilisés comme `meta.tag` indiquant quel site a enregistré une ressource, comme préfixe de la clé source et (avec le préfixe `id-` lorsqu'ils ne sont composés que de chiffres) comme id de la Location. Seuls les trois sites SEDISH de la continuité des soins entre sites sont listés ; le système de codes contient tous les codes d'établissement du MSPP.'
+INFORMATION: ImplementationGuide.definition.resource.description: Unused 'fr' translation 'An OpenMRS obs. Obs groups become an Observation with `hasMember`. Demographic and' -> 'Une obs OpenMRS. Les groupes d'obs deviennent une Observation avec `hasMember`. Les concepts'
+INFORMATION: ImplementationGuide.definition.resource.description: Unused 'fr' translation 'A site-local patient record as SEDISH exchanges it: one OpenMRS patient at one iSantePlus site. Both feeds' -> 'Un dossier patient local au site tel que SEDISH l'échange : un patient OpenMRS sur un site iSantePlus. Les deux flux'
+INFORMATION: ImplementationGuide.definition.resource.description: Unused 'fr' translation 'The Patient the consolidated pipeline builds from' -> 'Le Patient que le pipeline consolidé construit à partir de'
+INFORMATION: ImplementationGuide.definition.resource.description: Unused 'fr' translation 'The Patient the iSantePlus EMR's mpi-client (`santedb-mpiclient` with `mpi-client.endpoint.format=fhir`) PUTs to' -> 'Le Patient que le mpi-client du DME iSantePlus (`santedb-mpiclient` avec `mpi-client.endpoint.format=fhir`) envoie par PUT à'
+INFORMATION: ImplementationGuide.definition.resource.description: Unused 'fr' translation 'What the Shared Health Record stores for a patient. The SHR mediator runs with `mpiLinkOnly: true`: on every' -> 'Ce que le Shared Health Record stocke pour un patient. Le médiateur SHR fonctionne avec `mpiLinkOnly: true` : pour chaque'
+INFORMATION: Resource: The resource ImplementationGuide/org.sedish-haiti.roamingcare could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+
+
+== fsh-generated/resources/Location-id-00001.json ==
+INFORMATION: Address.city: Unused 'fr' translation 'Port-au-Prince' -> 'Port-au-Prince'
+INFORMATION: Address.state: Unused 'fr' translation 'Ouest' -> 'Ouest'
+
+
+== fsh-generated/resources/MedicationRequest-medreq-9738136e722335da2d854336fbff8676.json ==
+WARNING: MedicationRequest/medreq-9738136e722335da2d854336fbff8676: MedicationRequest.medication.ofType(CodeableConcept).coding[0].system: A definition for CodeSystem 'http://isanteplus.org/openmrs/drug' could not be found, so the code cannot be validated
+INFORMATION: Dosage.text: Unused 'fr' translation '1 comprimé par jour' -> '1 comprimé par jour'
+INFORMATION: Quantity.unit: Unused 'fr' translation 'd' -> 'd'
+
+
+== fsh-generated/resources/MedicationStatement-60eb4f70-7aa3-4580-9482-46aeb29ec822.json ==
+WARNING: MedicationStatement/60eb4f70-7aa3-4580-9482-46aeb29ec822: MedicationStatement.medication.ofType(CodeableConcept).coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+INFORMATION: Coding.display: Unused 'fr' translation 'Acetaminophen' -> 'Acetaminophen'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Acetaminophen' -> 'Acetaminophen'
+INFORMATION: Dosage.text: Unused 'fr' translation '500 mg | 3 fois par jour | 5 day(s)' -> '500 mg | 3 fois par jour | 5 day(s)'
+
+
+== fsh-generated/resources/NamingSystem-BiometricNationalNamingSystem.json ==
+INFORMATION: Resource: The resource NamingSystem/BiometricNationalNamingSystem could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: NamingSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/NamingSystem-CodeNationalNamingSystem.json ==
+INFORMATION: Resource: The resource NamingSystem/CodeNationalNamingSystem could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: NamingSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/NamingSystem-CodePCNamingSystem.json ==
+INFORMATION: Resource: The resource NamingSystem/CodePCNamingSystem could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: NamingSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/NamingSystem-CodeSTNamingSystem.json ==
+INFORMATION: Resource: The resource NamingSystem/CodeSTNamingSystem could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: NamingSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/NamingSystem-ISantePlusIdNamingSystem.json ==
+INFORMATION: Resource: The resource NamingSystem/ISantePlusIdNamingSystem could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: NamingSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/NamingSystem-SourceKeyNamingSystem.json ==
+INFORMATION: Resource: The resource NamingSystem/SourceKeyNamingSystem could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: NamingSystem.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: ContactDetail.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: Coding.display: Unused 'fr' translation 'Haiti' -> 'Haiti'
+
+
+== fsh-generated/resources/Observation-13b9c147-fe21-4885-8687-1e153ca7a89f.json ==
+WARNING: Observation/13b9c147-fe21-4885-8687-1e153ca7a89f: Observation.code.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Observation/13b9c147-fe21-4885-8687-1e153ca7a89f: Observation: Best Practice Recommendation: In general, all observations should have a performer
+INFORMATION: Coding.display: Unused 'fr' translation 'Weight (kg)' -> 'Weight (kg)'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Weight (kg)' -> 'Weight (kg)'
+
+
+== fsh-generated/resources/Patient-5cf6f96e-4b24-4459-b040-afb6d2878258.json ==
+WARNING: Patient/5cf6f96e-4b24-4459-b040-afb6d2878258: Patient.identifier[1].type.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Patient/5cf6f96e-4b24-4459-b040-afb6d2878258: Patient.identifier[2].type.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Patient/5cf6f96e-4b24-4459-b040-afb6d2878258: Patient.identifier[3].type.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'SEDISH Source Key' -> 'SEDISH Source Key'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'iSantePlus ID' -> 'iSantePlus ID'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Code National' -> 'Code National'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Biometrics National Reference Code' -> 'Biometrics National Reference Code'
+INFORMATION: HumanName.family: Unused 'fr' translation 'Exemple' -> 'Exemple'
+INFORMATION: HumanName.given: Unused 'fr' translation 'Marie' -> 'Marie'
+INFORMATION: HumanName.text: Unused 'fr' translation 'Josette' -> 'Josette'
+
+
+== fsh-generated/resources/Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.json ==
+WARNING: Patient/93f54453-8b22-4fb9-af60-ac887fead6fb: Patient.identifier[1].type.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Patient/93f54453-8b22-4fb9-af60-ac887fead6fb: Patient.identifier[2].type.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Patient/93f54453-8b22-4fb9-af60-ac887fead6fb: Patient.identifier[3].type.coding[0]: Coding has no system. A code with no system has no defined meaning, and it cannot be validated. A system should be provided
+WARNING: Patient/93f54453-8b22-4fb9-af60-ac887fead6fb: Patient.address[0].extension[0].extension[0].url: No definition could be found for URL value 'http://fhir.openmrs.org/ext/address#address1'
+WARNING: Patient/93f54453-8b22-4fb9-af60-ac887fead6fb: Patient.address[0].extension[0].extension[1].url: No definition could be found for URL value 'http://fhir.openmrs.org/ext/address#address3'
+WARNING: Patient/93f54453-8b22-4fb9-af60-ac887fead6fb: Patient.address[0].extension[0].url: No definition could be found for URL value 'http://fhir.openmrs.org/ext/address'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'SEDISH Source Key' -> 'SEDISH Source Key'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'iSantePlus ID' -> 'iSantePlus ID'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Code National' -> 'Code National'
+INFORMATION: CodeableConcept.text: Unused 'fr' translation 'Biometrics National Reference Code' -> 'Biometrics National Reference Code'
+INFORMATION: HumanName.family: Unused 'fr' translation 'Exemple' -> 'Exemple'
+INFORMATION: HumanName.given: Unused 'fr' translation 'Marie' -> 'Marie'
+INFORMATION: Address.city: Unused 'fr' translation 'Port-au-Prince' -> 'Port-au-Prince'
+INFORMATION: Address.state: Unused 'fr' translation 'Ouest' -> 'Ouest'
+INFORMATION: Address.country: Unused 'fr' translation 'Haïti' -> 'Haïti'
+INFORMATION: HumanName.text: Unused 'fr' translation 'Josette' -> 'Josette'
+
+
+== fsh-generated/resources/StructureDefinition-consolidated-transaction-bundle.json ==
+INFORMATION: StructureDefinition/consolidated-transaction-bundle: StructureDefinition.snapshot.element[4].binding.extension[0]: The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.1 is deprecated with the note: 'Use additionalBinding extension or element instead'
+INFORMATION: Resource: The resource StructureDefinition/consolidated-transaction-bundle could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.cda/name: Unused 'fr' translation 'CDA (R2)' -> 'CDA (R2)'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-allergyintolerance.json ==
+INFORMATION: Resource: The resource StructureDefinition/sedish-allergyintolerance could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-condition.json ==
+INFORMATION: Resource: The resource StructureDefinition/sedish-condition could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.workflow/name: Unused 'fr' translation 'Workflow Pattern' -> 'Workflow Pattern'
+INFORMATION: StructureDefinition.mapping.sct-concept/name: Unused 'fr' translation 'SNOMED CT Concept Domain Binding' -> 'SNOMED CT Concept Domain Binding'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.sct-attr/name: Unused 'fr' translation 'SNOMED CT Attribute Binding' -> 'SNOMED CT Attribute Binding'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-encounter.json ==
+INFORMATION: Resource: The resource StructureDefinition/sedish-encounter could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.workflow/name: Unused 'fr' translation 'Workflow Pattern' -> 'Workflow Pattern'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-immunization.json ==
+INFORMATION: Resource: The resource StructureDefinition/sedish-immunization could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.workflow/name: Unused 'fr' translation 'Workflow Pattern' -> 'Workflow Pattern'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.cda/name: Unused 'fr' translation 'CDA (R2)' -> 'CDA (R2)'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-location.json ==
+INFORMATION: Resource: The resource StructureDefinition/sedish-location could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-medicationrequest.json ==
+INFORMATION: Resource: The resource StructureDefinition/sedish-medicationrequest could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.workflow/name: Unused 'fr' translation 'Workflow Pattern' -> 'Workflow Pattern'
+INFORMATION: StructureDefinition.mapping.script10.6/name: Unused 'fr' translation 'Mapping to NCPDP SCRIPT 10.6' -> 'Correspondance avec NCPDP SCRIPT 10.6'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-medicationstatement.json ==
+INFORMATION: Resource: The resource StructureDefinition/sedish-medicationstatement could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.workflow/name: Unused 'fr' translation 'Workflow Pattern' -> 'Workflow Pattern'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-observation.json ==
+INFORMATION: Resource: The resource StructureDefinition/sedish-observation could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.workflow/name: Unused 'fr' translation 'Workflow Pattern' -> 'Workflow Pattern'
+INFORMATION: StructureDefinition.mapping.sct-concept/name: Unused 'fr' translation 'SNOMED CT Concept Domain Binding' -> 'SNOMED CT Concept Domain Binding'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.sct-attr/name: Unused 'fr' translation 'SNOMED CT Attribute Binding' -> 'SNOMED CT Attribute Binding'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-patient.json ==
+INFORMATION: StructureDefinition.snapshot.element[8].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: StructureDefinition.snapshot.element[9].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/patient-birthPlace to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: StructureDefinition.differential.element[2].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: StructureDefinition.differential.element[3].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/patient-birthPlace to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: Resource: The resource StructureDefinition/sedish-patient could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.where(url = 'https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient'): The Implementation Guide contains no explicitly linked examples for this profile
+INFORMATION: StructureDefinition.name: Unused 'fr' translation 'SEDISHPatientConsolidated' -> 'SEDISHPatientConsolidated'
+INFORMATION: StructureDefinition.title: Unused 'fr' translation 'SEDISH Patient (consolidated pipeline)' -> 'SEDISH Patient (pipeline consolidé)'
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.cda/name: Unused 'fr' translation 'CDA (R2)' -> 'CDA (R2)'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+INFORMATION: StructureDefinition.mapping.loinc/name: Unused 'fr' translation 'LOINC code for the element' -> 'Code LOINC de l'élément'
+INFORMATION: StructureDefinition.element.Patient.meta.tag:msppSite/short: Unused 'fr' translation 'The MSPP code of the site that recorded the resource' -> 'Le code MSPP du site qui a enregistré la ressource'
+INFORMATION: StructureDefinition.element.Patient.meta.tag:msppSite.display/short: Unused 'fr' translation 'Facility name from Consolidé `locations`, else the code' -> 'Nom de l'établissement provenant de `locations` de Consolidé, sinon le code'
+INFORMATION: StructureDefinition.element.Patient.meta.tag:source/short: Unused 'fr' translation 'Added by the pipeline loader on every resource it sends' -> 'Ajouté par le chargeur du pipeline à chaque ressource qu'il envoie'
+INFORMATION: StructureDefinition.element.Patient.managingOrganization/comment: Unused 'fr' translation 'Not populated by SEDISH senders.' -> 'Non renseigné par les émetteurs SEDISH.'
+INFORMATION: StructureDefinition.name: Unused 'fr' translation 'SEDISHPatientEMR' -> 'SEDISHPatientEMR'
+INFORMATION: StructureDefinition.title: Unused 'fr' translation 'SEDISH Patient (EMR real-time feed)' -> 'SEDISH Patient (flux DME en temps réel)'
+INFORMATION: StructureDefinition.element.Patient.meta.tag/comment: Unused 'fr' translation 'The EMR sends no tags. Tags seen on records read back (client id, CRUID, MSPP site) come from OpenCR or the pipeline.' -> 'Le DME n'envoie aucune étiquette. Les étiquettes visibles sur les dossiers relus (id de client, CRUID, site MSPP) proviennent d'OpenCR ou du pipeline.'
+INFORMATION: StructureDefinition.element.Patient.identifier.type.coding.code/short: Unused 'fr' translation 'OpenMRS identifier type uuid (no system)' -> 'uuid du type d'identifiant OpenMRS (sans système)'
+INFORMATION: StructureDefinition.element.Patient.identifier.type.text/short: Unused 'fr' translation 'OpenMRS identifier type name' -> 'nom du type d'identifiant OpenMRS'
+INFORMATION: StructureDefinition.element.Patient.name/comment: Unused 'fr' translation 'Each OpenMRS person name, with given = [given, middle]. The first name is forced to use = official. fhir2 may add its own name extension (`http://fhir.openmrs.org/ext/name`) for prefix and second family name.' -> 'Chaque nom de personne OpenMRS, avec given = [given, middle]. Le premier nom est forcé à use = official. fhir2 peut ajouter sa propre extension de nom (`http://fhir.openmrs.org/ext/name`) pour le préfixe et le second nom de famille.'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-patient-consolidated.json ==
+INFORMATION: StructureDefinition.snapshot.element[32].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: StructureDefinition.snapshot.element[33].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/patient-birthPlace to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: Resource: The resource StructureDefinition/sedish-patient-consolidated could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.where(url = 'https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-consolidated'): The Implementation Guide contains no explicitly linked examples for this profile
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.cda/name: Unused 'fr' translation 'CDA (R2)' -> 'CDA (R2)'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+INFORMATION: StructureDefinition.mapping.loinc/name: Unused 'fr' translation 'LOINC code for the element' -> 'Code LOINC de l'élément'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-patient-emr.json ==
+INFORMATION: StructureDefinition.snapshot.element[16].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: StructureDefinition.snapshot.element[17].type[0].profile[0]: Pinned the version of http://hl7.org/fhir/StructureDefinition/patient-birthPlace to 5.4.1 from choices of 4.0.1 (hl7.fhir.r4.core#4.0.1), 5.4.1 (hl7.fhir.uv.extensions.r4#5.4.1)
+INFORMATION: Resource: The resource StructureDefinition/sedish-patient-emr could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.cda/name: Unused 'fr' translation 'CDA (R2)' -> 'CDA (R2)'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+INFORMATION: StructureDefinition.mapping.loinc/name: Unused 'fr' translation 'LOINC code for the element' -> 'Code LOINC de l'élément'
+
+
+== fsh-generated/resources/StructureDefinition-sedish-visit.json ==
+INFORMATION: Resource: The resource StructureDefinition/sedish-visit could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.workflow/name: Unused 'fr' translation 'Workflow Pattern' -> 'Workflow Pattern'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+
+
+== fsh-generated/resources/StructureDefinition-shr-patient-stub.json ==
+INFORMATION: Resource: The resource StructureDefinition/shr-patient-stub could usefully have an OID assigned (OIDs are easy to assign - see https://build.fhir.org/ig/FHIR/ig-guidance/oids.html)
+INFORMATION: StructureDefinition.where(url = 'https://digi-uw.github.io/roaming-care-ig/StructureDefinition/shr-patient-stub'): The Implementation Guide contains no explicitly linked examples for this profile
+INFORMATION: StructureDefinition.publisher: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.contact.name: Unused 'fr' translation 'Digital Initiatives Group, University of Washington (DIGI)' -> 'Digital Initiatives Group, University of Washington (DIGI)'
+INFORMATION: StructureDefinition.mapping.rim/name: Unused 'fr' translation 'RIM Mapping' -> 'RIM Mapping'
+INFORMATION: StructureDefinition.mapping.cda/name: Unused 'fr' translation 'CDA (R2)' -> 'CDA (R2)'
+INFORMATION: StructureDefinition.mapping.w5/name: Unused 'fr' translation 'FiveWs Pattern Mapping' -> 'FiveWs Pattern Mapping'
+INFORMATION: StructureDefinition.mapping.v2/name: Unused 'fr' translation 'HL7 v2 Mapping' -> 'HL7 v2 Mapping'
+INFORMATION: StructureDefinition.mapping.loinc/name: Unused 'fr' translation 'LOINC code for the element' -> 'Code LOINC de l'élément'
+
+
