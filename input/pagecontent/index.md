@@ -23,7 +23,9 @@ profile.
 
 ### Two complementary paths {#two-complementary-paths}
 
+<figure>
 <img src="architecture.svg" alt="SEDISH roaming-care architecture: the real-time identity path and the scheduled consolidated path" style="width:100%;max-width:1010px"/>
+</figure>
 
 SEDISH feeds the registry and the SHR by two paths. They complement each other.
 

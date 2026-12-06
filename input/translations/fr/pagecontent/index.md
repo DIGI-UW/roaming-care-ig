@@ -23,7 +23,9 @@ un profil.
 
 ### Deux voies complémentaires {#two-complementary-paths}
 
+<figure>
 <img src="architecture.svg" alt="Architecture de la continuité des soins entre sites de SEDISH : la voie d'identité en temps réel et la voie consolidée planifiée" style="width:100%;max-width:1010px"/>
+</figure>
 
 SEDISH alimente le registre et le SHR par deux voies. Elles se complètent.
 
