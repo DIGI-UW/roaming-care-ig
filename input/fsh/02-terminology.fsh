@@ -47,7 +47,7 @@ Description: "Tag OpenCR adds to the Patient it returns from a write (never to t
 CodeSystem: ClientIdTagCodeSystem
 Id: opencr-clientid
 Title: "OpenCR client id tag"
-Description: "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
+Description: "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001`, or the pipeline's client). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
 * ^url = $clientid
 * ^status = #active
 * ^experimental = false

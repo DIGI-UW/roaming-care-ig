@@ -21,8 +21,8 @@ msgstr "Digital Initiatives Group, University of Washington (DIGI)"
 
 # CapabilityStatement.description
 #: CapabilityStatement.description
-msgid "DIGI-UW/fhir-router-mediator, behind the OpenHIM channel `^/consolidated/fhir.*$` (POST, role emr). It splits each incoming bundle: every Patient is PUT to OpenCR one at a time, then, if the bundle has any clinical resource, the whole bundle (Patients included) is POSTed to the SHR as one transaction. It never rewrites references."
-msgstr "DIGI-UW/fhir-router-mediator, derrière le canal OpenHIM `^/consolidated/fhir.*$` (POST, rôle emr). Il divise chaque bundle reçu : chaque Patient est envoyé par PUT à OpenCR un par un, puis, si le bundle contient au moins une ressource clinique, le bundle entier (Patients compris) est envoyé par POST au SHR en une seule transaction. Il ne réécrit jamais les références."
+msgid "DIGI-UW/fhir-router-mediator, behind the OpenHIM channel `/consolidated/fhir` (POST). It splits each incoming bundle: every Patient is PUT to OpenCR one at a time, then, if the bundle has any clinical resource, the whole bundle (Patients included) is POSTed to the SHR as one transaction. It never rewrites references."
+msgstr "DIGI-UW/fhir-router-mediator, derrière le canal OpenHIM `/consolidated/fhir` (POST). Il divise chaque bundle reçu : chaque Patient est envoyé par PUT à OpenCR un par un, puis, si le bundle contient au moins une ressource clinique, le bundle entier (Patients compris) est envoyé par POST au SHR en une seule transaction. Il ne réécrit jamais les références."
 
 # Coding.display
 #: Coding.display
@@ -31,8 +31,8 @@ msgstr "Haiti"
 
 # CapabilityStatement.implementation.description
 #: CapabilityStatement.implementation.description
-msgid "ghcr.io/digi-uw/fhir-router-mediator:main"
-msgstr "ghcr.io/digi-uw/fhir-router-mediator:main"
+msgid "DIGI-UW/fhir-router-mediator"
+msgstr "DIGI-UW/fhir-router-mediator"
 
 # CapabilityStatement.rest.documentation
 #: CapabilityStatement.rest.documentation
@@ -41,6 +41,6 @@ msgstr "POST [base] avec un Bundle. Bundle.type, entry.fullUrl et entry.request 
 
 # CapabilityStatement.rest.documentation
 #: CapabilityStatement.rest.documentation
-msgid "To OpenCR (http://openhim-core:5001/CR/fhir): GET Patient/{id}, then PUT Patient/{id}. When another OpenHIM client (an EMR) already wrote the record, only missing identifiers, extensions, phones, contacts and (if none) an address are added. To the SHR (http://openhim-core:5001/SHR/fhir): POST one transaction Bundle of PUT entries."
-msgstr "Vers OpenCR (http://openhim-core:5001/CR/fhir) : GET Patient/{id}, puis PUT Patient/{id}. Lorsqu'un autre client OpenHIM (un DME) a déjà écrit le dossier, seuls les identifiants, extensions, téléphones et contacts manquants et (s'il n'y en a pas) une adresse sont ajoutés. Vers le SHR (http://openhim-core:5001/SHR/fhir) : POST d'un seul Bundle de transaction composé d'entrées PUT."
+msgid "To OpenCR, through OpenHIM `/CR/fhir`: GET Patient/{id}, then PUT Patient/{id}. When another OpenHIM client (an EMR) already wrote the record, only missing identifiers, extensions, phones, contacts and (if none) an address are added. To the SHR, through OpenHIM `/SHR/fhir`: POST one transaction Bundle of PUT entries."
+msgstr "Vers OpenCR, par OpenHIM `/CR/fhir` : GET Patient/{id}, puis PUT Patient/{id}. Lorsqu'un autre client OpenHIM (un DME) a déjà écrit le dossier, seuls les identifiants, extensions, téléphones et contacts manquants et (s'il n'y en a pas) une adresse sont ajoutés. Vers le SHR, par OpenHIM `/SHR/fhir` : POST d'un seul Bundle de transaction composé d'entrées PUT."
 

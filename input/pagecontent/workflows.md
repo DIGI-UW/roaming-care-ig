@@ -55,8 +55,7 @@ ECID, are written locally.
    [transaction bundle](Bundle-consolidated-bundle-site-a.html) to `/consolidated/fhir`.
 3. The router sees that `isanteplus-00001` wrote the OpenCR record, so it only adds what the EMR did not send:
    identifiers, extensions (for example a birthplace only Consolidé holds), phones, contacts, and an address if
-   the record has none. When it adds something, the pipeline's tags (MSPP site, source) and the `consolidated`
-   client id ride along. When nothing is missing, it does not write to OpenCR at all. It then POSTs the bundle
+   the record has none. When it adds something, the pipeline's tags (MSPP site, source) and the pipeline's client id ride along. When nothing is missing, it does not write to OpenCR at all. It then POSTs the bundle
    to the SHR.
 4. The SHR [stores](Bundle-shr-store-transaction-site-a.html) a Patient stub linked to the golden record and
    the clinical resources unchanged.
@@ -69,8 +68,7 @@ the same id and source key, so a later EMR PUT updates it rather than duplicatin
 On the patient's page, **Continuité des Soins → Importer** fetches the consolidated summary through
 `/SHR/ips`. The request depends on the module the EMR uses (see [Known Issues](known-issues.html#summary-retrieval)):
 
-* **ips module (`openmrs-module-ips`)**: `GET /SHR/ips/Patient/source-key/00002-5678` as the OpenHIM client
-  `ips`. The summary is shown only if it contains a Patient carrying this site's source key, or failing that
+* **ips module (`openmrs-module-ips`)**: `GET /SHR/ips/Patient/source-key/00002-5678` as its own OpenHIM client. The summary is shown only if it contains a Patient carrying this site's source key, or failing that
   with the same birth date and family name.
 * **xds-sender**: looks the patient up by iSantePlus ID. iSantePlus IDs are issued per site,
   so the same value can belong to different people at different sites.

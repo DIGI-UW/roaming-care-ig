@@ -20,7 +20,7 @@ les définir comme indiqué pour que ses systèmes interopèrent. Les détails d
 | `mpi-client.reg.mothersName` | `First Name of Mother` | Attribut de personne envoyé comme contact de la mère (règle 3 d'OpenCR) |
 | `mpi-client.reg.patientTelephoneNumber` | `Telephone Number` | Attribut de personne envoyé comme téléphone (règle 4 d'OpenCR) |
 | `fhir_patient_identifier_system` (table de la base de données) | une ligne par type d'identifiant | Seuls les types d'identifiant ayant une ligne sont envoyés |
-| `ips.url`, `ips.username`, `ips.password` | `https://openhimcore.<domain>/SHR/ips`, `ips`, … | Récupération du résumé du patient par le module ips |
+| `ips.url`, `ips.username`, `ips.password` | `https://openhimcore.<domain>/SHR/ips`, l'identifiant client du module, … | Récupération du résumé du patient par le module ips |
 
 `mpi-client.endpoint.match.addr` n'est pas utilisé.
 
@@ -33,7 +33,7 @@ les définir comme indiqué pour que ses systèmes interopèrent. Les détails d
 | `MSPP_SITE_SYSTEM` | `http://sedish-haiti.org/fhir/mspp-site` | |
 | `DRUG_SYSTEM` | `http://isanteplus.org/openmrs/drug` | |
 | `PHONE_ATTRIBUTE_NAME` | `Telephone Number` | `mpi-client.reg.patientTelephoneNumber` du DME |
-| `OPENHIM_USER` | `consolidated` | Client OpenHIM du pipeline et du routeur ; `SELF_CLIENT_ID` du routeur |
+| `OPENHIM_USER` | l'identifiant client du pipeline | Client OpenHIM du pipeline et du routeur ; `SELF_CLIENT_ID` du routeur |
 | Version du SHR | une version qui fournit la route du résumé par clé source | La récupération du résumé du patient par le module ips |
 | `mpiLinkOnly` du `config.json` du SHR | `true` | Fait que le SHR ne conserve que des stubs de Patient |
 | `matching.boostMode` d'OpenCR | `replace` | Les seuils de `decisionRules.json` le supposent |

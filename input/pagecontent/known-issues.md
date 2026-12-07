@@ -52,11 +52,8 @@ later version of the component concerned, and this guide will be updated when it
 | 28 | The summary finds clinical data only where the OpenCR source record id equals the Patient id the clinical data references | Shared Health Record | Both feeds SHALL use the OpenMRS person uuid as `Patient.id`. |
 | 29 | The SHR links a Patient to the golden record found by the first of its identifiers that matches, in the order sent, and the pipeline sends site identifiers before the source key | Shared Health Record, Consolidated pipeline | An iSantePlus ID shared by different people at two sites can link the record to the wrong golden record, and the summary then merges two people. |
 
-### OpenHIM and security {#openhim-and-security}
+### OpenHIM {#openhim-and-security}
 
 | # | Limitation | Component | Effect |
 |---|---|---|---|
-| 30 | Every site client has the role `emr`, which `/consolidated/fhir` and `/SHR/fhir` also allow | OpenHIM | Any site's credentials can post pipeline Bundles or write to the SHR. |
-| 31 | An EMR whose `isanteplus-<MSPP code>` client is missing from OpenHIM is refused | OpenHIM, iSantePlus EMR | The real-time path does not run for that site, and its patients reach OpenCR only through the consolidated path. Each EMR SHALL have its own client. |
-| 32 | The EMRs expose their OpenHIM client credentials without authentication | iSantePlus EMR | Anyone who can reach an EMR can obtain its OpenHIM credentials. The passwords need rotating once this is fixed. |
-| 33 | mpi-client logs every global property value, including the OpenHIM password | iSantePlus EMR | Credentials appear in the EMR logs. |
+| 30 | An EMR whose `isanteplus-<MSPP code>` client is missing from OpenHIM is refused | OpenHIM, iSantePlus EMR | The real-time path does not run for that site, and its patients reach OpenCR only through the consolidated path. Each EMR SHALL have its own client. |

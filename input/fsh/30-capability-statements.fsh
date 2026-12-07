@@ -58,7 +58,7 @@ Instance: OpenCRviaOpenHIM
 InstanceOf: CapabilityStatement
 Usage: #definition
 Title: "OpenCR as SEDISH uses it"
-Description: "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `^/CR/fhir.*$` (GET, POST, PUT; roles emr, shr, test). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update."
+Description: "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `/CR/fhir` (GET, POST, PUT). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update."
 * name = "OpenCRviaOpenHIM"
 * status = #active
 * date = "2026-12-04"
@@ -83,7 +83,7 @@ Instance: ConsolidatedPipeline
 InstanceOf: CapabilityStatement
 Usage: #definition
 Title: "Consolidated pipeline (client)"
-Description: "The consolidated pipeline. On each cycle it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as the OpenHIM client `consolidated`."
+Description: "The consolidated pipeline. On each cycle it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as its own OpenHIM client."
 * name = "ConsolidatedPipeline"
 * status = #active
 * date = "2026-12-04"
@@ -91,27 +91,27 @@ Description: "The consolidated pipeline. On each cycle it syncs changed rows fro
 * fhirVersion = #4.0.1
 * format[0] = #json
 * rest[0].mode = #client
-* rest[0].documentation = "POST Bundle (type transaction, PUT entries) to https://openhimcore.{domain}/consolidated/fhir, or http://openhim-core:5001/consolidated/fhir inside the stack. Up to three attempts on a 5xx or a network error; none more on a 4xx. A row is marked sent only after a 200 or 201."
-* rest[0].security.description = "HTTP Basic, OpenHIM client consolidated."
+* rest[0].documentation = "POST Bundle (type transaction, PUT entries) to https://openhimcore.{domain}/consolidated/fhir. Up to three attempts on a 5xx or a network error; none more on a 4xx. A row is marked sent only after a 200 or 201."
+* rest[0].security.description = "HTTP Basic, as the pipeline's own OpenHIM client."
 * rest[0].interaction[0].code = #transaction
 
 Instance: FHIRRouterMediator
 InstanceOf: CapabilityStatement
 Usage: #definition
 Title: "FHIR router mediator"
-Description: "DIGI-UW/fhir-router-mediator, behind the OpenHIM channel `^/consolidated/fhir.*$` (POST, role emr). It splits each incoming bundle: every Patient is PUT to OpenCR one at a time, then, if the bundle has any clinical resource, the whole bundle (Patients included) is POSTed to the SHR as one transaction. It never rewrites references."
+Description: "DIGI-UW/fhir-router-mediator, behind the OpenHIM channel `/consolidated/fhir` (POST). It splits each incoming bundle: every Patient is PUT to OpenCR one at a time, then, if the bundle has any clinical resource, the whole bundle (Patients included) is POSTed to the SHR as one transaction. It never rewrites references."
 * name = "FHIRRouterMediator"
 * status = #active
 * date = "2026-12-04"
 * kind = #instance
-* implementation.description = "ghcr.io/digi-uw/fhir-router-mediator:main"
+* implementation.description = "DIGI-UW/fhir-router-mediator"
 * fhirVersion = #4.0.1
 * format[0] = #json
 * rest[0].mode = #server
 * rest[0].documentation = "POST [base] with a Bundle. Bundle.type, entry.fullUrl and entry.request are ignored; entries without resourceType or id are dropped; duplicates by type/id keep the first. Replies 200 only when every downstream call succeeded, else 502; OpenCR writes are not rolled back."
 * rest[0].interaction[0].code = #transaction
 * rest[1].mode = #client
-* rest[1].documentation = "To OpenCR (http://openhim-core:5001/CR/fhir): GET Patient/{id}, then PUT Patient/{id}. When another OpenHIM client (an EMR) already wrote the record, only missing identifiers, extensions, phones, contacts and (if none) an address are added. To the SHR (http://openhim-core:5001/SHR/fhir): POST one transaction Bundle of PUT entries."
+* rest[1].documentation = "To OpenCR, through OpenHIM `/CR/fhir`: GET Patient/{id}, then PUT Patient/{id}. When another OpenHIM client (an EMR) already wrote the record, only missing identifiers, extensions, phones, contacts and (if none) an address are added. To the SHR, through OpenHIM `/SHR/fhir`: POST one transaction Bundle of PUT entries."
 * rest[1].resource[0].type = #Patient
 * rest[1].resource[0].interaction[0].code = #read
 * rest[1].resource[0].interaction[1].code = #update

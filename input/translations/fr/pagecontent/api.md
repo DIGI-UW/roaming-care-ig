@@ -1,28 +1,20 @@
-Toutes les interactions passent par OpenHIM core, à `https://openhimcore.<domain>` depuis l'extérieur du HIE et à
-`http://openhim-core:5001` depuis l'intérieur. Chaque appelant DOIT s'authentifier en HTTP Basic en tant que son
-propre client OpenHIM. OpenHIM vérifie les rôles du client par rapport au canal. Les appelants DOIVENT utiliser
+Toutes les interactions passent par OpenHIM core, à `https://openhimcore.<domain>`. Chaque appelant DOIT
+s'authentifier en HTTP Basic en tant que son propre client OpenHIM. OpenHIM n'accorde à chaque client que les canaux
+pour lesquels il est configuré. Les appelants DOIVENT utiliser
 l'hôte `openhimcore.*` : une requête vers l'hôte de la console (`openhimconsole.*`) renvoie 200 et n'est pas traitée.
 
 ### Canaux OpenHIM {#openhim-channels}
 
-| Canal | Méthodes | Rôles autorisés | Achemine vers | Utilisé par |
-|---|---|---|---|---|
-| `^/CR/fhir.*$` | GET, POST, PUT | emr, shr, test | OpenCR `opencr:3000/fhir` | Flux et recherche du DME ; écritures de Patient par le routeur ; recherches d'identité du SHR |
-| `^/CR/match.*$` | POST | emr | OpenCR `/match/matches` | Non utilisé par SEDISH |
-| `^/consolidated/fhir.*$` | POST | emr | Routeur FHIR `fhir-router:3000/fhir` | Pipeline consolidé |
-| `^/SHR/fhir.*$` | GET, POST, PUT, PATCH | emr, test, pipeline | Médiateur SHR `shr:3000/fhir` | Bundles cliniques du routeur ; lectures |
-| `^/SHR/ips.*$` | GET | emr, shr | Médiateur SHR `shr:3000/ips` | Récupération du résumé par le DME |
+| Canal | Méthodes | Achemine vers | Utilisé par |
+|---|---|---|---|
+| `/CR/fhir` | GET, POST, PUT | API FHIR d'OpenCR | Flux et recherche du DME ; écritures de Patient par le routeur ; recherches d'identité du SHR |
+| `/consolidated/fhir` | POST | Routeur FHIR | Pipeline consolidé |
+| `/SHR/fhir` | GET, POST, PUT, PATCH | Médiateur SHR | Bundles cliniques du routeur ; lectures |
+| `/SHR/ips` | GET | Médiateur SHR | Récupération du résumé par le DME |
 
-**Clients.** Chaque système participant DOIT avoir son propre client OpenHIM. Tous les clients de site ont le rôle
-`emr`, qui ouvre aussi `/consolidated/fhir` et `/SHR/fhir` (voir [Problèmes connus](known-issues.html#openhim-and-security)).
-
-| Client | Détenteur |
-|---|---|
-| `isanteplus-<code MSPP>`, un par site | Les DME de SEDISH (`mpi-client.msg.sendingApplication`) |
-| `consolidated` | Pipeline consolidé et routeur FHIR |
-| `openshr` | Médiateur SHR, pour ses recherches dans OpenCR |
-| `ips` | module ips (`ips.username`) |
-| `openmrs` | xds-sender (`xdssender.oshr.username`) |
+**Clients.** Chaque système participant DOIT avoir son propre client OpenHIM, avec accès aux seuls canaux qu'il
+utilise. L'identifiant client de chaque DME est `isanteplus-<code MSPP>`, qu'il envoie aussi comme
+`mpi-client.msg.sendingApplication`. Les identifiants client des autres systèmes sont définis au déploiement.
 
 ### A1. Flux Patient du DME {#a1-emr-patient-feed}
 
@@ -76,7 +68,7 @@ un lien `refer` vers son dossier maître.
 
 ```
 POST /consolidated/fhir
-Authorization: Basic consolidated:…
+Authorization: Basic <pipeline client id>:…
 Content-Type: application/fhir+json
 
 { "resourceType": "Bundle", "type": "transaction",

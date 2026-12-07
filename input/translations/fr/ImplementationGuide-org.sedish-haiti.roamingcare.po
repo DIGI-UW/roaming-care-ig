@@ -81,8 +81,8 @@ msgstr "Pipeline consolidé (client)"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "The consolidated pipeline. On each cycle it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as the OpenHIM client `consolidated`."
-msgstr "Le pipeline consolidé. À chaque cycle, il synchronise les lignes modifiées depuis Consolidé, reconstruit les modèles FHIR et envoie par POST des bundles de transaction à OpenHIM `/consolidated/fhir` en tant que client OpenHIM `consolidated`."
+msgid "The consolidated pipeline. On each cycle it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as its own OpenHIM client."
+msgstr "Le pipeline consolidé. À chaque cycle, il synchronise les lignes modifiées depuis Consolidé, reconstruit les modèles FHIR et envoie par POST des bundles de transaction à OpenHIM `/consolidated/fhir` en tant que son propre client OpenHIM."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -113,8 +113,8 @@ msgstr "Médiateur du routeur FHIR"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "DIGI-UW/fhir-router-mediator, behind the OpenHIM channel `^/consolidated/fhir.*$` (POST, role emr). It splits each incoming bundle: every Patient is PUT to OpenCR one at a time, then, if the bundle has any clinical resource, the whole bundle (Patients included) is POSTed to the SHR as one transaction. It never rewrites references."
-msgstr "DIGI-UW/fhir-router-mediator, derrière le canal OpenHIM `^/consolidated/fhir.*$` (POST, rôle emr). Il découpe chaque bundle entrant : chaque Patient est envoyé par PUT à OpenCR un par un, puis, si le bundle contient au moins une ressource clinique, le bundle entier (Patients compris) est envoyé par POST au SHR en une seule transaction. Il ne réécrit jamais les références."
+msgid "DIGI-UW/fhir-router-mediator, behind the OpenHIM channel `/consolidated/fhir` (POST). It splits each incoming bundle: every Patient is PUT to OpenCR one at a time, then, if the bundle has any clinical resource, the whole bundle (Patients included) is POSTed to the SHR as one transaction. It never rewrites references."
+msgstr "DIGI-UW/fhir-router-mediator, derrière le canal OpenHIM `/consolidated/fhir` (POST). Il découpe chaque bundle entrant : chaque Patient est envoyé par PUT à OpenCR un par un, puis, si le bundle contient au moins une ressource clinique, le bundle entier (Patients compris) est envoyé par POST au SHR en une seule transaction. Il ne réécrit jamais les références."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -188,8 +188,8 @@ msgstr "OpenCR tel que SEDISH l'utilise"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `^/CR/fhir.*$` (GET, POST, PUT; roles emr, shr, test). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update."
-msgstr "La partie de l'API FHIR d'OpenCR qu'utilise SEDISH, accessible par le canal OpenHIM `^/CR/fhir.*$` (GET, POST, PUT ; rôles emr, shr, test). OpenCR compare chaque Patient qui y est écrit à ses règles de décision et le lie à un dossier maître (golden record). Il ne prend pas en charge la mise à jour conditionnelle."
+msgid "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `/CR/fhir` (GET, POST, PUT). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update."
+msgstr "La partie de l'API FHIR d'OpenCR qu'utilise SEDISH, accessible par le canal OpenHIM `/CR/fhir` (GET, POST, PUT). OpenCR compare chaque Patient qui y est écrit à ses règles de décision et le lie à un dossier maître (golden record). Il ne prend pas en charge la mise à jour conditionnelle."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -198,8 +198,8 @@ msgstr "Étiquette d'id de client OpenCR"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001` or `consolidated`). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
-msgstr "Étiquette qu'OpenCR ajoute à un dossier source pour nommer le client OpenHIM qui l'a écrit (par exemple `isanteplus-00001` ou `consolidated`). Le routeur FHIR la lit pour distinguer un dossier écrit par un DME d'un dossier appartenant au pipeline. Son URI est `systems.CRBaseURI` + `/clientid`."
+msgid "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001`, or the pipeline's client). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."
+msgstr "Étiquette qu'OpenCR ajoute à un dossier source pour nommer le client OpenHIM qui l'a écrit (par exemple `isanteplus-00001`, ou le client du pipeline). Le routeur FHIR la lit pour distinguer un dossier écrit par un DME d'un dossier appartenant au pipeline. Son URI est `systems.CRBaseURI` + `/clientid`."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -218,8 +218,8 @@ msgstr "OpenCR : dossier maître (golden record) et ses dossiers de site"
 
 # ImplementationGuide.definition.resource.description
 #: ImplementationGuide.definition.resource.description
-msgid "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Site A record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the `consolidated` client id; the EMR registry search shows the site from that tag. The next EMR save at Site A replaces `meta.tag` and drops them again. The Site B record was never enriched and has no site tag."
-msgstr "Réponse à GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, l'appel que font la recherche dans le registre du DME et le résumé du SHR pour lister tous les dossiers de site d'une personne. Le dossier de Site A a été écrit par le DME puis enrichi par le pipeline (qui a ajouté un lieu de naissance que le DME n'avait pas envoyé), si bien qu'il porte aussi l'étiquette de site MSPP et l'id de client `consolidated` ; la recherche dans le registre du DME affiche le site d'après cette étiquette. Le prochain enregistrement du DME à Site A remplace `meta.tag` et les supprime à nouveau. Le dossier de Site B n'a jamais été enrichi et n'a pas d'étiquette de site."
+msgid "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Site A record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the pipeline's client id; the EMR registry search shows the site from that tag. The next EMR save at Site A replaces `meta.tag` and drops them again. The Site B record was never enriched and has no site tag."
+msgstr "Réponse à GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, l'appel que font la recherche dans le registre du DME et le résumé du SHR pour lister tous les dossiers de site d'une personne. Le dossier de Site A a été écrit par le DME puis enrichi par le pipeline (qui a ajouté un lieu de naissance que le DME n'avait pas envoyé), si bien qu'il porte aussi l'étiquette de site MSPP et l'id de client du pipeline ; la recherche dans le registre du DME affiche le site d'après cette étiquette. Le prochain enregistrement du DME à Site A remplace `meta.tag` et les supprime à nouveau. Le dossier de Site B n'a jamais été enrichi et n'a pas d'étiquette de site."
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name

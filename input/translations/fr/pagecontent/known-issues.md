@@ -52,11 +52,8 @@ version ultérieure du composant concerné, et ce guide sera mis à jour à ce m
 | 28 | Le résumé du patient ne trouve des données cliniques que si l'id du dossier source dans OpenCR est égal à l'id du Patient que les données cliniques référencent | Shared Health Record | Les deux flux DOIVENT utiliser l'uuid de la personne dans OpenMRS comme `Patient.id`. |
 | 29 | Le SHR lie un Patient au dossier maître trouvé par le premier de ses identifiants qui correspond, dans l'ordre d'envoi, et le pipeline envoie les identifiants de site avant la clé source | Shared Health Record, pipeline consolidé | Un iSantePlus ID partagé par des personnes différentes dans deux sites peut lier le dossier au mauvais dossier maître, et le résumé du patient fusionne alors deux personnes. |
 
-### OpenHIM et sécurité {#openhim-and-security}
+### OpenHIM {#openhim-and-security}
 
 | # | Limite | Composant | Effet |
 |---|---|---|---|
-| 30 | Chaque client de site a le rôle `emr`, que `/consolidated/fhir` et `/SHR/fhir` autorisent aussi | OpenHIM | Les identifiants de connexion de n'importe quel site permettent de publier des Bundles du pipeline ou d'écrire dans le SHR. |
-| 31 | Un DME dont le client `isanteplus-<code MSPP>` manque dans OpenHIM est refusé | OpenHIM, DME iSantePlus | La voie en temps réel ne fonctionne pas pour ce site, et ses patients n'atteignent OpenCR que par la voie consolidée. Chaque DME DOIT avoir son propre client. |
-| 32 | Les DME exposent les identifiants de leur client OpenHIM sans authentification | DME iSantePlus | Quiconque peut atteindre un DME peut obtenir ses identifiants OpenHIM. Il faut changer les mots de passe une fois ce problème corrigé. |
-| 33 | mpi-client journalise la valeur de chaque propriété globale, mot de passe OpenHIM compris | DME iSantePlus | Des identifiants de connexion apparaissent dans les journaux du DME. |
+| 30 | Un DME dont le client `isanteplus-<code MSPP>` manque dans OpenHIM est refusé | OpenHIM, DME iSantePlus | La voie en temps réel ne fonctionne pas pour ce site, et ses patients n'atteignent OpenCR que par la voie consolidée. Chaque DME DOIT avoir son propre client. |

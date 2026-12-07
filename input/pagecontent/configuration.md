@@ -20,7 +20,7 @@ Set under Administration → Advanced Settings (global properties), except where
 | `mpi-client.reg.mothersName` | `First Name of Mother` | Person attribute sent as the mother contact (OpenCR rule 3) |
 | `mpi-client.reg.patientTelephoneNumber` | `Telephone Number` | Person attribute sent as the phone (OpenCR rule 4) |
 | `fhir_patient_identifier_system` (database table) | one row per identifier type | Only identifier types with a row are sent |
-| `ips.url`, `ips.username`, `ips.password` | `https://openhimcore.<domain>/SHR/ips`, `ips`, … | Summary fetch by the ips module |
+| `ips.url`, `ips.username`, `ips.password` | `https://openhimcore.<domain>/SHR/ips`, the module's client id, … | Summary fetch by the ips module |
 
 `mpi-client.endpoint.match.addr` is not used.
 
@@ -33,7 +33,7 @@ Set under Administration → Advanced Settings (global properties), except where
 | `MSPP_SITE_SYSTEM` | `http://sedish-haiti.org/fhir/mspp-site` | |
 | `DRUG_SYSTEM` | `http://isanteplus.org/openmrs/drug` | |
 | `PHONE_ATTRIBUTE_NAME` | `Telephone Number` | EMR `mpi-client.reg.patientTelephoneNumber` |
-| `OPENHIM_USER` | `consolidated` | OpenHIM client of the pipeline and router; the router's `SELF_CLIENT_ID` |
+| `OPENHIM_USER` | the pipeline's client id | OpenHIM client of the pipeline and router; the router's `SELF_CLIENT_ID` |
 | SHR version | a build that provides the source-key summary route | The ips module's summary fetch |
 | SHR `config.json` `mpiLinkOnly` | `true` | Makes the SHR store Patient stubs only |
 | OpenCR `matching.boostMode` | `replace` | The thresholds in `decisionRules.json` assume it |

@@ -19,9 +19,9 @@ routeur envoie pourtant des Patient complets au SHR, si bien que des données d�
 
 | Contrôle | Où | Protège contre |
 |---|---|---|
-| TLS sur chaque point de terminaison public (`openhimcore.*`, `opencr.*`, `shr.*`) | Proxy inverse nginx | L'écoute entre les sites et le HIE |
+| TLS sur chaque point de terminaison public | Proxy inverse nginx | L'écoute entre les sites et le HIE |
 | Authentification HTTP Basic avec un client OpenHIM par système | OpenHIM | Les appels de systèmes inconnus |
-| Accès aux canaux selon le rôle du client | Canaux OpenHIM | Un client qui appelle un service pour lequel il n'a pas de rôle |
+| Accès aux canaux par client | Canaux OpenHIM | Un client qui appelle un service pour lequel il n'est pas configuré |
 | OpenCR enregistre quel client a écrit chaque dossier (étiquette `clientid`) | OpenCR | La perte de la provenance des dossiers du registre |
 | Aucune donnée démographique conservée dans le SHR | Médiateur SHR (`mpiLinkOnly`) | La duplication des données d'identité hors du registre |
 | Le résumé du patient n'est affiché que s'il contient la clé source de ce site, ou une date de naissance et un nom de famille concordants | Module ips | L'affichage du résumé d'un autre patient (là où le module ips est installé ; voir le problème connu 26) |
@@ -30,25 +30,25 @@ routeur envoie pourtant des Patient complets au SHR, si bien que des données d�
 
 Les échanges eux-mêmes ne traitent pas ces risques, qui doivent être corrigés dans le déploiement ou dans les politiques :
 
-1. **Les identifiants de connexion d'un site donnent plus de droits que nécessaire.** Chaque client de site a le rôle `emr`. Ce rôle
-   ouvre aussi `/consolidated/fhir` et l'écriture sur `/SHR/fhir`, si bien que les identifiants de connexion de n'importe quel site permettent de publier des bundles du pipeline ou de
-   modifier des données cliniques (problème connu 30). Des rôles distincts pour les DME et pour le pipeline fermeraient cette brèche.
-2. **Les DME exposent leurs propres identifiants de connexion.** Les trois instances exposent les identifiants de leur client
-   OpenHIM sans authentification (problème connu 32). mpi-client écrit aussi ce mot de passe dans son journal au niveau INFO
-   (problème connu 33). Les mots de passe des clients OpenHIM devraient être changés une fois l'exposition corrigée.
-3. **Le résumé du patient peut appartenir à quelqu'un d'autre.** Lorsque le DME récupère le résumé du patient via xds-sender, celui-ci recherche le
+1. **Le résumé du patient peut appartenir à quelqu'un d'autre.** Lorsque le DME récupère le résumé du patient via xds-sender, celui-ci recherche le
    patient par iSantePlus ID, qui se répète d'un site à l'autre (problème connu 26). Le SHR peut aussi lier un dossier au mauvais dossier maître (golden record) par
    un tel identifiant (problème connu 29).
-4. **Aucun audit au niveau de l'utilisateur.** OpenHIM journalise quel système a appelé ; rien n'enregistre quelle personne du site a recherché un
+2. **Aucun audit au niveau de l'utilisateur.** OpenHIM journalise quel système a appelé ; rien n'enregistre quelle personne du site a recherché un
    patient. L'audit des accès des utilisateurs reste à la charge de chaque DME.
-5. **Authentification Basic.** Les mots de passe accompagnent chaque appel (à l'intérieur de TLS) et sont stockés dans les propriétés globales.
+3. **Authentification Basic.** Les mots de passe accompagnent chaque appel (à l'intérieur de TLS) et sont stockés dans les propriétés globales.
    mpi-client prend aussi en charge les identifiants client OAuth (`mpi-client.security.authType=oauth`), que SEDISH n'utilise
    pas.
-6. **La synchronisation site-Consolidé sort du cadre de ce guide.** Elle transporte les mêmes données en JSON sur HTTPS avec sa propre
+4. **La synchronisation site-Consolidé sort du cadre de ce guide.** Elle transporte les mêmes données en JSON sur HTTPS avec sa propre
    authentification, que ce guide ne spécifie pas (problème connu 25).
 
 ### Exigences pour les nouveaux participants {#requirements}
 
-Un système qui rejoint SEDISH DOIT utiliser son propre client OpenHIM et NE DOIT PAS partager ses identifiants de connexion avec un autre système. Il
-DOIT appeler OpenHIM uniquement via TLS. Il NE DEVRAIT PAS exposer ses identifiants de connexion OpenHIM par une interface
-non authentifiée.
+Chaque système qui participe à SEDISH :
+
+* DOIT utiliser son propre client OpenHIM, et NE DOIT PAS partager ses identifiants de connexion avec un autre
+  système ;
+* DOIT n'avoir accès qu'aux canaux et méthodes OpenHIM qu'il utilise ;
+* DOIT appeler OpenHIM uniquement via TLS ;
+* NE DOIT PAS exposer ses identifiants de connexion OpenHIM par aucune interface, authentifiée ou non, ni les
+  écrire dans un journal ;
+* DEVRAIT voir ses identifiants de connexion changés dès qu'ils ont pu être exposés.

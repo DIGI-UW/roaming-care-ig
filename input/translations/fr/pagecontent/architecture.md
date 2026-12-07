@@ -35,8 +35,7 @@ OpenCR lors de l'enregistrement suivant ou par la voie B.
 2. **De Consolidé vers FHIR.** À chaque cycle, le pipeline :
    * copie les lignes modifiées dans sa propre base de données ;
    * reconstruit ses modèles FHIR ;
-   * envoie par POST `Bundle.type = transaction` à OpenHIM `/consolidated/fhir` en tant que client OpenHIM
-     `consolidated` : des pages d'au plus 100 Patient modifiés, puis un Bundle par patient dont les données
+   * envoie par POST `Bundle.type = transaction` à OpenHIM `/consolidated/fhir` en tant que client OpenHIM du pipeline : des pages d'au plus 100 Patient modifiés, puis un Bundle par patient dont les données
      cliniques ont changé, puis toutes les Location.
 3. **Routeur.** Pour chaque Patient, le routeur lit `GET /CR/fhir/Patient/{id}`. Si un autre client (un DME) a
    écrit ce dossier, le routeur n'ajoute que ce qui manque. Sinon, il envoie le Patient entier par PUT. Si le Bundle
@@ -61,7 +60,7 @@ résumé, dans lequel les références `subject` et `patient` pointent vers le d
 
 | | Voie A (DME) | Voie B (pipeline) |
 |---|---|---|
-| Client OpenHIM | `isanteplus-<code MSPP>` | `consolidated` |
+| Client OpenHIM | `isanteplus-<code MSPP>` | le client du pipeline |
 | `Patient.id` | uuid de la personne dans OpenMRS | le même uuid, conservé par Consolidé |
 | Clé source | `<registration.msppCode>-<patient_id>` | `<mspp_code>-<patient_id>` |
 | Étiquette de site MSPP | aucune | `meta.tag` `http://sedish-haiti.org/fhir/mspp-site` |
