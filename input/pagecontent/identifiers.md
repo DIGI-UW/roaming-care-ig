@@ -1,12 +1,8 @@
 ### Patient identifier systems {#patient-identifier-systems}
 
 The `http://isanteplus.org/openmrs/fhir2/...` URIs below are the systems the EMRs, the pipeline, OpenCR and the SHR
-send and match on. They are not resolvable URLs. A change to one SHALL be made in all of these at once:
-
-* the pipeline (`SQLMESH__VARIABLES__*` / `NATIONAL_ID_SYSTEM`, `SOURCE_KEY_SYSTEM`);
-* OpenCR `config.json` and `decisionRules.json`;
-* the SHR `config.json` (`mpiSystem`, `fpnidSystem`, `isantePlusSystem`);
-* every EMR (the `fhir_patient_identifier_system` table and `mpi-client.source.keySystem`).
+send and match on. They are not resolvable URLs. A change to one SHALL be made in every EMR, the pipeline, OpenCR
+and the SHR at once.
 
 | Identifier | System | Unique across SEDISH? | Notes |
 |---|---|---|---|
@@ -16,7 +12,7 @@ send and match on. They are not resolvable URLs. A change to one SHALL be made i
 | [Code National](NamingSystem-CodeNationalNamingSystem.html) | `http://isanteplus.org/openmrs/fhir2/5-code-national` | No | Generated locally at each registration. |
 | [Code ST](NamingSystem-CodeSTNamingSystem.html) | `http://isanteplus.org/openmrs/fhir2/6-code-st` | No | |
 | [Code PC](NamingSystem-CodePCNamingSystem.html) | `http://isanteplus.org/openmrs/fhir2/9-code-pc` | No | Sent by an EMR only where its system row was added by hand. |
-| Golden record id (CRUID) | none: it is the golden Patient's resource id in OpenCR | Yes, per person | Stored on each EMR as the ECID identifier type (uuid `f54ed6b9-f5b9-4fd5-a588-8f7561a78401`), which is never sent. |
+| Golden record id (CRUID) | none: it is the golden Patient's resource id in OpenCR | Yes, per person | Stored on each EMR as the ECID identifier, which is never sent. |
 
 On the EMR, an OpenMRS identifier type is sent only if it has a row in `fhir_patient_identifier_system`.
 mpi-client drops identifiers without a system. The iSantePlus build of fhir2 provides rows for iSantePlus ID,
