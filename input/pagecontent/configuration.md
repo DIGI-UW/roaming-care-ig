@@ -22,21 +22,12 @@ Set under Administration → Advanced Settings (global properties), except where
 | `fhir_patient_identifier_system` (database table) | one row per identifier type | Only identifier types with a row are sent |
 | `ips.url`, `ips.username`, `ips.password` | `https://openhimcore.<domain>/SHR/ips`, the module's client id, … | Summary fetch by the ips module |
 
-`mpi-client.endpoint.match.addr` is not used.
+### HIE {#hie-host}
 
-### HIE host {#hie-host}
-
-| Setting | Default | Must agree with |
-|---|---|---|
-| `NATIONAL_ID_SYSTEM` | `http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code` | OpenCR `config.json`, SHR `fpnidSystem` |
-| `SOURCE_KEY_SYSTEM` | `http://sedish-haiti.org/fhir/source-key` | OpenCR `internalid`, SHR `mpiSystem`, EMR `mpi-client.source.keySystem` |
-| `MSPP_SITE_SYSTEM` | `http://sedish-haiti.org/fhir/mspp-site` | |
-| `DRUG_SYSTEM` | `http://isanteplus.org/openmrs/drug` | |
-| `PHONE_ATTRIBUTE_NAME` | `Telephone Number` | EMR `mpi-client.reg.patientTelephoneNumber` |
-| `OPENHIM_USER` | the pipeline's client id | OpenHIM client of the pipeline and router; the router's `SELF_CLIENT_ID` |
-| SHR version | a build that provides the source-key summary route | The ips module's summary fetch |
-| SHR `config.json` `mpiLinkOnly` | `true` | Makes the SHR store Patient stubs only |
-| OpenCR `matching.boostMode` | `replace` | The thresholds in `decisionRules.json` assume it |
+* The pipeline, OpenCR and the SHR SHALL use the identifier systems on [Identifiers](identifiers.html).
+* OpenCR SHALL replace, not add to, its field scores (`matching.boostMode = replace`): the thresholds below assume it.
+* The SHR SHALL store Patient stubs only, and SHALL provide the source-key summary route the ips module calls.
+* The pipeline's phone mapping SHALL use the same person attribute as the EMRs (`Telephone Number`).
 
 ### OpenCR decision rules {#opencr-decision-rules}
 

@@ -5,11 +5,8 @@ possible. Il s'adresse aux développeurs qui construisent, maintiennent et conne
 
 ### Objet {#purpose}
 
-La continuité des soins entre sites permet à un patient enregistré dans un site iSantePlus d'être reconnu, et son
-historique consulté, dans un autre site. SEDISH la fournit au moyen d'une couche d'interopérabilité OpenHIM, d'un
-registre national OpenCR et d'un dossier de santé partagé (Shared Health Record, SHR).
-
-Ce guide définit :
+SEDISH fournit la continuité des soins entre sites au moyen d'une couche d'interopérabilité OpenHIM, d'un registre
+national OpenCR et d'un dossier de santé partagé (Shared Health Record, SHR). Ce guide définit :
 
 * les ressources Patient que les DME et le pipeline consolidé envoient au registre ;
 * les ressources cliniques que le pipeline consolidé envoie au SHR ;
@@ -56,17 +53,6 @@ l'assemble à partir du dossier maître d'OpenCR et de chaque dossier de site li
 | Les données cliniques envoyées par le pipeline : Encounter, visite, Observation, Condition, AllergyIntolerance, MedicationRequest, MedicationStatement, Immunization, Location | L'échange de documents cliniques par IHE XDS.b |
 | Les canaux, clients et l'authentification OpenHIM qu'elles utilisent | L'échange de laboratoire (HL7 v2, XDS.b) |
 | Le résumé consolidé servi à `/SHR/ips` | Le service national de dédoublonnage biométrique ; seul son résultat, l'identifiant fpnid, est inclus |
-
-### Comment lire ce guide {#reading}
-
-* [Contexte](background.html) présente les prérequis, le langage de conformité et le sens de must support.
-* [Architecture](architecture.html) présente les acteurs et les trois voies.
-* [Flux de travail](workflows.html) suit un patient de son enregistrement à une visite dans un second site, puis au résumé du patient.
-* [Transactions](api.html) spécifie chaque interaction.
-* [Identifiants](identifiers.html) liste les systèmes d'identifiants, les étiquettes et les codes.
-* [Configuration du déploiement](configuration.html) liste les paramètres qui déterminent ce qui est échangé.
-* [Sécurité et confidentialité](security.html) décrit les protections et les risques résiduels.
-* [Artefacts](artifacts.html) liste les profils, la terminologie, les CapabilityStatement et les exemples.
 
 ### Statut {#status}
 

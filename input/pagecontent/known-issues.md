@@ -41,19 +41,18 @@ later version of the component concerned, and this guide will be updated when it
 | 22 | Condition and MedicationRequest ids are derived from their content | Consolidated pipeline | Editing a diagnosis date creates a new Condition. Two prescriptions of one drug in one encounter become one. |
 | 23 | Patients are sent to the SHR with their full demographics, which the SHR then removes | FHIR router | Demographics cross the `/SHR/fhir` channel although the SHR does not keep them. |
 | 24 | The pipeline sends every site the Consolidé database holds, not only the participating sites | Consolidated pipeline | Records from test or demonstration sites can reach OpenCR and the SHR, where OpenCR can match them to real patients. |
-| 25 | The site-to-Consolidé synchronisation is outside this guide | Site synchronisation | Its timing, failure handling and authentication are not specified here. |
 
 ### Summary retrieval {#summary-retrieval}
 
 | # | Limitation | Component | Effect |
 |---|---|---|---|
-| 26 | Where an EMR fetches the summary through xds-sender rather than the ips module, it looks the patient up by iSantePlus ID | iSantePlus EMR | iSantePlus IDs repeat across sites, so the summary can belong to someone else. |
-| 27 | `GET /SHR/ips/Patient/cruid/{id}` returns 200 with an empty Bundle when nothing is found; the other routes return 404 | Shared Health Record | Callers SHALL check for an empty Bundle. |
-| 28 | The summary finds clinical data only where the OpenCR source record id equals the Patient id the clinical data references | Shared Health Record | Both feeds SHALL use the OpenMRS person uuid as `Patient.id`. |
-| 29 | The SHR links a Patient to the golden record found by the first of its identifiers that matches, in the order sent, and the pipeline sends site identifiers before the source key | Shared Health Record, Consolidated pipeline | An iSantePlus ID shared by different people at two sites can link the record to the wrong golden record, and the summary then merges two people. |
+| 25 | Where an EMR fetches the summary through xds-sender rather than the ips module, it looks the patient up by iSantePlus ID | iSantePlus EMR | iSantePlus IDs repeat across sites, so the summary can belong to someone else. |
+| 26 | `GET /SHR/ips/Patient/cruid/{id}` returns 200 with an empty Bundle when nothing is found; the other routes return 404 | Shared Health Record | Callers SHALL check for an empty Bundle. |
+| 27 | The summary finds clinical data only where the OpenCR source record id equals the Patient id the clinical data references | Shared Health Record | Both feeds SHALL use the OpenMRS person uuid as `Patient.id`. |
+| 28 | The SHR links a Patient to the golden record found by the first of its identifiers that matches, in the order sent, and the pipeline sends site identifiers before the source key | Shared Health Record, Consolidated pipeline | An iSantePlus ID shared by different people at two sites can link the record to the wrong golden record, and the summary then merges two people. |
 
 ### OpenHIM {#openhim-and-security}
 
 | # | Limitation | Component | Effect |
 |---|---|---|---|
-| 30 | An EMR whose `isanteplus-<MSPP code>` client is missing from OpenHIM is refused | OpenHIM, iSantePlus EMR | The real-time path does not run for that site, and its patients reach OpenCR only through the consolidated path. Each EMR SHALL have its own client. |
+| 29 | An EMR whose `isanteplus-<MSPP code>` client is missing from OpenHIM is refused | OpenHIM, iSantePlus EMR | The real-time path does not run for that site, and its patients reach OpenCR only through the consolidated path. Each EMR SHALL have its own client. |

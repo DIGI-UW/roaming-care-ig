@@ -43,7 +43,7 @@ Content-Type: application/fhir+json
 * Error responses:
   * 401: `sendingApplication` or `authtoken` does not match the OpenHIM client;
   * 500 OperationOutcome "Error adding patient to the client registry": among other causes, no identifier in an
-    `internalid` system (the OpenCR log says "no identifier for internalid");
+    `internalid` system;
   * 404 "Cannot PUT": a conditional update.
 
 ### A2. Registry search {#a2-registry-search}

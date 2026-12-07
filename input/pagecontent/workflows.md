@@ -7,18 +7,14 @@ The examples on this page follow one fictional patient, Marie Exemple. She is re
    patient with the Haitian address, then the registration encounter and its observations.
 2. After commit, mpi-client sends
    [`PUT /CR/fhir/Patient/93f54453-…`](Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html) as `isanteplus-00001`. The
-   registration encounter triggers a second export, which adds the birthplace and contacts. mpi-client skips an
-   export while one for the same patient is still running, so that second PUT can be lost.
+   registration encounter triggers a second export, which adds the birthplace and contacts (it can be lost: see
+   [Known Issues](known-issues.html#identity)).
 3. If fingerprints were captured, the registration module sends them to the national deduplication service. The
    service may return an fpnid, which is stored as the Biometrics National Reference Code. Storing it saves the
    patient again, which sends another PUT.
 4. OpenCR creates a golden record (no match yet) and links the source record to it. The EMR stores the golden id
    as ECID.
-5. The **Registre national (SEDISH)** page (`isanteplus/registrationResult.page`, from the patient dashboard)
-   shows the golden id and the patient's records at every site. With one site, it shows one record.
-
-The EMR exports in a thread after commit. So a page that resolves the golden id immediately after saving can
-run before OpenCR has answered.
+5. The **Registre national (SEDISH)** page, opened from the patient dashboard, shows the golden id and the patient's records at every site. With one site, it shows one record.
 
 ### 2. The patient arrives at site B {#2-the-patient-arrives-at-site-b}
 
