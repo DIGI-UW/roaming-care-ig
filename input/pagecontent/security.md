@@ -19,9 +19,9 @@ router still sends full Patients to the SHR, so demographics cross the `/SHR/fhi
 
 | Control | Where | Protects against |
 |---|---|---|
-| TLS on every public endpoint (`openhimcore.*`, `opencr.*`, `shr.*`) | nginx reverse proxy | Eavesdropping between sites and the HIE |
+| TLS on every public endpoint | nginx reverse proxy | Eavesdropping between sites and the HIE |
 | HTTP Basic authentication with one OpenHIM client per system | OpenHIM | Calls from unknown systems |
-| Channel access by client role | OpenHIM channels | A client calling a service it has no role for |
+| Channel access per client | OpenHIM channels | A client calling a service it is not configured for |
 | OpenCR records which client wrote each record (`clientid` tag) | OpenCR | Loss of provenance for registry records |
 | No demographics stored in the SHR | SHR mediator (`mpiLinkOnly`) | Duplicating identity data outside the registry |
 | The summary is shown only when it contains this site's source key, or matching birth date and family name | ips module | Showing the wrong patient's summary (where the ips module is installed; see Known Issue 26) |
@@ -30,25 +30,24 @@ router still sends full Patients to the SHR, so demographics cross the `/SHR/fhi
 
 These are not addressed by the exchanges themselves and need fixing in deployment or policy:
 
-1. **Site credentials grant more than the site needs.** Every site client holds the role `emr`. That role also
-   opens `/consolidated/fhir` and writes to `/SHR/fhir`, so any site's credentials can post pipeline bundles or
-   change clinical data (Known Issue 30). Separate roles for EMRs and the pipeline would close this.
-2. **The EMRs expose their own credentials.** The three instances expose their OpenHIM client credentials without
-   authentication (Known Issue 32). mpi-client also writes that password to its log at INFO level (Known Issue 33).
-   The OpenHIM client passwords should be rotated once the exposure is fixed.
-3. **The summary can belong to someone else.** Where the EMR fetches the summary through xds-sender, it looks the
+1. **The summary can belong to someone else.** Where the EMR fetches the summary through xds-sender, it looks the
    patient up by iSantePlus ID, which repeats across sites (Known Issue 26). The SHR can also link a record to the wrong golden record through
    such an identifier (Known Issue 29).
-4. **No user-level audit.** OpenHIM logs which system called; nothing records which person at the site looked a
+2. **No user-level audit.** OpenHIM logs which system called; nothing records which person at the site looked a
    patient up. Audit of user access stays with each EMR.
-5. **Basic authentication.** Passwords travel with every call (inside TLS) and are stored in global properties.
+3. **Basic authentication.** Passwords travel with every call (inside TLS) and are stored in global properties.
    mpi-client also supports OAuth client credentials (`mpi-client.security.authType=oauth`), which SEDISH does not
    use.
-6. **The site-to-Consolidé sync is outside this guide.** It moves the same data as JSON over HTTPS with its own
+4. **The site-to-Consolidé sync is outside this guide.** It moves the same data as JSON over HTTPS with its own
    authentication, which this guide does not specify (Known Issue 25).
 
 ### Requirements for new participants {#requirements}
 
-A system joining SEDISH SHALL use its own OpenHIM client and SHALL NOT share credentials with another system. It
-SHALL call OpenHIM only over TLS. It SHOULD NOT expose its OpenHIM credentials through any unauthenticated
-interface.
+Every system taking part in SEDISH:
+
+* SHALL use its own OpenHIM client, and SHALL NOT share credentials with another system;
+* SHALL be granted only the OpenHIM channels and methods it uses;
+* SHALL call OpenHIM only over TLS;
+* SHALL NOT expose its OpenHIM credentials through any interface, authenticated or not, and SHALL NOT write them
+  to a log;
+* SHOULD have its credentials changed whenever they may have been exposed.

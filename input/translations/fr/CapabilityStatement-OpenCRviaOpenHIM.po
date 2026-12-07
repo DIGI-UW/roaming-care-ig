@@ -21,8 +21,8 @@ msgstr "Digital Initiatives Group, University of Washington (DIGI)"
 
 # CapabilityStatement.description
 #: CapabilityStatement.description
-msgid "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `^/CR/fhir.*$` (GET, POST, PUT; roles emr, shr, test). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update."
-msgstr "La partie de l'API FHIR d'OpenCR que SEDISH utilise, accessible par le canal OpenHIM `^/CR/fhir.*$` (GET, POST, PUT ; rôles emr, shr, test). OpenCR compare chaque Patient qui y est écrit à ses règles de décision et le lie à un dossier maître (golden record). Il ne prend pas en charge la mise à jour conditionnelle."
+msgid "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `/CR/fhir` (GET, POST, PUT). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update."
+msgstr "La partie de l'API FHIR d'OpenCR que SEDISH utilise, accessible par le canal OpenHIM `/CR/fhir` (GET, POST, PUT). OpenCR compare chaque Patient qui y est écrit à ses règles de décision et le lie à un dossier maître (golden record). Il ne prend pas en charge la mise à jour conditionnelle."
 
 # Coding.display
 #: Coding.display

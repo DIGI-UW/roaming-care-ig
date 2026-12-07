@@ -59,7 +59,7 @@ l'agent et l'ECID sont écrits localement.
 3. Le routeur constate que `isanteplus-00001` a écrit le dossier OpenCR ; il n'ajoute donc que ce que le DME n'a pas
    envoyé : identifiants, extensions (par exemple un lieu de naissance que seul Consolidé détient), téléphones,
    contacts, et une adresse si le dossier n'en a pas. Lorsqu'il ajoute quelque chose, les étiquettes du pipeline
-   (site MSPP, source) et l'identifiant du client `consolidated` sont ajoutés avec. Lorsque rien ne manque, il n'écrit
+   (site MSPP, source) et l'identifiant du client du pipeline sont ajoutés avec. Lorsque rien ne manque, il n'écrit
    rien dans OpenCR. Il envoie ensuite le bundle au SHR par POST.
 4. Le SHR [conserve](Bundle-shr-store-transaction-site-a.html) un Patient stub lié au dossier maître ainsi que les
    ressources cliniques sans modification.
@@ -72,8 +72,7 @@ créé sous le même id et la même clé source, de sorte qu'un PUT ultérieur d
 Sur la page du patient, **Continuité des Soins → Importer** récupère le résumé consolidé via `/SHR/ips`. La requête
 dépend du module qu'utilise le DME (voir [Problèmes connus](known-issues.html#summary-retrieval)) :
 
-* **module ips (`openmrs-module-ips`)** : `GET /SHR/ips/Patient/source-key/00002-5678` en tant que client OpenHIM
-  `ips`. Le résumé n'est affiché que s'il contient un Patient portant la clé source de ce site ou, à défaut, ayant
+* **module ips (`openmrs-module-ips`)** : `GET /SHR/ips/Patient/source-key/00002-5678` en tant que son propre client OpenHIM. Le résumé n'est affiché que s'il contient un Patient portant la clé source de ce site ou, à défaut, ayant
   la même date de naissance et le même nom de famille.
 * **xds-sender** : recherche le patient par iSantePlus ID. Les iSantePlus ID sont attribués par
   site, de sorte qu'une même valeur peut appartenir à des personnes différentes dans des sites différents.

@@ -34,7 +34,7 @@ save or through path B.
 2. **Consolidé to FHIR.** On each cycle the pipeline:
    * copies the changed rows into its own database;
    * rebuilds its FHIR models;
-   * POSTs `Bundle.type = transaction` to OpenHIM `/consolidated/fhir` as the OpenHIM client `consolidated`: pages of
+   * POSTs `Bundle.type = transaction` to OpenHIM `/consolidated/fhir` as the pipeline's OpenHIM client: pages of
      up to 100 changed Patients, then one Bundle per patient with changed clinical data, then all Locations.
 3. **Router.** For each Patient, the router reads `GET /CR/fhir/Patient/{id}`. If another client (an EMR) wrote that
    record, the router only adds what is missing. Otherwise it PUTs the whole Patient. If the Bundle has clinical
@@ -56,7 +56,7 @@ references point to the golden record. See [Transactions](api.html#consolidated-
 
 | | Path A (EMR) | Path B (pipeline) |
 |---|---|---|
-| OpenHIM client | `isanteplus-<MSPP code>` | `consolidated` |
+| OpenHIM client | `isanteplus-<MSPP code>` | the pipeline's client |
 | `Patient.id` | OpenMRS person uuid | the same uuid, kept by Consolidé |
 | Source key | `<registration.msppCode>-<patient_id>` | `<mspp_code>-<patient_id>` |
 | MSPP site tag | none | `meta.tag` `http://sedish-haiti.org/fhir/mspp-site` |

@@ -198,7 +198,7 @@ Usage: #inline
 * meta.tag[0] = $clientid#isanteplus-00001
 * meta.tag[1] = $mspp-site#00001 "Site A"
 * meta.tag[2] = $source-tag#consolidated-pipeline
-* meta.tag[3] = $clientid#consolidated
+* meta.tag[3] = $clientid#pipeline-client
 * identifier[0].system = $source-key
 * identifier[0].value = "00001-1234"
 * identifier[1].system = $biometric-national
@@ -217,7 +217,7 @@ Usage: #inline
 Instance: opencr-golden-search
 InstanceOf: Bundle
 Title: "OpenCR: golden record with its site records"
-Description: "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Site A record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the `consolidated` client id; the EMR registry search shows the site from that tag. The next EMR save at Site A replaces `meta.tag` and drops them again. The Site B record was never enriched and has no site tag."
+Description: "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Site A record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the pipeline's client id; the EMR registry search shows the site from that tag. The next EMR save at Site A replaces `meta.tag` and drops them again. The Site B record was never enriched and has no site tag."
 Usage: #example
 * type = #searchset
 * total = 1
