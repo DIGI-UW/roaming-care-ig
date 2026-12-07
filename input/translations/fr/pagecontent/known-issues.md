@@ -41,19 +41,18 @@ version ultérieure du composant concerné, et ce guide sera mis à jour à ce m
 | 22 | Les id de Condition et de MedicationRequest sont dérivés de leur contenu | Pipeline consolidé | Modifier la date d'un diagnostic crée une nouvelle Condition. Deux prescriptions d'un même médicament dans une même rencontre n'en font plus qu'une. |
 | 23 | Les Patient sont envoyés au SHR avec toutes leurs données démographiques, que le SHR supprime ensuite | Routeur FHIR | Des données démographiques traversent le canal `/SHR/fhir` alors que le SHR ne les conserve pas. |
 | 24 | Le pipeline envoie chaque site que contient la base Consolidé, et pas seulement les sites participants | Pipeline consolidé | Des dossiers de sites de test ou de démonstration peuvent atteindre OpenCR et le SHR, où OpenCR peut les apparier à de vrais patients. |
-| 25 | La synchronisation site-Consolidé sort du cadre de ce guide | Synchronisation des sites | Son calendrier, sa gestion des échecs et son authentification ne sont pas spécifiés ici. |
 
 ### Récupération du résumé du patient {#summary-retrieval}
 
 | # | Limite | Composant | Effet |
 |---|---|---|---|
-| 26 | Lorsqu'un DME récupère le résumé du patient via xds-sender plutôt que par le module ips, il recherche le patient par iSantePlus ID | DME iSantePlus | Les iSantePlus ID se répètent d'un site à l'autre, donc le résumé du patient peut appartenir à quelqu'un d'autre. |
-| 27 | `GET /SHR/ips/Patient/cruid/{id}` renvoie 200 avec un Bundle vide quand rien n'est trouvé ; les autres routes renvoient 404 | Shared Health Record | Les appelants DOIVENT vérifier si le Bundle est vide. |
-| 28 | Le résumé du patient ne trouve des données cliniques que si l'id du dossier source dans OpenCR est égal à l'id du Patient que les données cliniques référencent | Shared Health Record | Les deux flux DOIVENT utiliser l'uuid de la personne dans OpenMRS comme `Patient.id`. |
-| 29 | Le SHR lie un Patient au dossier maître trouvé par le premier de ses identifiants qui correspond, dans l'ordre d'envoi, et le pipeline envoie les identifiants de site avant la clé source | Shared Health Record, pipeline consolidé | Un iSantePlus ID partagé par des personnes différentes dans deux sites peut lier le dossier au mauvais dossier maître, et le résumé du patient fusionne alors deux personnes. |
+| 25 | Lorsqu'un DME récupère le résumé du patient via xds-sender plutôt que par le module ips, il recherche le patient par iSantePlus ID | DME iSantePlus | Les iSantePlus ID se répètent d'un site à l'autre, donc le résumé du patient peut appartenir à quelqu'un d'autre. |
+| 26 | `GET /SHR/ips/Patient/cruid/{id}` renvoie 200 avec un Bundle vide quand rien n'est trouvé ; les autres routes renvoient 404 | Shared Health Record | Les appelants DOIVENT vérifier si le Bundle est vide. |
+| 27 | Le résumé du patient ne trouve des données cliniques que si l'id du dossier source dans OpenCR est égal à l'id du Patient que les données cliniques référencent | Shared Health Record | Les deux flux DOIVENT utiliser l'uuid de la personne dans OpenMRS comme `Patient.id`. |
+| 28 | Le SHR lie un Patient au dossier maître trouvé par le premier de ses identifiants qui correspond, dans l'ordre d'envoi, et le pipeline envoie les identifiants de site avant la clé source | Shared Health Record, pipeline consolidé | Un iSantePlus ID partagé par des personnes différentes dans deux sites peut lier le dossier au mauvais dossier maître, et le résumé du patient fusionne alors deux personnes. |
 
 ### OpenHIM {#openhim-and-security}
 
 | # | Limite | Composant | Effet |
 |---|---|---|---|
-| 30 | Un DME dont le client `isanteplus-<code MSPP>` manque dans OpenHIM est refusé | OpenHIM, DME iSantePlus | La voie en temps réel ne fonctionne pas pour ce site, et ses patients n'atteignent OpenCR que par la voie consolidée. Chaque DME DOIT avoir son propre client. |
+| 29 | Un DME dont le client `isanteplus-<code MSPP>` manque dans OpenHIM est refusé | OpenHIM, DME iSantePlus | La voie en temps réel ne fonctionne pas pour ce site, et ses patients n'atteignent OpenCR que par la voie consolidée. Chaque DME DOIT avoir son propre client. |

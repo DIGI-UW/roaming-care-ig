@@ -22,21 +22,14 @@ les définir comme indiqué pour que ses systèmes interopèrent. Les détails d
 | `fhir_patient_identifier_system` (table de la base de données) | une ligne par type d'identifiant | Seuls les types d'identifiant ayant une ligne sont envoyés |
 | `ips.url`, `ips.username`, `ips.password` | `https://openhimcore.<domain>/SHR/ips`, l'identifiant client du module, … | Récupération du résumé du patient par le module ips |
 
-`mpi-client.endpoint.match.addr` n'est pas utilisé.
+### HIE {#hie-host}
 
-### Hôte HIE {#hie-host}
-
-| Paramètre | Valeur par défaut | Doit concorder avec |
-|---|---|---|
-| `NATIONAL_ID_SYSTEM` | `http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code` | `config.json` d'OpenCR, `fpnidSystem` du SHR |
-| `SOURCE_KEY_SYSTEM` | `http://sedish-haiti.org/fhir/source-key` | `internalid` d'OpenCR, `mpiSystem` du SHR, `mpi-client.source.keySystem` du DME |
-| `MSPP_SITE_SYSTEM` | `http://sedish-haiti.org/fhir/mspp-site` | |
-| `DRUG_SYSTEM` | `http://isanteplus.org/openmrs/drug` | |
-| `PHONE_ATTRIBUTE_NAME` | `Telephone Number` | `mpi-client.reg.patientTelephoneNumber` du DME |
-| `OPENHIM_USER` | l'identifiant client du pipeline | Client OpenHIM du pipeline et du routeur ; `SELF_CLIENT_ID` du routeur |
-| Version du SHR | une version qui fournit la route du résumé par clé source | La récupération du résumé du patient par le module ips |
-| `mpiLinkOnly` du `config.json` du SHR | `true` | Fait que le SHR ne conserve que des stubs de Patient |
-| `matching.boostMode` d'OpenCR | `replace` | Les seuils de `decisionRules.json` le supposent |
+* Le pipeline, OpenCR et le SHR DOIVENT utiliser les systèmes d'identifiants de la page [Identifiants](identifiers.html).
+* OpenCR DOIT remplacer ses scores de champ, et non les additionner (`matching.boostMode = replace`) : les seuils
+  ci-dessous le supposent.
+* Le SHR DOIT ne conserver que des stubs de Patient, et DOIT fournir la route du résumé par clé source qu'appelle le
+  module ips.
+* Le mappage du téléphone du pipeline DOIT utiliser le même attribut de personne que les DME (`Telephone Number`).
 
 ### Règles de décision d'OpenCR {#opencr-decision-rules}
 

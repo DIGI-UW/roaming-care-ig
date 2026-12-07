@@ -5,11 +5,8 @@ build, maintain and connect the systems that take part.
 
 ### Purpose {#purpose}
 
-Roaming care lets a patient registered at one iSantePlus site be recognised, and their history seen, at another
-site. SEDISH provides it through an OpenHIM interoperability layer, an OpenCR client registry and a Shared Health
-Record (SHR).
-
-This guide defines:
+SEDISH provides roaming care through an OpenHIM interoperability layer, an OpenCR client registry and a Shared
+Health Record (SHR). This guide defines:
 
 * the Patient resources the EMRs and the consolidated pipeline send to the registry;
 * the clinical resources the consolidated pipeline sends to the SHR;
@@ -55,17 +52,6 @@ OpenCR's golden record and every linked site record.
 | Clinical records sent by the pipeline: Encounter, visit, Observation, Condition, AllergyIntolerance, MedicationRequest, MedicationStatement, Immunization, Location | Clinical document exchange over IHE XDS.b |
 | The OpenHIM channels, clients and authentication these use | Laboratory exchange (HL7 v2, XDS.b) |
 | The consolidated summary served at `/SHR/ips` | The national biometric deduplication service; only its output, the fpnid identifier, is in scope |
-
-### How to read this guide {#reading}
-
-* [Background](background.html) gives the prerequisites, the conformance language and the meaning of must support.
-* [Architecture](architecture.html) introduces the actors and the three paths.
-* [Workflows](workflows.html) follows one patient through registration, a visit to a second site, and the summary.
-* [Transactions](api.html) specifies each interaction.
-* [Identifiers](identifiers.html) lists the identifier systems, tags and codes.
-* [Deployment Configuration](configuration.html) lists the settings that determine what is exchanged.
-* [Security and Privacy](security.html) describes the protections and the residual risks.
-* [Artifacts](artifacts.html) lists the profiles, terminology, CapabilityStatements and examples.
 
 ### Status {#status}
 

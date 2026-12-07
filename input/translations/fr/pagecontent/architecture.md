@@ -20,9 +20,8 @@
    `PUT /CR/fhir/Patient/{OpenMRS uuid}`, authentifié en tant que `isanteplus-<code MSPP>`.
 3. OpenCR conserve le dossier source et l'étiquette avec l'identifiant du client émetteur. Il exécute ses règles de
    décision et relie le dossier à un dossier maître, existant ou nouveau.
-4. Le DME lit l'identifiant SEDISH (CRUID) dans la réponse : d'abord l'étiquette CRUID, puis un lien `refer`. Si
-   aucun des deux n'est présent, il vérifie que l'ECID conservé est toujours lié à ce dossier, et seulement ensuite
-   interroge OpenCR par clé source. Il conserve l'identifiant SEDISH comme identifiant ECID du patient.
+4. Le DME lit l'identifiant SEDISH (CRUID) dans la réponse (voir [Transactions](api.html#a1-emr-patient-feed)) et
+   le conserve comme identifiant ECID du patient.
 
 Un PUT en échec n'est pas relancé (voir [Problèmes connus](known-issues.html#identity)). Le dossier parvient à
 OpenCR lors de l'enregistrement suivant ou par la voie B.

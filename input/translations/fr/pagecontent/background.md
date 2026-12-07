@@ -70,7 +70,6 @@ s'y conformer :
 * [IHE PMIR](https://profiles.ihe.net/ITI/PMIR/) : identité maîtresse du patient. SEDISH n'envoie pas de bundles PMIR (ITI-93).
 * [International Patient Summary](https://hl7.org/fhir/uv/ips/) : le résumé du SHR reprend ses codes de section,
   mais n'est pas conforme à l'IPS (voir [Problèmes connus](known-issues.html)).
-* [OpenELIS Global FHIR IG](https://digi-uw.github.io/openelis-global2-fhir-ig/) : le guide de DIGI pour l'échange de
-  laboratoire, qui n'entre pas dans le périmètre de ce guide.
+
 
 D'autres guides sont répertoriés dans le [registre des IG FHIR](https://fhir.org/guides/registry).

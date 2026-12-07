@@ -7,19 +7,17 @@ Les exemples de cette page suivent une patiente fictive, Marie Exemple. Elle est
    patiente avec l'adresse haïtienne, puis la rencontre d'enregistrement et ses observations.
 2. Après la validation (commit), mpi-client envoie
    [`PUT /CR/fhir/Patient/93f54453-…`](Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html) en tant que `isanteplus-00001`. La
-   rencontre d'enregistrement déclenche un second export, qui ajoute le lieu de naissance et les contacts. mpi-client
-   ignore un export tant qu'un autre pour le même patient est encore en cours, de sorte que ce second PUT peut être perdu.
+   rencontre d'enregistrement déclenche un second export, qui ajoute le lieu de naissance et les contacts (il peut
+   être perdu : voir [Problèmes connus](known-issues.html#identity)).
 3. Si des empreintes digitales ont été capturées, le module d'enregistrement les envoie au service national de
    dédoublonnage. Le service peut renvoyer un fpnid, qui est conservé comme Biometrics National Reference Code. Sa
    conservation enregistre de nouveau la patiente, ce qui envoie un autre PUT.
 4. OpenCR crée un dossier maître (golden record), faute de correspondance à ce stade, et y relie le dossier source.
    Le DME conserve l'identifiant SEDISH (CRUID) comme ECID.
-5. La page **Registre national (SEDISH)** (`isanteplus/registrationResult.page`, accessible depuis le tableau de bord
-   du patient) affiche l'identifiant SEDISH et les dossiers de la patiente dans chaque site. Avec un seul site, elle
+5. La page **Registre national (SEDISH)**, ouverte depuis le tableau de bord du patient, affiche l'identifiant SEDISH et les dossiers de la patiente dans chaque site. Avec un seul site, elle
    affiche un seul dossier.
 
-Le DME exporte dans un thread après la validation. Une page qui résout l'identifiant SEDISH immédiatement après
-l'enregistrement peut donc s'exécuter avant qu'OpenCR ait répondu.
+
 
 ### 2. La patiente arrive au site B {#2-the-patient-arrives-at-site-b}
 

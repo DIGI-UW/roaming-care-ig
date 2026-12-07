@@ -20,9 +20,8 @@
    `isanteplus-<MSPP code>`.
 3. OpenCR stores the source record and tags it with the writing client's id. It runs its decision rules and links
    the record to an existing or a new golden record.
-4. The EMR reads the golden id from the reply: the CRUID tag first, then a `refer` link. If neither is present, it
-   checks that the stored ECID still links to this record, and only then searches OpenCR by source key. It stores
-   the golden id as the patient's ECID identifier.
+4. The EMR reads the golden id from the reply (see [Transactions](api.html#a1-emr-patient-feed)) and stores it as
+   the patient's ECID identifier.
 
 A failed PUT is not retried (see [Known Issues](known-issues.html#identity)). The record reaches OpenCR at the next
 save or through path B.

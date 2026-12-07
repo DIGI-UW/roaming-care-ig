@@ -1,12 +1,8 @@
 ### Systèmes d'identifiants du patient {#patient-identifier-systems}
 
 Les URI `http://isanteplus.org/openmrs/fhir2/...` ci-dessous sont les systèmes que les DME, le pipeline, OpenCR et le SHR
-envoient et sur lesquels ils font la correspondance. Ce ne sont pas des URL résolubles. La modification de l'un d'eux DOIT être faite en même temps dans tous les éléments suivants :
+envoient et sur lesquels ils font la correspondance. Ce ne sont pas des URL résolubles. La modification de l'un d'eux DOIT être faite en même temps dans chaque DME, le pipeline, OpenCR et le SHR.
 
-* le pipeline (`SQLMESH__VARIABLES__*` / `NATIONAL_ID_SYSTEM`, `SOURCE_KEY_SYSTEM`) ;
-* `config.json` et `decisionRules.json` d'OpenCR ;
-* `config.json` du SHR (`mpiSystem`, `fpnidSystem`, `isantePlusSystem`) ;
-* chaque DME (la table `fhir_patient_identifier_system` et `mpi-client.source.keySystem`).
 
 | Identifiant | Système | Unique dans SEDISH ? | Remarques |
 |---|---|---|---|
@@ -16,7 +12,7 @@ envoient et sur lesquels ils font la correspondance. Ce ne sont pas des URL rés
 | [Code National](NamingSystem-CodeNationalNamingSystem.html) | `http://isanteplus.org/openmrs/fhir2/5-code-national` | Non | Généré localement à chaque enregistrement. |
 | [Code ST](NamingSystem-CodeSTNamingSystem.html) | `http://isanteplus.org/openmrs/fhir2/6-code-st` | Non | |
 | [Code PC](NamingSystem-CodePCNamingSystem.html) | `http://isanteplus.org/openmrs/fhir2/9-code-pc` | Non | Envoyé par un DME seulement si sa ligne de système a été ajoutée à la main. |
-| Identifiant SEDISH (CRUID) du dossier maître (golden record) | aucun : c'est l'id de ressource du Patient maître dans OpenCR | Oui, par personne | Conservé sur chaque DME sous le type d'identifiant ECID (uuid `f54ed6b9-f5b9-4fd5-a588-8f7561a78401`), qui n'est jamais envoyé. |
+| Identifiant SEDISH (CRUID) du dossier maître (golden record) | aucun : c'est l'id de ressource du Patient maître dans OpenCR | Oui, par personne | Conservé sur chaque DME comme identifiant ECID, qui n'est jamais envoyé. |
 
 Sur le DME, un type d'identifiant OpenMRS n'est envoyé que s'il a une ligne dans `fhir_patient_identifier_system`.
 mpi-client écarte les identifiants sans système. La version iSantePlus de fhir2 fournit les lignes pour iSantePlus ID, Code

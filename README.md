@@ -13,7 +13,6 @@ It covers two complementary paths:
 It also covers the cross-site summary a site fetches from `/SHR/ips`.
 
 * **Published guide (CI build):** https://digi-uw.github.io/roaming-care-ig/
-* **Deployment configuration:** [charess-org/sedish PR #10](https://github.com/charess-org/sedish/pull/10), `CONFIGURATION.md`
 
 The profiles describe what the systems actually send and accept, read from their code:
 
@@ -24,7 +23,7 @@ The profiles describe what the systems actually send and accept, read from their
 * charess-org/iSantePlus (mpi-client, fhir2, the registry search, the ips module)
 
 When one of them changes what it sends, update the profiles in the same release. Gaps between the systems and
-FHIR, and between the systems and their documentation, are listed in
+FHIR are listed in
 [`input/pagecontent/known-issues.md`](input/pagecontent/known-issues.md).
 
 ## Repository layout

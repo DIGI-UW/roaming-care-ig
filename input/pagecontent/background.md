@@ -67,7 +67,5 @@ This guide depends only on FHIR R4 and the HL7 extensions pack. It is close to, 
 * [IHE PMIR](https://profiles.ihe.net/ITI/PMIR/): patient master identity. SEDISH does not send PMIR (ITI-93) bundles.
 * [International Patient Summary](https://hl7.org/fhir/uv/ips/): the SHR's summary borrows its section codes but
   is not IPS-conformant (see [Known Issues](known-issues.html)).
-* [OpenELIS Global FHIR IG](https://digi-uw.github.io/openelis-global2-fhir-ig/): DIGI's guide for lab exchange,
-  which is out of scope here.
 
 More guides are listed in the [FHIR IG registry](https://fhir.org/guides/registry).

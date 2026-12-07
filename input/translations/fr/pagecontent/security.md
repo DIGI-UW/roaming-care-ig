@@ -23,23 +23,23 @@ routeur envoie pourtant des Patient complets au SHR, si bien que des données d�
 | Authentification HTTP Basic avec un client OpenHIM par système | OpenHIM | Les appels de systèmes inconnus |
 | Accès aux canaux par client | Canaux OpenHIM | Un client qui appelle un service pour lequel il n'est pas configuré |
 | OpenCR enregistre quel client a écrit chaque dossier (étiquette `clientid`) | OpenCR | La perte de la provenance des dossiers du registre |
-| Aucune donnée démographique conservée dans le SHR | Médiateur SHR (`mpiLinkOnly`) | La duplication des données d'identité hors du registre |
-| Le résumé du patient n'est affiché que s'il contient la clé source de ce site, ou une date de naissance et un nom de famille concordants | Module ips | L'affichage du résumé d'un autre patient (là où le module ips est installé ; voir le problème connu 26) |
+| Aucune donnée démographique conservée dans le SHR | Médiateur SHR | La duplication des données d'identité hors du registre |
+| Le résumé du patient n'est affiché que s'il contient la clé source de ce site, ou une date de naissance et un nom de famille concordants | Module ips | L'affichage du résumé d'un autre patient (là où le module ips est installé ; voir le problème connu 25) |
 
 ### Risques résiduels {#risks}
 
 Les échanges eux-mêmes ne traitent pas ces risques, qui doivent être corrigés dans le déploiement ou dans les politiques :
 
 1. **Le résumé du patient peut appartenir à quelqu'un d'autre.** Lorsque le DME récupère le résumé du patient via xds-sender, celui-ci recherche le
-   patient par iSantePlus ID, qui se répète d'un site à l'autre (problème connu 26). Le SHR peut aussi lier un dossier au mauvais dossier maître (golden record) par
-   un tel identifiant (problème connu 29).
+   patient par iSantePlus ID, qui se répète d'un site à l'autre (problème connu 25). Le SHR peut aussi lier un dossier au mauvais dossier maître (golden record) par
+   un tel identifiant (problème connu 28).
 2. **Aucun audit au niveau de l'utilisateur.** OpenHIM journalise quel système a appelé ; rien n'enregistre quelle personne du site a recherché un
    patient. L'audit des accès des utilisateurs reste à la charge de chaque DME.
 3. **Authentification Basic.** Les mots de passe accompagnent chaque appel (à l'intérieur de TLS) et sont stockés dans les propriétés globales.
    mpi-client prend aussi en charge les identifiants client OAuth (`mpi-client.security.authType=oauth`), que SEDISH n'utilise
    pas.
 4. **La synchronisation site-Consolidé sort du cadre de ce guide.** Elle transporte les mêmes données en JSON sur HTTPS avec sa propre
-   authentification, que ce guide ne spécifie pas (problème connu 25).
+   authentification, que ce guide ne spécifie pas.
 
 ### Exigences pour les nouveaux participants {#requirements}
 
