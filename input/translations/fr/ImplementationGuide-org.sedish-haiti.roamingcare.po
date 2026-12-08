@@ -31,8 +31,8 @@ msgstr "Haïti"
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
-msgid "Adult follow-up encounter at Site A"
-msgstr "Rencontre de suivi adulte à Site A"
+msgid "Adult first-visit encounter at Site A"
+msgstr "Rencontre de première visite adulte à Site A"
 
 # ImplementationGuide.definition.resource.name
 #: ImplementationGuide.definition.resource.name
@@ -597,3 +597,43 @@ msgstr "Journal des modifications"
 #: ImplementationGuide.definition.page.title
 msgid "About the Translation"
 msgstr "À propos de la traduction"
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "Marie Exemple's visit at Site A, which groups the encounters there. It is sent as an Encounter tagged `visit`."
+msgstr "La visite de Marie Exemple à Site A, qui regroupe les rencontres sur place. Elle est envoyée comme une Encounter étiquetée `visit`."
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "The adult first-visit form filled in during that visit. It is sent as an Encounter tagged `encounter`, part of the visit."
+msgstr "Le formulaire de première visite adulte rempli pendant cette visite. Il est envoyé comme une Encounter étiquetée `encounter`, rattachée à la visite."
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "A weight of 61.5 kg recorded on that form, coded by an OpenMRS concept uuid with no system."
+msgstr "Un poids de 61,5 kg enregistré sur ce formulaire, codé par un uuid de concept OpenMRS sans système."
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "A confirmed tuberculosis diagnosis, coded by an OpenMRS concept uuid with no system. Its id is derived from its content."
+msgstr "Un diagnostic de tuberculose confirmé, codé par un uuid de concept OpenMRS sans système. Son id est dérivé de son contenu."
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "An active penicillin allergy with a rash, both coded by OpenMRS concept uuids with no system."
+msgstr "Une allergie active à la pénicilline avec éruption cutanée, toutes deux codées par des uuid de concept OpenMRS sans système."
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "A prescription for iSantePlus drug 78, one tablet a day for 30 days. Its id is derived from its content."
+msgstr "Une prescription du médicament iSantePlus 78, un comprimé par jour pendant 30 jours. Son id est dérivé de son contenu."
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "Acetaminophen recorded on a form, 500 mg three times a day for 5 days, with the dosage as the form's text."
+msgstr "De l'acétaminophène enregistré sur un formulaire, 500 mg trois fois par jour pendant 5 jours, avec la posologie telle que le formulaire la saisit."
+
+# ImplementationGuide.definition.resource.description
+#: ImplementationGuide.definition.resource.description
+msgid "A first BCG dose given during the encounter."
+msgstr "Une première dose de BCG administrée pendant la rencontre."

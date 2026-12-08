@@ -14,6 +14,7 @@ Usage: #example
 Instance: visit-site-a
 InstanceOf: SEDISHVisit
 Title: "Visit at Site A"
+Description: "Marie Exemple's visit at Site A, which groups the encounters there. It is sent as an Encounter tagged `visit`."
 Usage: #example
 * id = "026fd525-f798-4521-8ba1-15bc25699b77"
 * meta.tag[encounterTag] = $encounter-tag#visit "Visit"
@@ -30,7 +31,8 @@ Usage: #example
 
 Instance: encounter-site-a
 InstanceOf: SEDISHEncounter
-Title: "Adult follow-up encounter at Site A"
+Title: "Adult first-visit encounter at Site A"
+Description: "The adult first-visit form filled in during that visit. It is sent as an Encounter tagged `encounter`, part of the visit."
 Usage: #example
 * id = "084c3a13-8572-45ad-8f95-88c409059687"
 * meta.tag[encounterTag] = $encounter-tag#encounter "Encounter"
@@ -52,6 +54,7 @@ Usage: #example
 Instance: observation-weight-site-a
 InstanceOf: SEDISHObservation
 Title: "Weight"
+Description: "A weight of 61.5 kg recorded on that form, coded by an OpenMRS concept uuid with no system."
 Usage: #example
 * id = "13b9c147-fe21-4885-8687-1e153ca7a89f"
 * meta.tag[msppSite] = $mspp-site#00001
@@ -71,6 +74,7 @@ Usage: #example
 Instance: condition-site-a
 InstanceOf: SEDISHCondition
 Title: "Tuberculosis diagnosis"
+Description: "A confirmed tuberculosis diagnosis, coded by an OpenMRS concept uuid with no system. Its id is derived from its content."
 Usage: #example
 * id = "cond-8979cc0077452047892132bcee656af0"
 * meta.tag[msppSite] = $mspp-site#00001
@@ -88,6 +92,7 @@ Usage: #example
 Instance: allergy-site-a
 InstanceOf: SEDISHAllergyIntolerance
 Title: "Penicillin allergy"
+Description: "An active penicillin allergy with a rash, both coded by OpenMRS concept uuids with no system."
 Usage: #example
 * id = "a990b793-f292-4ded-9c93-f9191b56ebe3"
 * meta.tag[msppSite] = $mspp-site#00001
@@ -107,6 +112,7 @@ Usage: #example
 Instance: medicationrequest-site-a
 InstanceOf: SEDISHMedicationRequest
 Title: "Prescription"
+Description: "A prescription for iSantePlus drug 78, one tablet a day for 30 days. Its id is derived from its content."
 Usage: #example
 * id = "medreq-9738136e722335da2d854336fbff8676"
 * meta.tag[msppSite] = $mspp-site#00001
@@ -125,6 +131,7 @@ Usage: #example
 Instance: medicationstatement-site-a
 InstanceOf: SEDISHMedicationStatement
 Title: "Medication recorded on a form"
+Description: "Acetaminophen recorded on a form, 500 mg three times a day for 5 days, with the dosage as the form's text."
 Usage: #example
 * id = "60eb4f70-7aa3-4580-9482-46aeb29ec822"
 * meta.tag[msppSite] = $mspp-site#00001
@@ -141,6 +148,7 @@ Usage: #example
 Instance: immunization-site-a
 InstanceOf: SEDISHImmunization
 Title: "Vaccination"
+Description: "A first BCG dose given during the encounter."
 Usage: #example
 * id = "a5694210-e2e2-4768-87a6-f353ff275585"
 * meta.tag[msppSite] = $mspp-site#00001
