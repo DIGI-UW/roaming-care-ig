@@ -77,7 +77,8 @@ Content-Type: application/fhir+json
 * The router replies 200 when every downstream call succeeded and 502 otherwise. Its reply Bundle has one entry
   per Patient and, if the SHR was called, one more entry whose `outcome` holds the SHR's reply.
 * The pipeline makes up to three attempts, with backoff, on a 5xx or a network error, and does not retry a 4xx.
-  It marks a row as sent only after a 200 or 201, and does not inspect the per-entry results.
+  It marks a row as sent only after a 200 or 201, and does not inspect the per-entry results. Rows not marked are
+  sent again on the next cycle.
 
 ### B3 and B4. Router downstream {#b3-and-b4-router-downstream}
 

@@ -34,26 +34,25 @@ later version of the component concerned, and this guide will be updated when it
 
 | # | Limitation | Component | Effect |
 |---|---|---|---|
-| 18 | A push that fails at the HTTP level does not mark the cycle as pending | Consolidated pipeline | Nothing is resent until some source row changes; the next run then sends the failed rows too. |
-| 19 | When any downstream call fails, the Patients already written to OpenCR are not undone | FHIR router | The router replies 502. OpenCR and the SHR disagree until the Bundle is sent again. |
-| 20 | Observation, MedicationRequest and Immunization can reference a voided Encounter, and an Encounter a voided visit | Consolidated pipeline | HAPI creates an empty placeholder Encounter instead of failing. |
-| 21 | Locations are sent after the clinical Bundles of each cycle | Consolidated pipeline | On a first load, HAPI creates an empty placeholder Location, which the Location Bundle fills later. |
-| 22 | Condition ids are derived from the site, encounter, diagnosis code and date; MedicationRequest ids from the site, encounter and drug | Consolidated pipeline | Editing a diagnosis code or date creates a new Condition, and the old one stays (Known Issue 25). Two prescriptions of one drug in one encounter become one. |
-| 23 | Patients are sent to the SHR with their full demographics, which the SHR then removes | FHIR router | Demographics cross the `/SHR/fhir` channel although the SHR does not keep them. |
-| 24 | The pipeline sends every site the Consolidé database holds, not only the participating sites | Consolidated pipeline | Records from test or demonstration sites can reach OpenCR and the SHR, where OpenCR can match them to real patients. |
-| 25 | A record voided at the source is never withdrawn. The pipeline keeps it in its FHIR tables, and the retraction step, which compares the SHR against those tables, finds nothing to retract | Consolidated pipeline | Voided observations, encounters, allergies and conditions, and a Condition that a corrected diagnosis replaced, stay in the SHR and in the summary. A voided patient stays active in OpenCR. |
+| 18 | When any downstream call fails, the Patients already written to OpenCR are not undone | FHIR router | The router replies 502. OpenCR and the SHR disagree until the Bundle is sent again. |
+| 19 | Observation, MedicationRequest and Immunization can reference a voided Encounter, and an Encounter a voided visit | Consolidated pipeline | HAPI creates an empty placeholder Encounter instead of failing. |
+| 20 | Locations are sent after the clinical Bundles of each cycle | Consolidated pipeline | On a first load, HAPI creates an empty placeholder Location, which the Location Bundle fills later. |
+| 21 | Condition ids are derived from the site, encounter, diagnosis code and date; MedicationRequest ids from the site, encounter and drug | Consolidated pipeline | Editing a diagnosis code or date creates a new Condition, and the old one stays (Known Issue 24). Two prescriptions of one drug in one encounter become one. |
+| 22 | Patients are sent to the SHR with their full demographics, which the SHR then removes | FHIR router | Demographics cross the `/SHR/fhir` channel although the SHR does not keep them. |
+| 23 | The pipeline sends every site the Consolidé database holds, not only the participating sites | Consolidated pipeline | Records from test or demonstration sites can reach OpenCR and the SHR, where OpenCR can match them to real patients. |
+| 24 | A record voided at the source is never withdrawn. The pipeline keeps it in its FHIR tables, and the retraction step, which compares the SHR against those tables, finds nothing to retract | Consolidated pipeline | Voided observations, encounters, allergies and conditions, and a Condition that a corrected diagnosis replaced, stay in the SHR and in the summary. A voided patient stays active in OpenCR. |
 
 ### Summary retrieval {#summary-retrieval}
 
 | # | Limitation | Component | Effect |
 |---|---|---|---|
-| 26 | Where an EMR fetches the summary through xds-sender rather than the ips module, it looks the patient up by iSantePlus ID | iSantePlus EMR | iSantePlus IDs repeat across sites, so the summary can belong to someone else. |
-| 27 | `GET /SHR/ips/Patient/cruid/{id}` returns 200 with an empty Bundle when nothing is found; the other routes return 404 | Shared Health Record | Callers SHALL check for an empty Bundle. |
-| 28 | The summary finds clinical data only where the OpenCR source record id equals the Patient id the clinical data references | Shared Health Record | Both feeds SHALL use the OpenMRS person uuid as `Patient.id`. |
-| 29 | The SHR links a Patient to the golden record found by the first of its identifiers that matches, in the order sent, and the pipeline sends identifiers in no set order | Shared Health Record, Consolidated pipeline | An iSantePlus ID shared by different people at two sites can link the record to the wrong golden record, and the SHR's `$summary` operation then merges two people. `/SHR/ips` is not affected: it resolves the patient in OpenCR on each call. |
+| 25 | Where an EMR fetches the summary through xds-sender rather than the ips module, it looks the patient up by iSantePlus ID | iSantePlus EMR | iSantePlus IDs repeat across sites, so the summary can belong to someone else. |
+| 26 | `GET /SHR/ips/Patient/cruid/{id}` returns 200 with an empty Bundle when nothing is found; the other routes return 404 | Shared Health Record | Callers SHALL check for an empty Bundle. |
+| 27 | The summary finds clinical data only where the OpenCR source record id equals the Patient id the clinical data references | Shared Health Record | Both feeds SHALL use the OpenMRS person uuid as `Patient.id`. |
+| 28 | The SHR links a Patient to the golden record found by the first of its identifiers that matches, in the order sent, and the pipeline sends identifiers in no set order | Shared Health Record, Consolidated pipeline | An iSantePlus ID shared by different people at two sites can link the record to the wrong golden record, and the SHR's `$summary` operation then merges two people. `/SHR/ips` is not affected: it resolves the patient in OpenCR on each call. |
 
 ### OpenHIM {#openhim-and-security}
 
 | # | Limitation | Component | Effect |
 |---|---|---|---|
-| 30 | An EMR whose `mpi-client.msg.sendingApplication` does not name an OpenHIM client with an allowed role is refused | OpenHIM, iSantePlus EMR | The real-time path does not run for that site, and its patients reach OpenCR only through the consolidated path. Each EMR SHALL have its own `isanteplus-<MSPP code>` client; OpenHIM does not enforce the name. |
+| 29 | An EMR whose `mpi-client.msg.sendingApplication` does not name an OpenHIM client with an allowed role is refused | OpenHIM, iSantePlus EMR | The real-time path does not run for that site, and its patients reach OpenCR only through the consolidated path. Each EMR SHALL have its own `isanteplus-<MSPP code>` client; OpenHIM does not enforce the name. |

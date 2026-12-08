@@ -80,7 +80,8 @@ Content-Type: application/fhir+json
 * Le routeur répond 200 lorsque tous les appels en aval ont réussi, et 502 sinon. Son Bundle de réponse contient une
   entrée par Patient et, si le SHR a été appelé, une entrée supplémentaire dont `outcome` contient la réponse du SHR.
 * Le pipeline effectue jusqu'à trois tentatives, avec un délai croissant entre elles (backoff), en cas d'erreur 5xx ou d'erreur réseau, et ne réessaie pas un 4xx.
-  Il ne marque une ligne comme envoyée qu'après un 200 ou un 201, et n'examine pas les résultats de chaque entrée.
+  Il ne marque une ligne comme envoyée qu'après un 200 ou un 201, et n'examine pas les résultats de chaque entrée. Les
+  lignes non marquées sont renvoyées au cycle suivant.
 
 ### B3 et B4. Du routeur vers l'aval {#b3-and-b4-router-downstream}
 
