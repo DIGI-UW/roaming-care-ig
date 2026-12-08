@@ -42,8 +42,9 @@ save or through path B.
    record. It reduces the Patient to a [stub](StructureDefinition-shr-patient-stub.html), adds a stub for the
    golden record and stores the Bundle in HAPI. Clinical resources keep their site-local `Patient/{id}` subject.
 
-Optionally, reconciliation marks as `entered-in-error`, on a configurable interval, any SHR clinical resource the
-pipeline no longer produces.
+A record voided at the source is sent marked `entered-in-error`, or, for a Patient, with `active: false`. Optionally,
+reconciliation marks as `entered-in-error`, on a configurable interval, any SHR clinical resource the pipeline no longer
+produces.
 
 ### Path C: summary at another site {#path-c-summary-at-another-site}
 
