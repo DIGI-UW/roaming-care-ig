@@ -7,8 +7,8 @@ The examples on this page follow one fictional patient, Marie Exemple. She is re
    patient with the Haitian address, then the registration encounter and its observations.
 2. After commit, mpi-client sends
    [`PUT /CR/fhir/Patient/93f54453-…`](Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html) as `isanteplus-00001`. The
-   registration encounter triggers a second export, which adds the birthplace and contacts (it can be lost: see
-   [Known Issues](known-issues.html#identity)).
+   export reads the birthplace and contacts from the database when it runs, so they are sent only if the
+   registration observations are saved by then; otherwise they go with the next save.
 3. If fingerprints were captured, the registration module sends them to the national deduplication service. The
    service may return an fpnid, which is stored as the Biometrics National Reference Code. Storing it saves the
    patient again, which sends another PUT.
@@ -24,8 +24,8 @@ The examples on this page follow one fictional patient, Marie Exemple. She is re
    * otherwise `GET /CR/fhir/Patient?_format=json&name:contains={word}`, repeated for each word.
 3. Golden records are hidden. Each site record is listed with these details:
    * iSantePlus ID, Code National, Code ST, Code PC, biometric national code and source key;
-   * the site, taken from the record's `mspp-site` tag. Only the pipeline adds that tag, and the EMR's next PUT
-     removes it again (see [Known Issues](known-issues.html#identity)), so the site is often blank.
+   * the site, taken from the record's `mspp-site` tag. Only the pipeline adds that tag, and OpenCR drops it at
+     the EMR's next PUT (see [Known Issues](known-issues.html#identity)), so the site is often blank.
 4. **Créer le dossier local** sends `GET /CR/fhir/Patient/{id}`. It then fetches the record's golden record and
    siblings with `GET /CR/fhir/Patient?_id={golden}&_include=Patient:link`
    ([example reply](Bundle-opencr-golden-search.html)). It looks for a local match in this order:

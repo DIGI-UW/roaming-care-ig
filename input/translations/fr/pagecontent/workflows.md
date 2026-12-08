@@ -6,9 +6,9 @@ Les exemples de cette page suivent une patiente fictive, Marie Exemple. Elle est
 1. L'agent enregistre la patiente sur la page d'enregistrement d'iSantePlus. Le module d'enregistrement crée la
    patiente avec l'adresse haïtienne, puis la rencontre d'enregistrement et ses observations.
 2. Après la validation (commit), mpi-client envoie
-   [`PUT /CR/fhir/Patient/93f54453-…`](Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html) en tant que `isanteplus-00001`. La
-   rencontre d'enregistrement déclenche un second export, qui ajoute le lieu de naissance et les contacts (il peut
-   être perdu : voir [Problèmes connus](known-issues.html#identity)).
+   [`PUT /CR/fhir/Patient/93f54453-…`](Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html) en tant que `isanteplus-00001`. L'export
+   lit le lieu de naissance et les contacts dans la base au moment où il s'exécute : ils ne sont envoyés que si les
+   observations d'enregistrement sont déjà enregistrées, sinon ils partent au prochain enregistrement.
 3. Si des empreintes digitales ont été capturées, le module d'enregistrement les envoie au service national de
    dédoublonnage. Le service peut renvoyer un fpnid, qui est conservé comme Biometrics National Reference Code. Sa
    conservation enregistre de nouveau la patiente, ce qui envoie un autre PUT.
@@ -28,8 +28,8 @@ Les exemples de cette page suivent une patiente fictive, Marie Exemple. Elle est
    * sinon `GET /CR/fhir/Patient?_format=json&name:contains={word}`, répété pour chaque mot.
 3. Les dossiers maîtres sont masqués. Chaque dossier de site est listé avec les informations suivantes :
    * iSantePlus ID, Code National, Code ST, Code PC, code national biométrique et clé source ;
-   * le site, tiré de l'étiquette `mspp-site` du dossier. Seul le pipeline ajoute cette étiquette, et le PUT suivant du
-     DME la supprime (voir [Problèmes connus](known-issues.html#identity)), si bien que le site est souvent vide.
+   * le site, tiré de l'étiquette `mspp-site` du dossier. Seul le pipeline ajoute cette étiquette, et OpenCR la supprime
+     au PUT suivant du DME (voir [Problèmes connus](known-issues.html#identity)), si bien que le site est souvent vide.
 4. **Créer le dossier local** envoie `GET /CR/fhir/Patient/{id}`. Il récupère ensuite le dossier maître du dossier et
    ses dossiers frères avec `GET /CR/fhir/Patient?_id={golden}&_include=Patient:link`
    ([exemple de réponse](Bundle-opencr-golden-search.html)). Il cherche une correspondance locale dans cet ordre :
