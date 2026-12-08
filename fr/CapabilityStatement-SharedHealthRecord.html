@@ -1,0 +1,408 @@
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="fr" xmlns="http://www.w3.org/1999/xhtml" lang="fr" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Shared Health Record - SEDISH Roaming Care Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Colours: the values fhir.base.template applied through cqf.css, which fhir2.base.template does not ship -->
+<style>
+  :root {
+    --navbar-bg-color: #105EAB;
+    --footer-bg-color: #505050;
+    --footer-container-bg-color: #105EAB;
+    --btn-hover-color: #014384;
+    --stripe-bg-color: #999999;
+    --btn-active-color: #014384;
+    --btn-text-color: #e6e6e6;
+    --stu-note-background-color: #fff2ff;
+    --stu-note-border-left-color: #ffa0ff;
+  }
+
+  /* Language switch in the header band (see fragment-header.html). Positioned out of the flow so the title stays
+     centred and the navbar keeps its single row. */
+  #segment-header > .container { position: relative; }
+  .lang-switch {
+    position: absolute;
+    top: 18px;
+    right: 0;
+    display: inline-flex;
+    border: 1px solid var(--navbar-bg-color);
+    border-radius: 999px;
+    overflow: hidden;
+    background: #ffffff;
+    font: 600 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.04em;
+  }
+  [dir="rtl"] .lang-switch { right: auto; left: 0; }
+  .lang-switch a,
+  .lang-switch span {
+    display: inline-block;
+    min-width: 2.75em;
+    padding: 6px 10px;
+    text-align: center;
+    text-decoration: none;
+  }
+  .lang-switch span[aria-current] {
+    background: var(--navbar-bg-color);
+    color: #ffffff;
+  }
+  .lang-switch a { color: var(--navbar-bg-color); }
+  .lang-switch a:hover,
+  .lang-switch a:focus-visible {
+    background: #e8f0f9;
+    outline: none;
+  }
+  .lang-switch a:focus-visible { box-shadow: inset 0 0 0 2px var(--navbar-bg-color); }
+  /* Narrow screens: the HL7 page is wider than the viewport, so a right-aligned switch would be off screen.
+     Show it at the start of the title band instead. */
+  @media (max-width: 767px) {
+    .lang-switch { position: static; margin: 8px 0 4px 8px; }
+  }
+
+  /* Phone layout. The template fixes the title band at 50px, floats the page TOC at 30% width and lets wide tables
+     widen the whole page. */
+  @media (max-width: 767px) {
+    #segment-header, #segment-header > .container, #ig-status { height: auto; }
+    #ig-status { padding-bottom: 8px; }
+    div.markdown-toc { float: none; width: auto; margin: 0 0 16px; }
+    #segment-content table { display: block; max-width: 100%; overflow-x: auto; }
+    #segment-content table.colsd,
+    #segment-content table.colsd tbody,
+    #segment-content table.colsd tr,
+    #segment-content table.colsd td { display: block; width: auto; }
+    #segment-content table.colsd td:empty { display: none; }
+    #segment-content pre { overflow-x: auto; }
+    #segment-content code { overflow-wrap: anywhere; }
+    #segment-content img { max-width: 100%; height: auto; }
+    #segment-content iframe { max-width: 100%; }
+  }
+</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"13.5"}
+    h3,h4,h5,h6{--heading-prefix:"13.5"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        
+<nav class="lang-switch" aria-label="Langue">
+
+  <a href="../en/CapabilityStatement-SharedHealthRecord.html" hreflang="en" lang="en" title="English">EN</a>
+
+  <span aria-current="true" title="Français">FR</span>
+
+</nav>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Guide d&#39;implémentation SEDISH Roaming Care</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Haiti drapeau" src="../assets/images/hti.svg" height="16" title="Haiti"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <!-- One menu for every language: the IG Publisher copies this file into each language folder, and each
+       label switches on the page folder. Keep the English labels equal to the pages' English titles. -->
+  <li><a href="index.html">Accueil</a></li>
+  <li><a href="background.html">Contexte</a></li>
+  <li><a href="architecture.html">Architecture</a></li>
+  <li><a href="workflows.html">Flux de travail</a></li>
+  <li><a href="api.html">Transactions</a></li>
+  <li><a href="identifiers.html">Identifiants</a></li>
+  <li><a href="configuration.html">Configuration</a></li>
+  <li><a href="artifacts.html">Artefacts</a></li>
+  <li><a href="security.html">Sécurité</a></li>
+  <li><a href="known-issues.html">Problèmes connus</a></li>
+  <li><a href="downloads.html">Téléchargements</a></li>
+</ul>
+
+            </div>  <!-- /.nav-collapse -->
+
+              <!-- The language switch is rendered in the header band by fragment-header.html, so it takes no room in the navbar -->
+
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table des matières</b></a></li><li><a href='artifacts.html'><b>Résumé des artefacts</b></a></li><li><b>Shared Health Record</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<!-- layouts\layout-canonical -->
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">SEDISH Roaming Care Implementation Guide - version de développement local (intégration continue v0.1.0) construite par les outils de publication FHIR (HL7® FHIR® Standard). Voir le <a href='https://digi-uw.github.io/roaming-care-ig/history.html'>répertoire des versions publiées</a></p><!--EndReleaseHeader-->
+  
+
+
+
+
+
+
+
+
+
+
+<ul class="nav nav-tabs">
+
+  <li class="active">
+    <a href="#">Contenu narratif</a>
+  </li>
+
+
+
+  
+    <li>
+      <a href="CapabilityStatement-SharedHealthRecord.xml.html">XML</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="CapabilityStatement-SharedHealthRecord.json.html">JSON</a>
+    </li>
+  
+
+
+  
+    <li>
+      <a href="CapabilityStatement-SharedHealthRecord.ttl.html">TTL</a>
+    </li>
+  
+
+
+
+</ul>
+
+  <a name="root"> </a>
+
+
+  <h2 id="root">CapabilityStatement: Shared Health Record
+
+  </h2>
+
+  <table class="colsi" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>URL officielle</i>: <span class="copy-text">https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/SharedHealthRecord<button title="Cliquez pour copier l&#39;URL" class="btn-copy" data-clipboard-text="https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/SharedHealthRecord"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">0.1.0<button title="Cliquez pour copier l&#39;URL versionnée" class="btn-copy" data-clipboard-text="https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/SharedHealthRecord|0.1.0"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Activez ceci pour voir les modifications depuis la dernière version officielle">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Surligner les changements ?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Active
+          
+
+            à date du 
+2026-12-04
+
+          
+        
+      </td>
+
+
+
+      <td><i>Nom computable</i>: <span style="font-family: monospace;">SharedHealthRecord</span></td>
+    </tr>
+
+
+
+
+  </table>
+
+
+<div data-fhir="generated">
+<p>Le médiateur SHR devant HAPI FHIR, derrière le canal OpenHIM <code class="language-plaintext highlighter-rouge">^/SHR/fhir.*$</code>. Fonctionne avec mpiLinkOnly : les Patients sont réduits à des Patients SHR minimaux (stubs) liés à leur dossier maître (golden record) ; les ressources cliniques sont stockées sans modification et conservent leur sujet local au site. Le résumé consolidé à <code class="language-plaintext highlighter-rouge">/SHR/ips</code> est décrit dans Transactions et points de terminaison.</p>
+
+</div>
+
+
+  <!-- insert intro if present -->
+  
+
+
+
+<!--  <p>
+  Formats: <a href="CapabilityStatement-SharedHealthRecord.xml.html">XML</a>, <a href="CapabilityStatement-SharedHealthRecord.json.html">JSON</a>, <a href="CapabilityStatement-SharedHealthRecord.ttl.html">Turtle</a>
+  </p>-->
+
+  
+  <p>
+      <a href="../SharedHealthRecord.openapi.json" no-download="true">Fichier de définition d&#39;OpenAPI-Swagger</a> | <a href="../SharedHealthRecord.openapi.json" download>Télécharger</a>
+  </p>
+  
+
+
+  <div data-fhir="generated"><p class="res-header-id"/><a name="SharedHealthRecord"> </a><a name="hcSharedHealthRecord"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Langue : fr</p></div><ul><li>Formats supportés : <code>json</code></li></ul><blockquote class="impl-note"><p><strong>Note aux implémenteurs : capacités FHIR</strong></p><p>Toute capacité FHIR peut être 'autorisée' par le système sauf si elle est explicitement marquée comme 'SHALL NOT'. Quelques éléments sont marqués comme MAY dans le guide d'implémentation pour souligner leur pertinence potentielle pour le cas d'usage.</p></blockquote><h3 id="rest">Capacités RESTful FHIR</h3><div class="panel panel-default"><div class="panel-heading"><h4 id="mode1" class="panel-title">Mode: <code>server</code></h4></div><div class="panel-body"><div><p>POST [base] avec un Bundle : chaque Patient est recherché dans OpenCR identifiant par identifiant, reçoit un lien refer vers son dossier maître et est réduit à un stub ; un stub est ajouté pour chaque dossier maître ; le bundle est ensuite stocké tel quel dans HAPI. HAPI autorise les id attribués par le client, impose l'intégrité référentielle à l'écriture et crée automatiquement des cibles de substitution pour les références qu'il ne peut pas résoudre.</p>
+</div><div class="lead"><em>Résumé des interactions au niveau du système</em></div><ul><li>Supporte le/la <code>transaction</code>interaction.</li></ul></div></div><h4 id="resourcesCap1">Capacités par ressource/profil</h4><h5 id="resourcesSummary1">Résumé</h5><p>Le tableau récapitulatif liste les ressources faisant partie de cette configuration, et pour chaque ressource, il liste :</p><ul><li>Les profils pertinents (le cas échéant)</li><li>Les interactions supportées par chaque ressource (<b><span class="bg-info">R</span></b>ead, <b><span class="bg-info">S</span></b>earch, <b><span class="bg-info">U</span></b>pdate, and <b><span class="bg-info">C</span></b>reate, are always shown, while <b><span class="bg-info">VR</span></b>ead, <b><span class="bg-info">P</span></b>atch, <b><span class="bg-info">D</span></b>elete, <b><span class="bg-info">H</span></b>istory on <b><span class="bg-info">I</span></b>nstance, or <b><span class="bg-info">H</span></b>istory on <b><span class="bg-info">T</span></b>les types sont seulement présents si au moins une des ressources les prend en charge.</li><li><span>Les paramètres de recherche (SearchParameters) requis, recommandés, optionnels (le cas échéant). </span></li><li>Les ressources liées activées pour <code>_include</code></li><li>Les autres ressources activées pour <code>_revinclude</code></li><li>Les opérations sur la ressource (le cas échéant)</li></ul><div class="table-responsive"><table class="grid"><thead><tr><th><b>Type de Ressource</b></th><th><b>Profils supportés</b></th><th class="text-center"><b title="GET d'une ressource (interaction read)">R</b></th><th class="text-center"><b title="GET de l'ensemble des ressources du type (interaction search)">S</b></th><th class="text-center"><b title="PUT d'une nouvelle version de ressource (interaction update)">U</b></th><th class="text-center"><b title="POST d'une nouvelle ressource (interaction create)">C</b></th><th><b title="Paramètres de recherche requis et recommandés">Recherches</b></th><th><code><b>_include</b></code></th><th><code><b>_revinclude</b></code></th><th><b>Opérations</b></th></tr></thead><tbody><tr><td><a href="#Patient1-1">Patient</a></td><td><a href="StructureDefinition-shr-patient-stub.html">SHR Patient stub</a></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"/><td class="text-center"/><td></td><td/><td/><td/></tr><tr><td><a href="#Encounter1-2">Encounter</a></td><td><a href="StructureDefinition-sedish-encounter.html">SEDISH Encounter</a><br/><a href="StructureDefinition-sedish-visit.html">SEDISH Visit</a></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"/><td class="text-center"/><td></td><td/><td/><td/></tr><tr><td><a href="#Observation1-3">Observation</a></td><td><a href="StructureDefinition-sedish-observation.html">SEDISH Observation</a></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"/><td class="text-center"/><td></td><td/><td/><td/></tr><tr><td><a href="#Condition1-4">Condition</a></td><td><a href="StructureDefinition-sedish-condition.html">SEDISH Condition</a></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"/><td class="text-center"/><td></td><td/><td/><td/></tr><tr><td><a href="#AllergyIntolerance1-5">AllergyIntolerance</a></td><td><a href="StructureDefinition-sedish-allergyintolerance.html">SEDISH AllergyIntolerance</a></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"/><td class="text-center"/><td></td><td/><td/><td/></tr><tr><td><a href="#MedicationRequest1-6">MedicationRequest</a></td><td><a href="StructureDefinition-sedish-medicationrequest.html">SEDISH MedicationRequest</a></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"/><td class="text-center"/><td></td><td/><td/><td/></tr><tr><td><a href="#MedicationStatement1-7">MedicationStatement</a></td><td><a href="StructureDefinition-sedish-medicationstatement.html">SEDISH MedicationStatement</a></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"/><td class="text-center"/><td></td><td/><td/><td/></tr><tr><td><a href="#Immunization1-8">Immunization</a></td><td><a href="StructureDefinition-sedish-immunization.html">SEDISH Immunization</a></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"/><td class="text-center"/><td></td><td/><td/><td/></tr><tr><td><a href="#Location1-9">Location</a></td><td><a href="StructureDefinition-sedish-location.html">SEDISH Location (site)</a></td><td class="text-center"><img src="conf-required.png" alt="supported" title="supported"/></td><td class="text-center"/><td class="text-center"/><td class="text-center"/><td></td><td/><td/><td/></tr></tbody></table></div><hr/><div class="panel panel-default"><div id="heading1-1" class="panel-heading"><h5 id="Patient1-1" class="panel-title"><a data-toggle="collapse" role="button" aria-controls="collapse1-1" aria-expanded="true" href="#collapse1-1"><span style="float: right;">Conformité de la ressource : supported</span>Patient</a></h5></div><div role="region" aria-labelledby="heading1-1" id="collapse1-1" class="panel-collapse in"><div class="panel-body"><div class="container"><div class="row"><div class="col-lg-6"><span class="lead">Ressource FHIR coeur</span><br/><a href="http://hl7.org/fhir/R4/patient.html">Patient</a></div><div class="col-lg-6"><span class="lead">Politique de référence</span><br/></div></div><p/><div class="row"><div class="col-lg-6"><span class="lead">Profils supportés</span><p><a href="StructureDefinition-shr-patient-stub.html">SHR Patient stub</a></p></div><div class="col-lg-6"><span class="lead">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div></div><div class="panel panel-default"><div id="heading1-2" class="panel-heading"><h5 id="Encounter1-2" class="panel-title"><a data-toggle="collapse" role="button" aria-controls="collapse1-2" aria-expanded="true" href="#collapse1-2"><span style="float: right;">Conformité de la ressource : supported</span>Encounter</a></h5></div><div role="region" aria-labelledby="heading1-2" id="collapse1-2" class="panel-collapse in"><div class="panel-body"><div class="container"><div class="row"><div class="col-lg-6"><span class="lead">Ressource FHIR coeur</span><br/><a href="http://hl7.org/fhir/R4/encounter.html">Encounter</a></div><div class="col-lg-6"><span class="lead">Politique de référence</span><br/></div></div><p/><div class="row"><div class="col-lg-6"><span class="lead">Profils supportés</span><p><a href="StructureDefinition-sedish-encounter.html">SEDISH Encounter</a><br/><a href="StructureDefinition-sedish-visit.html">SEDISH Visit</a></p></div><div class="col-lg-6"><span class="lead">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div></div><div class="panel panel-default"><div id="heading1-3" class="panel-heading"><h5 id="Observation1-3" class="panel-title"><a data-toggle="collapse" role="button" aria-controls="collapse1-3" aria-expanded="true" href="#collapse1-3"><span style="float: right;">Conformité de la ressource : supported</span>Observation</a></h5></div><div role="region" aria-labelledby="heading1-3" id="collapse1-3" class="panel-collapse in"><div class="panel-body"><div class="container"><div class="row"><div class="col-lg-6"><span class="lead">Ressource FHIR coeur</span><br/><a href="http://hl7.org/fhir/R4/observation.html">Observation</a></div><div class="col-lg-6"><span class="lead">Politique de référence</span><br/></div></div><p/><div class="row"><div class="col-lg-6"><span class="lead">Profils supportés</span><p><a href="StructureDefinition-sedish-observation.html">SEDISH Observation</a></p></div><div class="col-lg-6"><span class="lead">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div></div><div class="panel panel-default"><div id="heading1-4" class="panel-heading"><h5 id="Condition1-4" class="panel-title"><a data-toggle="collapse" role="button" aria-controls="collapse1-4" aria-expanded="true" href="#collapse1-4"><span style="float: right;">Conformité de la ressource : supported</span>Condition</a></h5></div><div role="region" aria-labelledby="heading1-4" id="collapse1-4" class="panel-collapse in"><div class="panel-body"><div class="container"><div class="row"><div class="col-lg-6"><span class="lead">Ressource FHIR coeur</span><br/><a href="http://hl7.org/fhir/R4/condition.html">Condition</a></div><div class="col-lg-6"><span class="lead">Politique de référence</span><br/></div></div><p/><div class="row"><div class="col-lg-6"><span class="lead">Profils supportés</span><p><a href="StructureDefinition-sedish-condition.html">SEDISH Condition</a></p></div><div class="col-lg-6"><span class="lead">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div></div><div class="panel panel-default"><div id="heading1-5" class="panel-heading"><h5 id="AllergyIntolerance1-5" class="panel-title"><a data-toggle="collapse" role="button" aria-controls="collapse1-5" aria-expanded="true" href="#collapse1-5"><span style="float: right;">Conformité de la ressource : supported</span>AllergyIntolerance</a></h5></div><div role="region" aria-labelledby="heading1-5" id="collapse1-5" class="panel-collapse in"><div class="panel-body"><div class="container"><div class="row"><div class="col-lg-6"><span class="lead">Ressource FHIR coeur</span><br/><a href="http://hl7.org/fhir/R4/allergyintolerance.html">AllergyIntolerance</a></div><div class="col-lg-6"><span class="lead">Politique de référence</span><br/></div></div><p/><div class="row"><div class="col-lg-6"><span class="lead">Profils supportés</span><p><a href="StructureDefinition-sedish-allergyintolerance.html">SEDISH AllergyIntolerance</a></p></div><div class="col-lg-6"><span class="lead">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div></div><div class="panel panel-default"><div id="heading1-6" class="panel-heading"><h5 id="MedicationRequest1-6" class="panel-title"><a data-toggle="collapse" role="button" aria-controls="collapse1-6" aria-expanded="true" href="#collapse1-6"><span style="float: right;">Conformité de la ressource : supported</span>MedicationRequest</a></h5></div><div role="region" aria-labelledby="heading1-6" id="collapse1-6" class="panel-collapse in"><div class="panel-body"><div class="container"><div class="row"><div class="col-lg-6"><span class="lead">Ressource FHIR coeur</span><br/><a href="http://hl7.org/fhir/R4/medicationrequest.html">MedicationRequest</a></div><div class="col-lg-6"><span class="lead">Politique de référence</span><br/></div></div><p/><div class="row"><div class="col-lg-6"><span class="lead">Profils supportés</span><p><a href="StructureDefinition-sedish-medicationrequest.html">SEDISH MedicationRequest</a></p></div><div class="col-lg-6"><span class="lead">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div></div><div class="panel panel-default"><div id="heading1-7" class="panel-heading"><h5 id="MedicationStatement1-7" class="panel-title"><a data-toggle="collapse" role="button" aria-controls="collapse1-7" aria-expanded="true" href="#collapse1-7"><span style="float: right;">Conformité de la ressource : supported</span>MedicationStatement</a></h5></div><div role="region" aria-labelledby="heading1-7" id="collapse1-7" class="panel-collapse in"><div class="panel-body"><div class="container"><div class="row"><div class="col-lg-6"><span class="lead">Ressource FHIR coeur</span><br/><a href="http://hl7.org/fhir/R4/medicationstatement.html">MedicationStatement</a></div><div class="col-lg-6"><span class="lead">Politique de référence</span><br/></div></div><p/><div class="row"><div class="col-lg-6"><span class="lead">Profils supportés</span><p><a href="StructureDefinition-sedish-medicationstatement.html">SEDISH MedicationStatement</a></p></div><div class="col-lg-6"><span class="lead">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div></div><div class="panel panel-default"><div id="heading1-8" class="panel-heading"><h5 id="Immunization1-8" class="panel-title"><a data-toggle="collapse" role="button" aria-controls="collapse1-8" aria-expanded="true" href="#collapse1-8"><span style="float: right;">Conformité de la ressource : supported</span>Immunization</a></h5></div><div role="region" aria-labelledby="heading1-8" id="collapse1-8" class="panel-collapse in"><div class="panel-body"><div class="container"><div class="row"><div class="col-lg-6"><span class="lead">Ressource FHIR coeur</span><br/><a href="http://hl7.org/fhir/R4/immunization.html">Immunization</a></div><div class="col-lg-6"><span class="lead">Politique de référence</span><br/></div></div><p/><div class="row"><div class="col-lg-6"><span class="lead">Profils supportés</span><p><a href="StructureDefinition-sedish-immunization.html">SEDISH Immunization</a></p></div><div class="col-lg-6"><span class="lead">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div></div><div class="panel panel-default"><div id="heading1-9" class="panel-heading"><h5 id="Location1-9" class="panel-title"><a data-toggle="collapse" role="button" aria-controls="collapse1-9" aria-expanded="true" href="#collapse1-9"><span style="float: right;">Conformité de la ressource : supported</span>Location</a></h5></div><div role="region" aria-labelledby="heading1-9" id="collapse1-9" class="panel-collapse in"><div class="panel-body"><div class="container"><div class="row"><div class="col-lg-6"><span class="lead">Ressource FHIR coeur</span><br/><a href="http://hl7.org/fhir/R4/location.html">Location</a></div><div class="col-lg-6"><span class="lead">Politique de référence</span><br/></div></div><p/><div class="row"><div class="col-lg-6"><span class="lead">Profils supportés</span><p><a href="StructureDefinition-sedish-location.html">SEDISH Location (site)</a></p></div><div class="col-lg-6"><span class="lead">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>.</li></ul></div></div></div></div></div></div></div>
+
+  <!-- insert notes if present -->
+  
+
+
+
+  
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/DIGI-UW">Digital Initiatives Group, University of Washington (DIGI)</a>.  
+          Le package org.sedish-haiti.roamingcare#0.1.0 est basé sur <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Date de génération : 
+  <span title="2026-12-08 14:36:00 +0000">
+    2026-12-08
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Liens: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table des matières</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">Rapport de QA</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

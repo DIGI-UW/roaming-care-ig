@@ -1,0 +1,75 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/Encounter/084c3a13-8572-45ad-8f95-88c409059687> a fhir:Encounter ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "084c3a13-8572-45ad-8f95-88c409059687"] ;
+  fhir:Resource.meta [
+     fhir:Meta.tag [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://sedish-haiti.org/fhir/mspp-site" ] ;
+       fhir:Coding.code [ fhir:value "00001" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://fhir.openmrs.org/ext/encounter-tag" ] ;
+       fhir:Coding.code [ fhir:value "encounter" ] ;
+       fhir:Coding.display [ fhir:value "Encounter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://sedish-haiti.org/fhir/source" ] ;
+       fhir:Coding.code [ fhir:value "consolidated-pipeline" ]
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "fr"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : Venue 084c3a13-8572-45ad-8f95-88c409059687</b></p><a name=\"fr-084c3a13-8572-45ad-8f95-88c409059687\"> </a><a name=\"fr-hc084c3a13-8572-45ad-8f95-88c409059687\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Balises: <a href=\"CodeSystem-mspp-site.html\">Site A (Détails : code Codes de site MSPP 00001 = 'Site A')</a>, <a href=\"CodeSystem-openmrs-encounter-tag.html\">Encounter (Détails : code Étiquette de rencontre OpenMRS encounter = 'Encounter')</a>, <a href=\"CodeSystem-sedish-source.html\">Pipeline consolidé (Détails : code Source des enregistrements SEDISH consolidated-pipeline = 'Pipeline consolidé')</a></p></div><p><b>status</b>: Finished</p><p><b>class</b>: <a href=\"http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-AMB\">ActCode: AMB</a> (ambulatory)</p><p><b>type</b>: <span title=\"Codes :\">Saisie Première visite adulte</span></p><p><b>subject</b>: <a href=\"Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html\">Marie Exemple (official) Female, Date de Naissance :1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>period</b>: 2026-11-20 10:15:00-0500 --&gt; (en cours)</p><h3>Locations</h3><table class=\"grid\"><tr><td style=\"display: none\">-</td><td><b>Location</b></td></tr><tr><td style=\"display: none\">*</td><td><a href=\"Location-id-00001.html\">Site A</a></td></tr></table><p><b>partOf</b>: <a href=\"Encounter-026fd525-f798-4521-8ba1-15bc25699b77.html\">Encounter : status = finished; class = ambulatory (ActCode#AMB); period = 2026-11-20 09:40:00-0500 --&gt; 2026-11-20 12:05:00-0500</a></p></div>"
+  ] ;
+  fhir:Encounter.status [ fhir:value "finished"] ;
+  fhir:Encounter.class [
+     fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/v3-ActCode" ] ;
+     fhir:Coding.code [ fhir:value "AMB" ]
+  ] ;
+  fhir:Encounter.type [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.code [ fhir:value "204ad066-c5c2-4229-9a62-644bc5617ca2" ] ;
+       fhir:Coding.display [ fhir:value "Saisie Première visite adulte" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Saisie Première visite adulte" ]
+  ] ;
+  fhir:Encounter.subject [
+     fhir:link <https://digi-uw.github.io/roaming-care-ig/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb> ;
+     fhir:Reference.reference [ fhir:value "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb" ] ;
+     fhir:Reference.type [ fhir:value "Patient" ]
+  ] ;
+  fhir:Encounter.period [
+     fhir:Period.start [ fhir:value "2026-11-20T10:15:00-05:00"^^xsd:dateTime ]
+  ] ;
+  fhir:Encounter.location [
+     fhir:index -1 ;
+     fhir:Encounter.location.location [
+       fhir:link <https://digi-uw.github.io/roaming-care-ig/Location/id-00001> ;
+       fhir:Reference.reference [ fhir:value "Location/id-00001" ] ;
+       fhir:Reference.type [ fhir:value "Location" ] ;
+       fhir:Reference.display [ fhir:value "Site A" ]
+     ]
+  ] ;
+  fhir:Encounter.partOf [
+     fhir:link <https://digi-uw.github.io/roaming-care-ig/Encounter/026fd525-f798-4521-8ba1-15bc25699b77> ;
+     fhir:Reference.reference [ fhir:value "Encounter/026fd525-f798-4521-8ba1-15bc25699b77" ] ;
+     fhir:Reference.type [ fhir:value "Encounter" ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/Encounter/084c3a13-8572-45ad-8f95-88c409059687.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

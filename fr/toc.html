@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="fr" xmlns="http://www.w3.org/1999/xhtml" lang="fr" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Table des matières - SEDISH Roaming Care Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Colours: the values fhir.base.template applied through cqf.css, which fhir2.base.template does not ship -->
+<style>
+  :root {
+    --navbar-bg-color: #105EAB;
+    --footer-bg-color: #505050;
+    --footer-container-bg-color: #105EAB;
+    --btn-hover-color: #014384;
+    --stripe-bg-color: #999999;
+    --btn-active-color: #014384;
+    --btn-text-color: #e6e6e6;
+    --stu-note-background-color: #fff2ff;
+    --stu-note-border-left-color: #ffa0ff;
+  }
+
+  /* Language switch in the header band (see fragment-header.html). Positioned out of the flow so the title stays
+     centred and the navbar keeps its single row. */
+  #segment-header > .container { position: relative; }
+  .lang-switch {
+    position: absolute;
+    top: 18px;
+    right: 0;
+    display: inline-flex;
+    border: 1px solid var(--navbar-bg-color);
+    border-radius: 999px;
+    overflow: hidden;
+    background: #ffffff;
+    font: 600 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.04em;
+  }
+  [dir="rtl"] .lang-switch { right: auto; left: 0; }
+  .lang-switch a,
+  .lang-switch span {
+    display: inline-block;
+    min-width: 2.75em;
+    padding: 6px 10px;
+    text-align: center;
+    text-decoration: none;
+  }
+  .lang-switch span[aria-current] {
+    background: var(--navbar-bg-color);
+    color: #ffffff;
+  }
+  .lang-switch a { color: var(--navbar-bg-color); }
+  .lang-switch a:hover,
+  .lang-switch a:focus-visible {
+    background: #e8f0f9;
+    outline: none;
+  }
+  .lang-switch a:focus-visible { box-shadow: inset 0 0 0 2px var(--navbar-bg-color); }
+  /* Narrow screens: the HL7 page is wider than the viewport, so a right-aligned switch would be off screen.
+     Show it at the start of the title band instead. */
+  @media (max-width: 767px) {
+    .lang-switch { position: static; margin: 8px 0 4px 8px; }
+  }
+
+  /* Phone layout. The template fixes the title band at 50px, floats the page TOC at 30% width and lets wide tables
+     widen the whole page. */
+  @media (max-width: 767px) {
+    #segment-header, #segment-header > .container, #ig-status { height: auto; }
+    #ig-status { padding-bottom: 8px; }
+    div.markdown-toc { float: none; width: auto; margin: 0 0 16px; }
+    #segment-content table { display: block; max-width: 100%; overflow-x: auto; }
+    #segment-content table.colsd,
+    #segment-content table.colsd tbody,
+    #segment-content table.colsd tr,
+    #segment-content table.colsd td { display: block; width: auto; }
+    #segment-content table.colsd td:empty { display: none; }
+    #segment-content pre { overflow-x: auto; }
+    #segment-content code { overflow-wrap: anywhere; }
+    #segment-content img { max-width: 100%; height: auto; }
+    #segment-content iframe { max-width: 100%; }
+  }
+</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"0"}
+    h3,h4,h5,h6{--heading-prefix:"0.0"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        
+<nav class="lang-switch" aria-label="Langue">
+
+  <a href="../en/toc.html" hreflang="en" lang="en" title="English">EN</a>
+
+  <span aria-current="true" title="Français">FR</span>
+
+</nav>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Guide d&#39;implémentation SEDISH Roaming Care</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Haiti drapeau" src="../assets/images/hti.svg" height="16" title="Haiti"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <!-- One menu for every language: the IG Publisher copies this file into each language folder, and each
+       label switches on the page folder. Keep the English labels equal to the pages' English titles. -->
+  <li><a href="index.html">Accueil</a></li>
+  <li><a href="background.html">Contexte</a></li>
+  <li><a href="architecture.html">Architecture</a></li>
+  <li><a href="workflows.html">Flux de travail</a></li>
+  <li><a href="api.html">Transactions</a></li>
+  <li><a href="identifiers.html">Identifiants</a></li>
+  <li><a href="configuration.html">Configuration</a></li>
+  <li><a href="artifacts.html">Artefacts</a></li>
+  <li><a href="security.html">Sécurité</a></li>
+  <li><a href="known-issues.html">Problèmes connus</a></li>
+  <li><a href="downloads.html">Téléchargements</a></li>
+</ul>
+
+            </div>  <!-- /.nav-collapse -->
+
+              <!-- The language switch is rendered in the header band by fragment-header.html, so it takes no room in the navbar -->
+
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><b>Table des matières</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">SEDISH Roaming Care Implementation Guide - version de développement local (intégration continue v0.1.0) construite par les outils de publication FHIR (HL7® FHIR® Standard). Voir le <a href='https://digi-uw.github.io/roaming-care-ig/history.html'>répertoire des versions publiées</a></p><!--EndReleaseHeader-->
+  <h2>Table des matières</h2>
+  
+  <p style="border:var(--translation-box-border);background-color:var(--translation-background-color);padding: 5px 5px 5px 5px;">
+  
+  <p>Il n'y a pas de page de traduction disponible pour la page actuelle, qui a donc été rendue dans la langue par défaut.</p>
+
+  
+  </p>
+  
+  
+  
+  
+  <?xml version="1.0" encoding="UTF-8"?><div style="col-12"><table style="border:0px;font-size:11px;font-family:verdana;vertical-align:top;" cellpadding="0" border="0" cellspacing="0"><tbody><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page-child.gif"/><a title="Table of Contents" href="toc.html"> 0 Table of Contents</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.1."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Home" href="index.html"> 1 Home</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.2."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Background" href="background.html"> 2 Background</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.3."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Architecture and Actors" href="architecture.html"> 3 Architecture and Actors</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.4."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Workflows" href="workflows.html"> 4 Workflows</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.5."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Transactions and Endpoints" href="api.html"> 5 Transactions and Endpoints</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.6."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Identifiers, Tags and Code Systems" href="identifiers.html"> 6 Identifiers, Tags and Code Systems</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.7."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Deployment Configuration" href="configuration.html"> 7 Deployment Configuration</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.8."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Security and Privacy" href="security.html"> 8 Security and Privacy</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.9."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Known Issues" href="known-issues.html"> 9 Known Issues</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.10."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Downloads" href="downloads.html"> 10 Downloads</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.11."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Change Log" href="changes.html"> 11 Change Log</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.12."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="About the Translation" href="translationinfo.html"> 12 About the Translation</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img onClick="tableRowAction(this)" src="tbl_vjoin_end-open.png" alt="" style="background-color: inherit" class="hierarchy"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page-child.gif"/><a title="Artifacts Summary" href="artifacts.html"> 13 Artifacts Summary</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.1."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Consolidated pipeline (client)" href="CapabilityStatement-ConsolidatedPipeline.html"> 13.1 Consolidated pipeline (client)</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.2."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="FHIR router mediator" href="CapabilityStatement-FHIRRouterMediator.html"> 13.2 FHIR router mediator</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.3."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="iSantePlus EMR (registry client)" href="CapabilityStatement-ISantePlusEMR.html"> 13.3 iSantePlus EMR (registry client)</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.4."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="OpenCR as SEDISH uses it" href="CapabilityStatement-OpenCRviaOpenHIM.html"> 13.4 OpenCR as SEDISH uses it</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.5."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Shared Health Record" href="CapabilityStatement-SharedHealthRecord.html"> 13.5 Shared Health Record</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.6."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Consolidated pipeline transaction Bundle" href="StructureDefinition-consolidated-transaction-bundle.html"> 13.6 Consolidated pipeline transaction Bundle</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.7."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH AllergyIntolerance" href="StructureDefinition-sedish-allergyintolerance.html"> 13.7 SEDISH AllergyIntolerance</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.8."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH Condition" href="StructureDefinition-sedish-condition.html"> 13.8 SEDISH Condition</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.9."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH Encounter" href="StructureDefinition-sedish-encounter.html"> 13.9 SEDISH Encounter</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.10."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH Immunization" href="StructureDefinition-sedish-immunization.html"> 13.10 SEDISH Immunization</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.11."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH Location (site)" href="StructureDefinition-sedish-location.html"> 13.11 SEDISH Location (site)</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.12."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH MedicationRequest" href="StructureDefinition-sedish-medicationrequest.html"> 13.12 SEDISH MedicationRequest</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.13."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH MedicationStatement" href="StructureDefinition-sedish-medicationstatement.html"> 13.13 SEDISH MedicationStatement</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.14."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH Observation" href="StructureDefinition-sedish-observation.html"> 13.14 SEDISH Observation</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.15."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH Patient" href="StructureDefinition-sedish-patient.html"> 13.15 SEDISH Patient</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.16."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH Patient (consolidated pipeline)" href="StructureDefinition-sedish-patient-consolidated.html"> 13.16 SEDISH Patient (consolidated pipeline)</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.17."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH Patient (EMR real-time feed)" href="StructureDefinition-sedish-patient-emr.html"> 13.17 SEDISH Patient (EMR real-time feed)</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.18."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH Visit" href="StructureDefinition-sedish-visit.html"> 13.18 SEDISH Visit</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.19."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SHR Patient stub" href="StructureDefinition-shr-patient-stub.html"> 13.19 SHR Patient stub</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.20."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="iSantePlus drug" href="CodeSystem-isanteplus-drug.html"> 13.20 iSantePlus drug</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.21."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="MSPP site codes" href="CodeSystem-mspp-site.html"> 13.21 MSPP site codes</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.22."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="OpenCR client id tag" href="CodeSystem-opencr-clientid.html"> 13.22 OpenCR client id tag</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.23."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="OpenCR CRUID tag" href="CodeSystem-opencr-cruid.html"> 13.23 OpenCR CRUID tag</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.24."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="OpenMRS encounter tag" href="CodeSystem-openmrs-encounter-tag.html"> 13.24 OpenMRS encounter tag</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.25."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH IPS local sections" href="CodeSystem-sedish-ips-sections.html"> 13.25 SEDISH IPS local sections</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.26."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH record source" href="CodeSystem-sedish-source.html"> 13.26 SEDISH record source</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.27."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Biometrics National Reference Code (fpnid)" href="NamingSystem-BiometricNationalNamingSystem.html"> 13.27 Biometrics National Reference Code (fpnid)</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.28."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Code National" href="NamingSystem-CodeNationalNamingSystem.html"> 13.28 Code National</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.29."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Code PC" href="NamingSystem-CodePCNamingSystem.html"> 13.29 Code PC</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.30."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Code ST" href="NamingSystem-CodeSTNamingSystem.html"> 13.30 Code ST</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.31."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="iSantePlus ID" href="NamingSystem-ISantePlusIdNamingSystem.html"> 13.31 iSantePlus ID</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.32."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SEDISH source key" href="NamingSystem-SourceKeyNamingSystem.html"> 13.32 SEDISH source key</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.33."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Adult first-visit encounter at Site A" href="Encounter-084c3a13-8572-45ad-8f95-88c409059687.html"> 13.33 Adult first-visit encounter at Site A</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.34."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Marie Exemple at Site A, as the EMR sends it" href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html"> 13.34 Marie Exemple at Site A, as the EMR sends it</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.35."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Marie Exemple at Site B, as the EMR sends it" href="Patient-5cf6f96e-4b24-4459-b040-afb6d2878258.html"> 13.35 Marie Exemple at Site B, as the EMR sends it</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.36."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Medication recorded on a form" href="MedicationStatement-60eb4f70-7aa3-4580-9482-46aeb29ec822.html"> 13.36 Medication recorded on a form</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.37."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="OpenCR: golden record with its site records" href="Bundle-opencr-golden-search.html"> 13.37 OpenCR: golden record with its site records</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.38."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Penicillin allergy" href="AllergyIntolerance-a990b793-f292-4ded-9c93-f9191b56ebe3.html"> 13.38 Penicillin allergy</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.39."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Pipeline bundle for Marie Exemple at Site A" href="Bundle-consolidated-bundle-site-a.html"> 13.39 Pipeline bundle for Marie Exemple at Site A</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.40."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Prescription" href="MedicationRequest-medreq-9738136e722335da2d854336fbff8676.html"> 13.40 Prescription</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.41."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="SHR: what it stores in HAPI" href="Bundle-shr-store-transaction-site-a.html"> 13.41 SHR: what it stores in HAPI</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.42."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Site A" href="Location-id-00001.html"> 13.42 Site A</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.43."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Tuberculosis diagnosis" href="Condition-cond-8979cc0077452047892132bcee656af0.html"> 13.43 Tuberculosis diagnosis</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.44."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Vaccination" href="Immunization-a5694210-e2e2-4768-87a6-f353ff275585.html"> 13.44 Vaccination</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.45."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Visit at Site A" href="Encounter-026fd525-f798-4521-8ba1-15bc25699b77.html"> 13.45 Visit at Site A</a></td></tr><tr style="border:0px;padding:0px;vertical-align:top;background-color:inherit;" id="toc0.13.46."><td style="vertical-align:top;text-align:var(--ig-left,left);background-color:inherit;padding:0px 4px 0px 4px;white-space:nowrap;background-image:url(tbl_bck0.png)" class="hierarchy"><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_spacer.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_blank.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="tbl_vjoin_end.png"/><img style="background-color:inherit" alt="" class="hierarchy" src="icon_page.gif"/><a title="Weight" href="Observation-13b9c147-fe21-4885-8687-1e153ca7a89f.html"> 13.46 Weight</a></td></tr></tbody></table></div>
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/DIGI-UW">Digital Initiatives Group, University of Washington (DIGI)</a>.  
+          Le package org.sedish-haiti.roamingcare#0.1.0 est basé sur <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Date de génération : 
+  <span title="2026-12-08 14:36:00 +0000">
+    2026-12-08
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Liens: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table des matières</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">Rapport de QA</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

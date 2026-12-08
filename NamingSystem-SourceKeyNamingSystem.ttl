@@ -1,0 +1,137 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/NamingSystem/SourceKeyNamingSystem> a fhir:NamingSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "SourceKeyNamingSystem"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: NamingSystem SourceKeyNamingSystem</b></p><a name=\"SourceKeyNamingSystem\"> </a><a name=\"hcSourceKeyNamingSystem\"> </a><h3>Summary</h3><table class=\"grid\"><tr><td>Defining URL</td><td>https://digi-uw.github.io/roaming-care-ig/NamingSystem/SourceKeyNamingSystem</td></tr><tr><td>Version</td><td>0.1.0</td></tr><tr><td>Name</td><td>SEDISHSourceKey</td></tr><tr><td>Status</td><td>active</td></tr><tr><td>Definition</td><td><div><p>The key SEDISH uses to say which site-local patient record a Patient is: <code>{MSPP site code}-{OpenMRS patient_id}</code>, for example <code>00001-1234</code>. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's <code>internalid</code> systems, and the SHR's <code>/ips/Patient/source-key/{key}</code> lookup key.</p>\n</div></td></tr><tr><td>Publisher</td><td>Digital Initiatives Group, University of Washington (DIGI)</td></tr></table><h3>Identifiers</h3><table class=\"grid\"><tr><td><b>Type</b></td><td><b>Value</b></td><td><b>Preferred</b></td></tr><tr><td>URI</td><td>http://sedish-haiti.org/fhir/source-key</td><td>true</td></tr></table></div><div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : SystèmeDeNommage SourceKeyNamingSystem</b></p><a name=\"fr-SourceKeyNamingSystem\"> </a><a name=\"fr-hcSourceKeyNamingSystem\"> </a><h3>Résumé</h3><table class=\"grid\"><tr><td>URL de définition</td><td>https://digi-uw.github.io/roaming-care-ig/NamingSystem/SourceKeyNamingSystem</td></tr><tr><td>Version</td><td>0.1.0</td></tr><tr><td>Nom</td><td>SEDISHSourceKey</td></tr><tr><td>Statut</td><td>active</td></tr><tr><td>Définition</td><td><div><p>The key SEDISH uses to say which site-local patient record a Patient is: <code>{MSPP site code}-{OpenMRS patient_id}</code>, for example <code>00001-1234</code>. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's <code>internalid</code> systems, and the SHR's <code>/ips/Patient/source-key/{key}</code> lookup key.</p>\n</div></td></tr><tr><td>Éditeur</td><td>Digital Initiatives Group, University of Washington (DIGI)</td></tr></table><h3>Identifiants</h3><table class=\"grid\"><tr><td><b>Type</b></td><td><b>Valeur</b></td><td><b>Préféré</b></td></tr><tr><td>URI</td><td>http://sedish-haiti.org/fhir/source-key</td><td>true</td></tr></table></div></div>"
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index 0 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url" ] ;
+     fhir:Extension.valueUri [ fhir:value "https://digi-uw.github.io/roaming-care-ig/NamingSystem/SourceKeyNamingSystem" ]
+  ], [
+     fhir:index 1 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version" ] ;
+     fhir:Extension.valueString [ fhir:value "0.1.0" ]
+  ] ;
+  fhir:NamingSystem.name [
+     fhir:value "SEDISHSourceKey" ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "SEDISHSourceKey" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:NamingSystem.status [ fhir:value "active"] ;
+  fhir:NamingSystem.kind [ fhir:value "identifier"] ;
+  fhir:NamingSystem.date [ fhir:value "2026-12-04"^^xsd:date] ;
+  fhir:NamingSystem.publisher [
+     fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:NamingSystem.contact [
+     fhir:index 0 ;
+     fhir:ContactDetail.name [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://github.com/DIGI-UW" ]
+     ]
+  ] ;
+  fhir:NamingSystem.responsible [
+     fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:NamingSystem.description [
+     fhir:value "The key SEDISH uses to say which site-local patient record a Patient is: `{MSPP site code}-{OpenMRS patient_id}`, for example `00001-1234`. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's `internalid` systems, and the SHR's `/ips/Patient/source-key/{key}` lookup key." ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "La clé que SEDISH utilise pour indiquer à quel dossier local de patient correspond un Patient : `{MSPP site code}-{OpenMRS patient_id}`, par exemple `00001-1234`. Le mpi-client du DME et le pipeline consolidé la construisent de la même manière, de sorte que les deux flux aboutissent au même dossier source OpenCR. C'est l'un des systèmes `internalid` d'OpenCR, et la clé de recherche `/ips/Patient/source-key/{key}` du SHR." ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:NamingSystem.jurisdiction [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "HT" ] ;
+       fhir:Coding.display [ fhir:value "Haiti" ]
+     ]
+  ] ;
+  fhir:NamingSystem.uniqueId [
+     fhir:index 0 ;
+     fhir:NamingSystem.uniqueId.type [ fhir:value "uri" ] ;
+     fhir:NamingSystem.uniqueId.value [
+       fhir:value "http://sedish-haiti.org/fhir/source-key" ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Element.extension [
+           fhir:index 0 ;
+           fhir:Extension.url [ fhir:value "lang" ] ;
+           fhir:Extension.valueCode [ fhir:value "fr" ]
+         ], [
+           fhir:index 1 ;
+           fhir:Extension.url [ fhir:value "content" ] ;
+           fhir:Extension.valueString [ fhir:value "http://sedish-haiti.org/fhir/source-key" ]
+         ] ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+       ]
+     ] ;
+     fhir:NamingSystem.uniqueId.preferred [ fhir:value "true"^^xsd:boolean ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/NamingSystem/SourceKeyNamingSystem.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

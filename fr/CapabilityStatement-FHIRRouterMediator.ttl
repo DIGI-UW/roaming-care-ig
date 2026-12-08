@@ -1,0 +1,86 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/FHIRRouterMediator> a fhir:CapabilityStatement ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "FHIRRouterMediator"] ;
+  fhir:Resource.language [ fhir:value "fr"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "extensions" ] ;
+     fhir:Narrative.div "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CapabilityStatement FHIRRouterMediator</b></p><a name=\"fr-FHIRRouterMediator\"> </a><a name=\"fr-hcFHIRRouterMediator\"> </a><h2 id=\"fr-title\">FHIR router mediator</h2><ul><li>Version du guide d'implémentation : 0.1.0 </li><li>Version de FHIR : 4.0.1 </li><li>Formats supportés : <code>json</code></li><li>Publié sur : 2026-12-04 </li><li>Publié par : Digital Initiatives Group, University of Washington (DIGI) </li></ul><blockquote class=\"impl-note\"><p><strong>Note aux implémenteurs : capacités FHIR</strong></p><p>Toute capacité FHIR peut être 'autorisée' par le système sauf si elle est explicitement marquée comme 'SHALL NOT'. Quelques éléments sont marqués comme MAY dans le guide d'implémentation pour souligner leur pertinence potentielle pour le cas d'usage.</p></blockquote><h2 id=\"fr-rest\">Capacités RESTful FHIR</h2><h3 id=\"fr-rest1\">Configuration REST : 1 </h3><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-mode1\" class=\"panel-title\">Mode: <code>server</code></h4></div><div class=\"panel-body\"><div><p>POST [base] with a Bundle. Bundle.type, entry.fullUrl and entry.request are ignored; entries without resourceType or id are dropped; duplicates by type/id keep the first. Replies 200 only when every downstream call succeeded, else 502; OpenCR writes are not rolled back.</p>\n</div><div class=\"lead\"><em>Résumé des interactions au niveau du système</em></div><ul><li>Supporte le/la <code>transaction</code>interaction.</li></ul></div></div><h3 id=\"fr-rest2\">Configuration REST : 2 </h3><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-mode2\" class=\"panel-title\">Mode: <code>client</code></h4></div><div class=\"panel-body\"><div><p>To OpenCR, through OpenHIM <code>/CR/fhir</code>: GET Patient/{id}, then PUT Patient/{id}. When another OpenHIM client (an EMR) already wrote the record, only missing identifiers, extensions, phones, contacts and (if none) an address are added. To the SHR, through OpenHIM <code>/SHR/fhir</code>: POST one transaction Bundle of PUT entries.</p>\n</div><div class=\"lead\"><em>Résumé des interactions au niveau du système</em></div><ul><li>Supporte le/la <code>transaction</code>interaction.</li></ul></div></div><h4 id=\"fr-resourcesCap2\">Capacités par ressource/profil</h4><h5 id=\"fr-resourcesSummary2\">Résumé</h5><p>Le tableau récapitulatif liste les ressources faisant partie de cette configuration, et pour chaque ressource, il liste :</p><ul><li>Les profils pertinents (le cas échéant)</li><li>Les interactions supportées par chaque ressource (<b><span class=\"bg-info\">R</span></b>ead, <b><span class=\"bg-info\">S</span></b>earch, <b><span class=\"bg-info\">U</span></b>pdate, and <b><span class=\"bg-info\">C</span></b>reate, are always shown, while <b><span class=\"bg-info\">VR</span></b>ead, <b><span class=\"bg-info\">P</span></b>atch, <b><span class=\"bg-info\">D</span></b>elete, <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">I</span></b>nstance, or <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">T</span></b>les types sont seulement présents si au moins une des ressources les prend en charge.</li><li><span>Les paramètres de recherche (SearchParameters) requis, recommandés, optionnels (le cas échéant). </span></li><li>Les ressources liées activées pour <code>_include</code></li><li>Les autres ressources activées pour <code>_revinclude</code></li><li>Les opérations sur la ressource (le cas échéant)</li></ul><div class=\"table-responsive\"><table class=\"grid\"><thead><tr><th><b>Type de Ressource</b></th><th><b>Profils supportés</b></th><th class=\"text-center\"><b title=\"GET d'une ressource (interaction read)\">R</b></th><th class=\"text-center\"><b title=\"GET de l'ensemble des ressources du type (interaction search)\">S</b></th><th class=\"text-center\"><b title=\"PUT d'une nouvelle version de ressource (interaction update)\">U</b></th><th class=\"text-center\"><b title=\"POST d'une nouvelle ressource (interaction create)\">C</b></th><th><b title=\"Paramètres de recherche requis et recommandés\">Recherches</b></th><th><code><b>_include</b></code></th><th><code><b>_revinclude</b></code></th><th><b>Opérations</b></th></tr></thead><tbody><tr><td><a href=\"#fr-Patient2-1\">Patient</a></td><td> </td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td/><td/><td/><td/></tr></tbody></table></div><hr/><div class=\"panel panel-default\"><div class=\"panel-heading\"><h5 id=\"fr-Patient2-1\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>Patient</h5></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/patient.html\">Patient</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>update</code>.</li></ul></div></div></div></div></div></div>"
+  ] ;
+  fhir:CapabilityStatement.url [ fhir:value "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/FHIRRouterMediator"] ;
+  fhir:CapabilityStatement.version [ fhir:value "0.1.0"] ;
+  fhir:CapabilityStatement.name [ fhir:value "FHIRRouterMediator"] ;
+  fhir:CapabilityStatement.title [ fhir:value "Médiateur routeur FHIR"] ;
+  fhir:CapabilityStatement.status [ fhir:value "active"] ;
+  fhir:CapabilityStatement.date [ fhir:value "2026-12-04"^^xsd:date] ;
+  fhir:CapabilityStatement.publisher [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)"] ;
+  fhir:CapabilityStatement.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://github.com/DIGI-UW" ]
+     ]
+  ] ;
+  fhir:CapabilityStatement.description [ fhir:value "DIGI-UW/fhir-router-mediator, derrière le canal OpenHIM `/consolidated/fhir` (POST). Il divise chaque bundle reçu : chaque Patient est envoyé par PUT à OpenCR un par un, puis, si le bundle contient au moins une ressource clinique, le bundle entier (Patients compris) est envoyé par POST au SHR en une seule transaction. Il ne réécrit jamais les références."] ;
+  fhir:CapabilityStatement.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "HT" ] ;
+       fhir:Coding.display [ fhir:value "Haiti" ]
+     ]
+  ] ;
+  fhir:CapabilityStatement.kind [ fhir:value "instance"] ;
+  fhir:CapabilityStatement.implementation [
+     fhir:CapabilityStatement.implementation.description [ fhir:value "DIGI-UW/fhir-router-mediator" ]
+  ] ;
+  fhir:CapabilityStatement.fhirVersion [ fhir:value "4.0.1"] ;
+  fhir:CapabilityStatement.format [
+     fhir:value "json" ;
+     fhir:index -1
+  ] ;
+  fhir:CapabilityStatement.rest [
+     fhir:index -1 ;
+     fhir:CapabilityStatement.rest.mode [ fhir:value "server" ] ;
+     fhir:CapabilityStatement.rest.documentation [ fhir:value "POST [base] avec un Bundle. Bundle.type, entry.fullUrl et entry.request sont ignorés ; les entrées sans resourceType ou id sont écartées ; parmi les doublons par type/id, seul le premier est conservé. Répond 200 uniquement si chaque appel en aval a réussi, sinon 502 ; les écritures dans OpenCR ne sont pas annulées." ] ;
+     fhir:CapabilityStatement.rest.interaction [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.interaction.code [ fhir:value "transaction" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:CapabilityStatement.rest.mode [ fhir:value "client" ] ;
+     fhir:CapabilityStatement.rest.documentation [ fhir:value "Vers OpenCR, par OpenHIM `/CR/fhir` : GET Patient/{id}, puis PUT Patient/{id}. Lorsqu'un autre client OpenHIM (un DME) a déjà écrit le dossier, seuls les identifiants, extensions, téléphones et contacts manquants et (s'il n'y en a pas) une adresse sont ajoutés. Vers le SHR, par OpenHIM `/SHR/fhir` : POST d'un seul Bundle de transaction composé d'entrées PUT." ] ;
+     fhir:CapabilityStatement.rest.resource [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "Patient" ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "update" ]
+       ]
+     ] ;
+     fhir:CapabilityStatement.rest.interaction [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.interaction.code [ fhir:value "transaction" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/FHIRRouterMediator.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

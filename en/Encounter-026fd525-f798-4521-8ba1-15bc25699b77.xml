@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Encounter xmlns="http://hl7.org/fhir">
+  <id value="026fd525-f798-4521-8ba1-15bc25699b77"/>
+  <meta>
+    <tag>
+      <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+      <code value="00001"/>
+    </tag>
+    <tag>
+      <system value="http://fhir.openmrs.org/ext/encounter-tag"/>
+      <code value="visit"/>
+      <display value="Visit"/>
+    </tag>
+    <tag>
+      <system value="http://sedish-haiti.org/fhir/source"/>
+      <code value="consolidated-pipeline"/>
+    </tag>
+  </meta>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><p class="res-header-id"><b>Generated Narrative: Encounter 026fd525-f798-4521-8ba1-15bc25699b77</b></p><a name="026fd525-f798-4521-8ba1-15bc25699b77"> </a><a name="hc026fd525-f798-4521-8ba1-15bc25699b77"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Tags: <a href="CodeSystem-mspp-site.html">Site A (Details: MSPP site codes code 00001 = 'Site A')</a>, <a href="CodeSystem-openmrs-encounter-tag.html">Visit (Details: OpenMRS encounter tag code visit = 'Visit')</a>, <a href="CodeSystem-sedish-source.html">Consolidated pipeline (Details: SEDISH record source code consolidated-pipeline = 'Consolidated pipeline')</a></p></div><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-AMB">ActCode: AMB</a> (ambulatory)</p><p><b>subject</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>period</b>: 2026-11-20 09:40:00-0500 --&gt; 2026-11-20 12:05:00-0500</p><h3>Locations</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Location</b></td></tr><tr><td style="display: none">*</td><td><a href="Location-id-00001.html">Site A</a></td></tr></table></div>
+  </text>
+  <status value="finished"/>
+  <class>
+    <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+    <code value="AMB"/>
+  </class>
+  <subject>
+    <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    <type value="Patient"/>
+  </subject>
+  <period>
+    <start value="2026-11-20T09:40:00-05:00"/>
+    <end value="2026-11-20T12:05:00-05:00"/>
+  </period>
+  <location>
+    <location>
+      <reference value="Location/id-00001"/>
+      <type value="Location"/>
+      <display value="Site A"/>
+    </location>
+  </location>
+</Encounter>

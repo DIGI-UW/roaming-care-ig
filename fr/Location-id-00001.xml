@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Location xmlns="http://hl7.org/fhir">
+  <id value="id-00001"/>
+  <language value="fr"/>
+  <text>
+    <status value="generated"/><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : Localisation id-00001</b></p><a name="fr-id-00001"> </a><a name="fr-hcid-00001"> </a><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Site A</p><hr/><table class="grid"><tr><td style="background-color: #f3f5da" title="The status of the location">Status:</td><td colspan="3">Active</td></tr><tr><td style="background-color: #f3f5da" title="Physical location">Address:</td><td colspan="3">Port-au-Prince Ouest </td></tr></table></div>
+  </text>
+  <status value="active"/>
+  <name value="Site A"/>
+  <address>
+    <city value="Port-au-Prince"/>
+    <state value="Ouest"/>
+  </address>
+</Location>

@@ -1,0 +1,44 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "sedish-source",
+  "language" : "fr",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CodeSystem sedish-source</b></p><a name=\"fr-sedish-source\"> </a><a name=\"fr-hcsedish-source\"> </a><p>This case-sensitive code system <code>http://sedish-haiti.org/fhir/source</code> defines the following code:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Affichage</b></td><td><b>Définition</b></td><td><b>French (fr)</b></td></tr><tr><td style=\"white-space:nowrap\">consolidated-pipeline<a name=\"fr-sedish-source-consolidated-pipeline\"> </a></td><td>Consolidated pipeline</td><td>Écrit par le pipeline consolidé à partir de la base de données Consolidé.</td><td>Pipeline consolidé</td></tr></table></div>"
+  },
+  "url" : "http://sedish-haiti.org/fhir/source",
+  "version" : "0.1.0",
+  "name" : "SourceTagCodeSystem",
+  "title" : "Source des enregistrements SEDISH",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-08T14:36:12+00:00",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "Étiquettes que le pipeline consolidé ajoute à chaque ressource qu'il envoie, afin que ses enregistrements puissent être retrouvés (par exemple par la réconciliation, qui retire ce que la source ne produit plus).",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 1,
+  "concept" : [{
+    "code" : "consolidated-pipeline",
+    "display" : "Consolidated pipeline",
+    "definition" : "Écrit par le pipeline consolidé à partir de la base de données Consolidé.",
+    "designation" : [{
+      "language" : "fr",
+      "value" : "Pipeline consolidé"
+    }]
+  }]
+}

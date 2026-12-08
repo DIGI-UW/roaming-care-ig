@@ -1,0 +1,1012 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ImplementationGuide xmlns="http://hl7.org/fhir">
+  <id value="org.sedish-haiti.roamingcare"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><p class="res-header-id"><b>Generated Narrative: ImplementationGuide org.sedish-haiti.roamingcare</b></p><a name="org.sedish-haiti.roamingcare"> </a><a name="hcorg.sedish-haiti.roamingcare"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px">Language: en</p></div><h2>SEDISHRoamingCareImplementationGuide</h2><p>The official URL for this implementation guide is: </p><pre>https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare</pre><div><p>How patient identity and clinical records follow a patient between iSantePlus sites in Haiti through SEDISH: the real-time registration path (EMR to OpenHIM to OpenCR, with the golden record returned at registration), the scheduled consolidated path (site sync to the Consolidé database, the SQLMesh FHIR pipeline, the FHIR router, OpenCR and the Shared Health Record), and retrieval of a cross-site patient summary at another site.</p>
+</div></div>
+  </text>
+  <url value="https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare"/>
+  <version value="0.1.0"/>
+  <name value="SEDISHRoamingCareImplementationGuide"/>
+  <title value="SEDISH Roaming Care Implementation Guide"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-08T14:36:12+00:00"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)"/>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <description value="How patient identity and clinical records follow a patient between iSantePlus sites in Haiti through SEDISH: the real-time registration path (EMR to OpenHIM to OpenCR, with the golden record returned at registration), the scheduled consolidated path (site sync to the Consolidé database, the SQLMesh FHIR pipeline, the FHIR router, OpenCR and the Shared Health Record), and retrieval of a cross-site patient summary at another site."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <packageId value="org.sedish-haiti.roamingcare"/>
+  <license value="CC-BY-SA-4.0"/>
+  <fhirVersion value="4.0.1"/>
+  <dependsOn id="hl7tx">
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment">
+      <valueMarkdown value="Automatically added as a dependency - all IGs depend on HL7 Terminology"/>
+    </extension>
+    <uri value="http://terminology.hl7.org/ImplementationGuide/hl7.terminology"/>
+    <packageId value="hl7.terminology.r4"/>
+    <version value="7.5.0"/>
+  </dependsOn>
+  <dependsOn id="hl7ext">
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment">
+      <valueMarkdown value="Automatically added as a dependency - all IGs depend on the HL7 Extension Pack"/>
+    </extension>
+    <uri value="http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions"/>
+    <packageId value="hl7.fhir.uv.extensions.r4"/>
+    <version value="5.4.1"/>
+  </dependsOn>
+  <definition>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency">
+      <valueCode value="hl7.fhir.uv.tools.r4#1.3.1"/>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="copyrightyear"/>
+      </extension>
+      <extension url="value">
+        <valueString value="2026+"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="releaselabel"/>
+      </extension>
+      <extension url="value">
+        <valueString value="ci-build"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-publisher"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-license"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-jurisdiction"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-version"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="show-inherited-invariants"/>
+      </extension>
+      <extension url="value">
+        <valueString value="false"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="pin-canonicals"/>
+      </extension>
+      <extension url="value">
+        <valueString value="pin-multiples"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="i18n-default-lang"/>
+      </extension>
+      <extension url="value">
+        <valueString value="en"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="i18n-lang"/>
+      </extension>
+      <extension url="value">
+        <valueString value="fr"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="translation-sources"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/translations/fr"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="extension-domain"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.openmrs.org"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://sedish-haiti.org/fhir/mspp-site"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://sedish-haiti.org/fhir/source"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://fhir.openmrs.org/ext/encounter-tag"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://openclientregistry.org/fhir/cruid"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://openclientregistry.org/fhir/clientid"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://openhie.org/sedish/CodeSystem/ips-sections"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="special-url"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://isanteplus.org/openmrs/drug"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="autoload-resources"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-liquid-template"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template/liquid"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-liquid-template"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/liquid"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-image-source"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/images-source"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-image-source"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template/images-source"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-qa"/>
+      </extension>
+      <extension url="value">
+        <valueString value="temp/qa"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-temp"/>
+      </extension>
+      <extension url="value">
+        <valueString value="temp/pages"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-output"/>
+      </extension>
+      <extension url="value">
+        <valueString value="output"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-suppressed-warnings"/>
+      </extension>
+      <extension url="value">
+        <valueString value="input/ignoreWarnings.txt"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="path-history"/>
+      </extension>
+      <extension url="value">
+        <valueString value="https://digi-uw.github.io/roaming-care-ig/history.html"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="template-html"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template-page.html"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="template-md"/>
+      </extension>
+      <extension url="value">
+        <valueString value="template-page-md.html"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-contact"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-context"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-copyright"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="apply-wg"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="active-tables"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="fmm-definition"/>
+      </extension>
+      <extension url="value">
+        <valueString value="http://hl7.org/fhir/versions.html#maturity"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="propagate-status"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="excludelogbinaryformat"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <extension url="http://hl7.org/fhir/tools/StructureDefinition/ig-parameter">
+      <extension url="code">
+        <valueCode value="tabbed-snapshots"/>
+      </extension>
+      <extension url="value">
+        <valueString value="true"/>
+      </extension>
+    </extension>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Encounter"/>
+      </extension>
+      <reference>
+        <reference value="Encounter/084c3a13-8572-45ad-8f95-88c409059687"/>
+      </reference>
+      <name value="Adult first-visit encounter at Site A"/>
+      <description value="The adult first-visit form filled in during that visit. It is sent as an Encounter tagged `encounter`, part of the visit."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-encounter"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="NamingSystem"/>
+      </extension>
+      <reference>
+        <reference value="NamingSystem/BiometricNationalNamingSystem"/>
+      </reference>
+      <name value="Biometrics National Reference Code (fpnid)"/>
+      <description value="The national fingerprint identifier (fpnid) returned by the national biometric deduplication service and stored on the Biometrics National Reference Code identifier type (uuid `5a597bcc-26ad-11e8-b467-0ed5f89f718b`). OpenCR decision rule 1 links two records on this value alone. The pipeline sends it only for status UNIQUE or DOUBLON in `national_fingerprint_mapping`."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="NamingSystem"/>
+      </extension>
+      <reference>
+        <reference value="NamingSystem/CodeNationalNamingSystem"/>
+      </reference>
+      <name value="Code National"/>
+      <description value="The Code National OpenMRS identifier type (uuid `9fb4533d-4fd5-4276-875b-2ab41597f5dd`). The EMR generates a new local value when a patient is registered at a second site, so it does not identify a person across sites."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="NamingSystem"/>
+      </extension>
+      <reference>
+        <reference value="NamingSystem/CodePCNamingSystem"/>
+      </reference>
+      <name value="Code PC"/>
+      <description value="The Code PC OpenMRS identifier type. Unlike the other site identifier systems, no fhir2 migration seeds it on the EMR: it is sent only where the `fhir_patient_identifier_system` row was added by hand."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="NamingSystem"/>
+      </extension>
+      <reference>
+        <reference value="NamingSystem/CodeSTNamingSystem"/>
+      </reference>
+      <name value="Code ST"/>
+      <description value="The Code ST OpenMRS identifier type (uuid `d059f6d0-9e42-4760-8de1-8316b48bc5f1`)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CapabilityStatement"/>
+      </extension>
+      <reference>
+        <reference value="CapabilityStatement/ConsolidatedPipeline"/>
+      </reference>
+      <name value="Consolidated pipeline (client)"/>
+      <description value="The consolidated pipeline. On each cycle it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as its own OpenHIM client."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/consolidated-transaction-bundle"/>
+      </reference>
+      <name value="Consolidated pipeline transaction Bundle"/>
+      <description value="What the consolidated pipeline POSTs to OpenHIM `/consolidated/fhir`. Every entry&#xA;is a plain `PUT {type}/{id}` with no `fullUrl`; references between entries are literal `Type/id`. Each cycle sends&#xA;pages of up to 100 changed Patients, then one bundle per patient with changed clinical data (that Patient first,&#xA;then its changed resources), then every Location.&#xA;&#xA;The FHIR router ignores `Bundle.type`, `entry.fullUrl` and `entry.request`: it rebuilds each entry as `PUT&#xA;{type}/{id}`, so a sender has to use client-assigned ids and literal references."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CapabilityStatement"/>
+      </extension>
+      <reference>
+        <reference value="CapabilityStatement/FHIRRouterMediator"/>
+      </reference>
+      <name value="FHIR router mediator"/>
+      <description value="DIGI-UW/fhir-router-mediator, behind the OpenHIM channel `/consolidated/fhir` (POST). It splits each incoming bundle: every Patient is PUT to OpenCR one at a time, then, if the bundle has any clinical resource, the whole bundle (Patients included) is POSTed to the SHR as one transaction. It never rewrites references."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/isanteplus-drug"/>
+      </reference>
+      <name value="iSantePlus drug"/>
+      <description value="OpenMRS `drug.drug_id` values as sent by the pipeline for MedicationRequest and drug-valued Observations. Ids are local to the OpenMRS dictionary."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CapabilityStatement"/>
+      </extension>
+      <reference>
+        <reference value="CapabilityStatement/ISantePlusEMR"/>
+      </reference>
+      <name value="iSantePlus EMR (registry client)"/>
+      <description value="What an iSantePlus EMR does against OpenHIM `/CR/fhir` through its mpi-client and the iSantePlus registry search. All calls use HTTP Basic auth with the site's OpenHIM client (`mpi-client.msg.sendingApplication` / `mpi-client.security.authtoken`). The summary fetch from `/SHR/ips` is not a FHIR RESTful interaction; see Transactions and Endpoints."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="NamingSystem"/>
+      </extension>
+      <reference>
+        <reference value="NamingSystem/ISantePlusIdNamingSystem"/>
+      </reference>
+      <name value="iSantePlus ID"/>
+      <description value="The iSantePlus ID OpenMRS identifier type (uuid `05a29f94-c0ed-11e2-94be-8c13b969e334`). Issued per site, so the same value can belong to different people at different sites. Not unique across SEDISH."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+      </reference>
+      <name value="Marie Exemple at Site A, as the EMR sends it"/>
+      <description value="PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb from the Site A EMR (OpenHIM client isanteplus-00001), right after registration."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Patient"/>
+      </extension>
+      <reference>
+        <reference value="Patient/5cf6f96e-4b24-4459-b040-afb6d2878258"/>
+      </reference>
+      <name value="Marie Exemple at Site B, as the EMR sends it"/>
+      <description value="The patient registered again at Site B (OpenHIM client isanteplus-00002) after the clerk found her in the national registry. New local uuid, new local iSantePlus ID and Code National, new source key. OpenCR links it to the same golden record on the biometric national code."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="MedicationStatement"/>
+      </extension>
+      <reference>
+        <reference value="MedicationStatement/60eb4f70-7aa3-4580-9482-46aeb29ec822"/>
+      </reference>
+      <name value="Medication recorded on a form"/>
+      <description value="Acetaminophen recorded on a form, 500 mg three times a day for 5 days, with the dosage as the form's text."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationstatement"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/mspp-site"/>
+      </reference>
+      <name value="MSPP site codes"/>
+      <description value="MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. The codes listed are placeholders for this guide's examples; the code system holds every MSPP facility code."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CapabilityStatement"/>
+      </extension>
+      <reference>
+        <reference value="CapabilityStatement/OpenCRviaOpenHIM"/>
+      </reference>
+      <name value="OpenCR as SEDISH uses it"/>
+      <description value="The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `/CR/fhir` (GET, POST, PUT). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/opencr-clientid"/>
+      </reference>
+      <name value="OpenCR client id tag"/>
+      <description value="Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001`, or the pipeline's client). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/opencr-cruid"/>
+      </reference>
+      <name value="OpenCR CRUID tag"/>
+      <description value="Tag OpenCR adds to the Patient it returns from a write (never to the stored record). The code is the id of the golden record (the CRUID). The code system has no fixed codes."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/opencr-golden-search"/>
+      </reference>
+      <name value="OpenCR: golden record with its site records"/>
+      <description value="Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&amp;_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Site A record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the pipeline's client id; the EMR registry search shows the site from that tag. The next EMR save at Site A replaces `meta.tag` and drops them again. The Site B record was never enriched and has no site tag."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/openmrs-encounter-tag"/>
+      </reference>
+      <name value="OpenMRS encounter tag"/>
+      <description value="The tag OpenMRS fhir2 puts on an Encounter to tell an OpenMRS encounter from an OpenMRS visit, both of which it maps to FHIR Encounter. The pipeline copies it."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="AllergyIntolerance"/>
+      </extension>
+      <reference>
+        <reference value="AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3"/>
+      </reference>
+      <name value="Penicillin allergy"/>
+      <description value="An active penicillin allergy with a rash, both coded by OpenMRS concept uuids with no system."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-allergyintolerance"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/consolidated-bundle-site-a"/>
+      </reference>
+      <name value="Pipeline bundle for Marie Exemple at Site A"/>
+      <description value="One per-patient clinical bundle as the pipeline POSTs it to OpenHIM /consolidated/fhir: the Patient first, then the resources that changed since the last cycle. The pipeline sends no `fullUrl`; this example adds one so that it validates."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/consolidated-transaction-bundle"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="MedicationRequest"/>
+      </extension>
+      <reference>
+        <reference value="MedicationRequest/medreq-9738136e722335da2d854336fbff8676"/>
+      </reference>
+      <name value="Prescription"/>
+      <description value="A prescription for iSantePlus drug 78, one tablet a day for 30 days. Its id is derived from its content."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationrequest"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-allergyintolerance"/>
+      </reference>
+      <name value="SEDISH AllergyIntolerance"/>
+      <description value="An OpenMRS allergy. Coded allergens carry the concept uuid; non-coded allergens are sent as `code.text` only."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-condition"/>
+      </reference>
+      <name value="SEDISH Condition"/>
+      <description value="A diagnosis from iSantePlus's derived `diagnosis` table, as an encounter diagnosis. The id is derived from its content, so a changed diagnosis date produces a new Condition."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-encounter"/>
+      </reference>
+      <name value="SEDISH Encounter"/>
+      <description value="An OpenMRS encounter, tagged `encounter` as OpenMRS fhir2 does."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-immunization"/>
+      </reference>
+      <name value="SEDISH Immunization"/>
+      <description value="A vaccination recorded as an obs group (concepts 1421 or 509165705 with a vaccine in concept 984), recomposed by the pipeline."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/sedish-ips-sections"/>
+      </reference>
+      <name value="SEDISH IPS local sections"/>
+      <description value="Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-location"/>
+      </reference>
+      <name value="SEDISH Location (site)"/>
+      <description value="An iSantePlus site, built by the pipeline from Consolidé `locations`. One per MSPP facility code; all of them are re-sent on every pipeline cycle. Its id is not the EMR's Location uuid."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-medicationrequest"/>
+      </reference>
+      <name value="SEDISH MedicationRequest"/>
+      <description value="A prescription from iSantePlus's derived `patient_prescription` table. The drug is coded with the local iSantePlus drug id. Two prescriptions of the same drug in one encounter at one location get the same id."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-medicationstatement"/>
+      </reference>
+      <name value="SEDISH MedicationStatement"/>
+      <description value="A medication recorded on a form as an obs group (concepts 1442, 163711, 1281, 160741), recomposed by the pipeline. Dosage is a text join of strength, frequency and duration."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-observation"/>
+      </reference>
+      <name value="SEDISH Observation"/>
+      <description value="An OpenMRS obs. Obs groups become an Observation with `hasMember`. Demographic and&#xA;social concepts that duplicate Patient data, and the obs groups the pipeline turns into Immunization and&#xA;MedicationStatement, are not sent. Numeric values carry no unit."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-patient"/>
+      </reference>
+      <name value="SEDISH Patient"/>
+      <description value="A site-local patient record as SEDISH exchanges it: one OpenMRS patient at one iSantePlus site. Both feeds&#xA;send this shape to OpenCR, the EMR in real time (SEDISH Patient (EMR real-time feed)) and the consolidated&#xA;pipeline on a schedule (SEDISH Patient (consolidated pipeline)). It is never the golden record.&#xA;&#xA;`Patient.id` is the OpenMRS person uuid. The consolidated database keeps the EMR's uuid, so both feeds PUT&#xA;the same `Patient/{id}`, and the source key makes them one OpenCR source record.&#xA;&#xA;The elements marked must-support are what OpenCR's decision rules read: the biometric national code (rule 1),&#xA;official given and family name, gender and birth date (rules 2 and 5), the mother's name in&#xA;`contact.name.text` (rule 3) and the phone in `telecom` (rule 4)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-patient-consolidated"/>
+      </reference>
+      <name value="SEDISH Patient (consolidated pipeline)"/>
+      <description value="The Patient the consolidated pipeline builds from&#xA;the Consolidé database for each `(mspp_code, patient_id)` and sends to the FHIR router, which PUTs it to OpenCR.&#xA;If an EMR already wrote that OpenCR record, the router only adds what is missing (identifiers, extensions, phone,&#xA;contacts, and an address when the record has none) and never replaces it.&#xA;&#xA;Differences from the EMR feed: it carries the MSPP site tag and the pipeline source tag; it sends the biometric&#xA;national code from `national_fingerprint_mapping` (only status UNIQUE or DOUBLON) instead of the EMR's identifier;&#xA;identifier systems are matched by identifier type name, so a site whose type is named differently sends no&#xA;identifier of that type."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-patient-emr"/>
+      </reference>
+      <name value="SEDISH Patient (EMR real-time feed)"/>
+      <description value="The Patient the iSantePlus EMR's mpi-client (`santedb-mpiclient` with `mpi-client.endpoint.format=fhir`) PUTs to&#xA;OpenHIM `/CR/fhir/Patient/{id}` after every patient save and every encounter save that has observations.&#xA;It is OpenMRS fhir2's PatientTranslator output, then:&#xA;&#xA;* identifiers with no `system`, with a blank or uuid-shaped value, or repeating a system already seen are dropped,&#xA;  so only identifier types with a `fhir_patient_identifier_system` row survive;&#xA;* the source key `{registration.msppCode}-{patient_id}` is appended (omitted when `registration.msppCode` is blank,&#xA;  in which case OpenCR rejects the record);&#xA;* the phone, mother's name, birthplace and registration contacts are added from person attributes and obs.&#xA;&#xA;The EMR sets no `meta.tag`: OpenCR tags the record with the OpenHIM client id that wrote it."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CodeSystem"/>
+      </extension>
+      <reference>
+        <reference value="CodeSystem/sedish-source"/>
+      </reference>
+      <name value="SEDISH record source"/>
+      <description value="Tags the consolidated pipeline adds to every resource it sends, so its records can be found again (for example by reconciliation, which retracts what the source no longer produces)."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="NamingSystem"/>
+      </extension>
+      <reference>
+        <reference value="NamingSystem/SourceKeyNamingSystem"/>
+      </reference>
+      <name value="SEDISH source key"/>
+      <description value="The key SEDISH uses to say which site-local patient record a Patient is: `{MSPP site code}-{OpenMRS patient_id}`, for example `00001-1234`. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's `internalid` systems, and the SHR's `/ips/Patient/source-key/{key}` lookup key."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/sedish-visit"/>
+      </reference>
+      <name value="SEDISH Visit"/>
+      <description value="An OpenMRS visit, sent as an Encounter tagged `visit` the way OpenMRS fhir2 does it. Encounters of the visit point to it through `partOf`."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="CapabilityStatement"/>
+      </extension>
+      <reference>
+        <reference value="CapabilityStatement/SharedHealthRecord"/>
+      </reference>
+      <name value="Shared Health Record"/>
+      <description value="The SHR mediator in front of HAPI FHIR, behind the OpenHIM channel `^/SHR/fhir.*$`. Runs with mpiLinkOnly: Patients are reduced to SHR Patient stubs linked to their golden record; clinical resources are stored unchanged and keep their site-local subject. The consolidated summary at `/SHR/ips` is described in Transactions and Endpoints."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="StructureDefinition:resource"/>
+      </extension>
+      <reference>
+        <reference value="StructureDefinition/shr-patient-stub"/>
+      </reference>
+      <name value="SHR Patient stub"/>
+      <description value="What the Shared Health Record stores for a patient. The SHR mediator runs with `mpiLinkOnly: true`: on every&#xA;incoming bundle it looks each Patient up in OpenCR identifier by identifier, in the order sent, and stops at the&#xA;first identifier that finds a golden record (which can be another person's when that identifier is not unique;&#xA;see Known Issues). It adds a `refer` link to that golden record, and strips everything else, so no demographics are stored in the SHR. In the same transaction it adds a&#xA;stub for the golden record itself, tagged with the OpenCR golden-record code and no tag system.&#xA;&#xA;Clinical resources keep referring to the site-local `Patient/{id}`. Golden-record grouping happens only when the&#xA;summary is read."/>
+      <exampleBoolean value="false"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Bundle"/>
+      </extension>
+      <reference>
+        <reference value="Bundle/shr-store-transaction-site-a"/>
+      </reference>
+      <name value="SHR: what it stores in HAPI"/>
+      <description value="The transaction the SHR mediator sends to HAPI after receiving the router's bundle for Marie Exemple at Site A: the Patient reduced to a stub with a refer link, a stub for the golden record (tag code only, no system), and the clinical resources unchanged, still referring to Patient/93f54453-8b22-4fb9-af60-ac887fead6fb."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Location"/>
+      </extension>
+      <reference>
+        <reference value="Location/id-00001"/>
+      </reference>
+      <name value="Site A"/>
+      <description value="The Site A site, MSPP code 00001."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-location"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Condition"/>
+      </extension>
+      <reference>
+        <reference value="Condition/cond-8979cc0077452047892132bcee656af0"/>
+      </reference>
+      <name value="Tuberculosis diagnosis"/>
+      <description value="A confirmed tuberculosis diagnosis, coded by an OpenMRS concept uuid with no system. Its id is derived from its content."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-condition"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Immunization"/>
+      </extension>
+      <reference>
+        <reference value="Immunization/a5694210-e2e2-4768-87a6-f353ff275585"/>
+      </reference>
+      <name value="Vaccination"/>
+      <description value="A first BCG dose given during the encounter."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-immunization"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Encounter"/>
+      </extension>
+      <reference>
+        <reference value="Encounter/026fd525-f798-4521-8ba1-15bc25699b77"/>
+      </reference>
+      <name value="Visit at Site A"/>
+      <description value="Marie Exemple's visit at Site A, which groups the encounters there. It is sent as an Encounter tagged `visit`."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-visit"/>
+    </resource>
+    <resource>
+      <extension url="http://hl7.org/fhir/tools/StructureDefinition/resource-information">
+        <valueString value="Observation"/>
+      </extension>
+      <reference>
+        <reference value="Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+      </reference>
+      <name value="Weight"/>
+      <description value="A weight of 61.5 kg recorded on that form, coded by an OpenMRS concept uuid with no system."/>
+      <exampleCanonical value="https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-observation"/>
+    </resource>
+    <page>
+      <nameUrl value="toc.html"/>
+      <title value="Table of Contents"/>
+      <generation value="html"/>
+      <page>
+        <nameUrl value="index.html"/>
+        <title value="Home"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="background.html"/>
+        <title value="Background"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="architecture.html"/>
+        <title value="Architecture and Actors"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="workflows.html"/>
+        <title value="Workflows"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="api.html"/>
+        <title value="Transactions and Endpoints"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="identifiers.html"/>
+        <title value="Identifiers, Tags and Code Systems"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="configuration.html"/>
+        <title value="Deployment Configuration"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="security.html"/>
+        <title value="Security and Privacy"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="known-issues.html"/>
+        <title value="Known Issues"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="downloads.html"/>
+        <title value="Downloads"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="changes.html"/>
+        <title value="Change Log"/>
+        <generation value="markdown"/>
+      </page>
+      <page>
+        <nameUrl value="translationinfo.html"/>
+        <title value="About the Translation"/>
+        <generation value="markdown"/>
+      </page>
+    </page>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/capabilities"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/examples"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/extensions"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/models"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/operations"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/profiles"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/resources"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/vocabulary"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/maps"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/testing"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="input/history"/>
+    </parameter>
+    <parameter>
+      <code value="path-resource"/>
+      <value value="fsh-generated/resources"/>
+    </parameter>
+    <parameter>
+      <code value="path-pages"/>
+      <value value="template/config"/>
+    </parameter>
+    <parameter>
+      <code value="path-pages"/>
+      <value value="input/assets"/>
+    </parameter>
+    <parameter>
+      <code value="path-pages"/>
+      <value value="input/images"/>
+    </parameter>
+    <parameter>
+      <code value="path-tx-cache"/>
+      <value value="input-cache/txcache"/>
+    </parameter>
+  </definition>
+</ImplementationGuide>

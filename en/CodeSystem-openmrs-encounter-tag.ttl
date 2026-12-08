@@ -1,0 +1,74 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CodeSystem/openmrs-encounter-tag> a fhir:CodeSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "openmrs-encounter-tag"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem openmrs-encounter-tag</b></p><a name=\"openmrs-encounter-tag\"> </a><a name=\"hcopenmrs-encounter-tag\"> </a><p>This case-sensitive code system <code>http://fhir.openmrs.org/ext/encounter-tag</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>French (fr)</b></td></tr><tr><td style=\"white-space:nowrap\">encounter<a name=\"openmrs-encounter-tag-encounter\"> </a></td><td>Encounter</td><td>An OpenMRS encounter.</td><td>Rencontre</td></tr><tr><td style=\"white-space:nowrap\">visit<a name=\"openmrs-encounter-tag-visit\"> </a></td><td>Visit</td><td>An OpenMRS visit. Encounters point to it through Encounter.partOf.</td><td>Visite</td></tr></table></div>"
+  ] ;
+  fhir:CodeSystem.url [ fhir:value "http://fhir.openmrs.org/ext/encounter-tag"] ;
+  fhir:CodeSystem.version [ fhir:value "0.1.0"] ;
+  fhir:CodeSystem.name [ fhir:value "OpenMRSEncounterTagCodeSystem"] ;
+  fhir:CodeSystem.title [ fhir:value "OpenMRS encounter tag"] ;
+  fhir:CodeSystem.status [ fhir:value "active"] ;
+  fhir:CodeSystem.experimental [ fhir:value "false"^^xsd:boolean] ;
+  fhir:CodeSystem.date [ fhir:value "2026-12-08T14:36:12+00:00"^^xsd:dateTime] ;
+  fhir:CodeSystem.publisher [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)"] ;
+  fhir:CodeSystem.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://github.com/DIGI-UW" ]
+     ]
+  ] ;
+  fhir:CodeSystem.description [ fhir:value "The tag OpenMRS fhir2 puts on an Encounter to tell an OpenMRS encounter from an OpenMRS visit, both of which it maps to FHIR Encounter. The pipeline copies it."] ;
+  fhir:CodeSystem.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "HT" ] ;
+       fhir:Coding.display [ fhir:value "Haiti" ]
+     ]
+  ] ;
+  fhir:CodeSystem.caseSensitive [ fhir:value "true"^^xsd:boolean] ;
+  fhir:CodeSystem.content [ fhir:value "complete"] ;
+  fhir:CodeSystem.count [ fhir:value "2"^^xsd:nonNegativeInteger] ;
+  fhir:CodeSystem.concept [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "encounter" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Encounter" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "An OpenMRS encounter." ] ;
+     fhir:CodeSystem.concept.designation [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.designation.language [ fhir:value "fr" ] ;
+       fhir:CodeSystem.concept.designation.value [ fhir:value "Rencontre" ]
+     ]
+  ], [
+     fhir:index -1 ;
+     fhir:CodeSystem.concept.code [ fhir:value "visit" ] ;
+     fhir:CodeSystem.concept.display [ fhir:value "Visit" ] ;
+     fhir:CodeSystem.concept.definition [ fhir:value "An OpenMRS visit. Encounters point to it through Encounter.partOf." ] ;
+     fhir:CodeSystem.concept.designation [
+       fhir:index -1 ;
+       fhir:CodeSystem.concept.designation.language [ fhir:value "fr" ] ;
+       fhir:CodeSystem.concept.designation.value [ fhir:value "Visite" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CodeSystem/openmrs-encounter-tag.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

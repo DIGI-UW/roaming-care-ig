@@ -1,0 +1,34 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "isanteplus-drug",
+  "language" : "fr",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CodeSystem isanteplus-drug</b></p><a name=\"fr-isanteplus-drug\"> </a><a name=\"fr-hcisanteplus-drug\"> </a><p>This case-sensitive code system <code>http://isanteplus.org/openmrs/drug</code> defines codes, but no codes are represented here</p></div>"
+  },
+  "url" : "http://isanteplus.org/openmrs/drug",
+  "version" : "0.1.0",
+  "name" : "ISantePlusDrugCodeSystem",
+  "title" : "Médicament iSantePlus",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-08T14:36:12+00:00",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "Valeurs OpenMRS `drug.drug_id` telles qu'envoyées par le pipeline pour MedicationRequest et pour les Observations dont la valeur est un médicament. Les id sont propres au dictionnaire OpenMRS.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "not-present"
+}

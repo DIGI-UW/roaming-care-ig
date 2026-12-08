@@ -1,0 +1,123 @@
+{
+  "resourceType" : "Bundle",
+  "id" : "shr-store-transaction-site-a",
+  "language" : "fr",
+  "type" : "transaction",
+  "entry" : [{
+    "fullUrl" : "https://openhimcore.example.org/SHR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+    "resource" : {
+      "resourceType" : "Patient",
+      "id" : "93f54453-8b22-4fb9-af60-ac887fead6fb",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://sedish-haiti.org/fhir/mspp-site",
+          "code" : "00001",
+          "display" : "Site A"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/source",
+          "code" : "consolidated-pipeline"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "identifier" : [{
+        "system" : "http://sedish-haiti.org/fhir/source-key",
+        "value" : "00001-1234"
+      },
+      {
+        "system" : "http://isanteplus.org/openmrs/fhir2/3-isanteplus-id",
+        "value" : "1012R"
+      },
+      {
+        "system" : "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code",
+        "value" : "FP-000418273"
+      }],
+      "active" : true,
+      "link" : [{
+        "other" : {
+          "reference" : "Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
+        },
+        "type" : "refer"
+      }]
+    },
+    "request" : {
+      "method" : "PUT",
+      "url" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
+    }
+  },
+  {
+    "fullUrl" : "https://openhimcore.example.org/SHR/fhir/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f",
+    "resource" : {
+      "resourceType" : "Observation",
+      "id" : "13b9c147-fe21-4885-8687-1e153ca7a89f",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://sedish-haiti.org/fhir/mspp-site",
+          "code" : "00001"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/source",
+          "code" : "consolidated-pipeline"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "status" : "final",
+      "category" : [{
+        "coding" : [{
+          "system" : "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code" : "exam"
+        }]
+      }],
+      "code" : {
+        "coding" : [{
+          "code" : "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "display" : "Weight (kg)"
+        }],
+        "text" : "Weight (kg)"
+      },
+      "subject" : {
+        "reference" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+        "type" : "Patient"
+      },
+      "encounter" : {
+        "reference" : "Encounter/084c3a13-8572-45ad-8f95-88c409059687"
+      },
+      "effectiveDateTime" : "2026-11-20T10:15:00-05:00",
+      "issued" : "2026-11-20T10:31:12-05:00",
+      "valueQuantity" : {
+        "value" : 61.5
+      }
+    },
+    "request" : {
+      "method" : "PUT",
+      "url" : "Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"
+    }
+  },
+  {
+    "fullUrl" : "https://openhimcore.example.org/SHR/fhir/Patient/f8205aeb-963e-45c8-9068-38c2a1280242",
+    "resource" : {
+      "resourceType" : "Patient",
+      "id" : "f8205aeb-963e-45c8-9068-38c2a1280242",
+      "meta" : {
+        "tag" : [{
+          "code" : "5c827da5-4858-4f3d-a50c-62ece001efea"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "active" : true
+    },
+    "request" : {
+      "method" : "PUT",
+      "url" : "Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
+    }
+  }]
+}

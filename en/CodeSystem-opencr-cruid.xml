@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="opencr-cruid"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><p class="res-header-id"><b>Generated Narrative: CodeSystem opencr-cruid</b></p><a name="opencr-cruid"> </a><a name="hcopencr-cruid"> </a><p>This case-sensitive code system <code>http://openclientregistry.org/fhir/cruid</code> defines codes, but no codes are represented here</p></div>
+  </text>
+  <url value="http://openclientregistry.org/fhir/cruid"/>
+  <version value="0.1.0"/>
+  <name value="CruidTagCodeSystem"/>
+  <title value="OpenCR CRUID tag"/>
+  <status value="active"/>
+  <experimental value="false"/>
+  <date value="2026-12-08T14:36:12+00:00"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)"/>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <description value="Tag OpenCR adds to the Patient it returns from a write (never to the stored record). The code is the id of the golden record (the CRUID). The code system has no fixed codes."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="not-present"/>
+</CodeSystem>

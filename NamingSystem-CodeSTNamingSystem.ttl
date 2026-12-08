@@ -1,0 +1,121 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeSTNamingSystem> a fhir:NamingSystem ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "CodeSTNamingSystem"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xmlns=\"http://www.w3.org/1999/xhtml\"><div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: NamingSystem CodeSTNamingSystem</b></p><a name=\"CodeSTNamingSystem\"> </a><a name=\"hcCodeSTNamingSystem\"> </a><h3>Summary</h3><table class=\"grid\"><tr><td>Defining URL</td><td>https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeSTNamingSystem</td></tr><tr><td>Version</td><td>0.1.0</td></tr><tr><td>Name</td><td>CodeST</td></tr><tr><td>Status</td><td>active</td></tr><tr><td>Definition</td><td><div><p>The Code ST OpenMRS identifier type (uuid <code>d059f6d0-9e42-4760-8de1-8316b48bc5f1</code>).</p>\n</div></td></tr><tr><td>Publisher</td><td>Digital Initiatives Group, University of Washington (DIGI)</td></tr></table><h3>Identifiers</h3><table class=\"grid\"><tr><td><b>Type</b></td><td><b>Value</b></td><td><b>Preferred</b></td></tr><tr><td>URI</td><td>http://isanteplus.org/openmrs/fhir2/6-code-st</td><td>true</td></tr></table></div><div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : SystèmeDeNommage CodeSTNamingSystem</b></p><a name=\"fr-CodeSTNamingSystem\"> </a><a name=\"fr-hcCodeSTNamingSystem\"> </a><h3>Résumé</h3><table class=\"grid\"><tr><td>URL de définition</td><td>https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeSTNamingSystem</td></tr><tr><td>Version</td><td>0.1.0</td></tr><tr><td>Nom</td><td>CodeST</td></tr><tr><td>Statut</td><td>active</td></tr><tr><td>Définition</td><td><div><p>The Code ST OpenMRS identifier type (uuid <code>d059f6d0-9e42-4760-8de1-8316b48bc5f1</code>).</p>\n</div></td></tr><tr><td>Éditeur</td><td>Digital Initiatives Group, University of Washington (DIGI)</td></tr></table><h3>Identifiants</h3><table class=\"grid\"><tr><td><b>Type</b></td><td><b>Valeur</b></td><td><b>Préféré</b></td></tr><tr><td>URI</td><td>http://isanteplus.org/openmrs/fhir2/6-code-st</td><td>true</td></tr></table></div></div>"
+  ] ;
+  fhir:DomainResource.extension [
+     fhir:index 0 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url" ] ;
+     fhir:Extension.valueUri [ fhir:value "https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeSTNamingSystem" ]
+  ], [
+     fhir:index 1 ;
+     fhir:Extension.url [ fhir:value "http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version" ] ;
+     fhir:Extension.valueString [ fhir:value "0.1.0" ]
+  ] ;
+  fhir:NamingSystem.name [
+     fhir:value "CodeST" ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeST" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:NamingSystem.status [ fhir:value "active"] ;
+  fhir:NamingSystem.kind [ fhir:value "identifier"] ;
+  fhir:NamingSystem.date [ fhir:value "2026-12-04"^^xsd:date] ;
+  fhir:NamingSystem.publisher [
+     fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:NamingSystem.contact [
+     fhir:index 0 ;
+     fhir:ContactDetail.name [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index 0 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://github.com/DIGI-UW" ]
+     ]
+  ] ;
+  fhir:NamingSystem.description [
+     fhir:value "The Code ST OpenMRS identifier type (uuid `d059f6d0-9e42-4760-8de1-8316b48bc5f1`)." ;
+     fhir:Element.extension [
+       fhir:index 0 ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Extension.url [ fhir:value "lang" ] ;
+         fhir:Extension.valueCode [ fhir:value "fr" ]
+       ], [
+         fhir:index 1 ;
+         fhir:Extension.url [ fhir:value "content" ] ;
+         fhir:Extension.valueString [ fhir:value "Le type d'identifiant OpenMRS Code ST (uuid `d059f6d0-9e42-4760-8de1-8316b48bc5f1`)." ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+     ]
+  ] ;
+  fhir:NamingSystem.jurisdiction [
+     fhir:index 0 ;
+     fhir:CodeableConcept.coding [
+       fhir:index 0 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "HT" ] ;
+       fhir:Coding.display [ fhir:value "Haiti" ]
+     ]
+  ] ;
+  fhir:NamingSystem.uniqueId [
+     fhir:index 0 ;
+     fhir:NamingSystem.uniqueId.type [ fhir:value "uri" ] ;
+     fhir:NamingSystem.uniqueId.value [
+       fhir:value "http://isanteplus.org/openmrs/fhir2/6-code-st" ;
+       fhir:Element.extension [
+         fhir:index 0 ;
+         fhir:Element.extension [
+           fhir:index 0 ;
+           fhir:Extension.url [ fhir:value "lang" ] ;
+           fhir:Extension.valueCode [ fhir:value "fr" ]
+         ], [
+           fhir:index 1 ;
+           fhir:Extension.url [ fhir:value "content" ] ;
+           fhir:Extension.valueString [ fhir:value "http://isanteplus.org/openmrs/fhir2/6-code-st" ]
+         ] ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/StructureDefinition/translation" ]
+       ]
+     ] ;
+     fhir:NamingSystem.uniqueId.preferred [ fhir:value "true"^^xsd:boolean ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeSTNamingSystem.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

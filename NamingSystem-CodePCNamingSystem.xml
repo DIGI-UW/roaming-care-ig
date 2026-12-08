@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<NamingSystem xmlns="http://hl7.org/fhir">
+  <id value="CodePCNamingSystem"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><p class="res-header-id"><b>Generated Narrative: NamingSystem CodePCNamingSystem</b></p><a name="CodePCNamingSystem"> </a><a name="hcCodePCNamingSystem"> </a><h3>Summary</h3><table class="grid"><tr><td>Defining URL</td><td>https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodePCNamingSystem</td></tr><tr><td>Version</td><td>0.1.0</td></tr><tr><td>Name</td><td>CodePC</td></tr><tr><td>Status</td><td>active</td></tr><tr><td>Definition</td><td><div><p>The Code PC OpenMRS identifier type. Unlike the other site identifier systems, no fhir2 migration seeds it on the EMR: it is sent only where the <code>fhir_patient_identifier_system</code> row was added by hand.</p>
+</div></td></tr><tr><td>Publisher</td><td>Digital Initiatives Group, University of Washington (DIGI)</td></tr></table><h3>Identifiers</h3><table class="grid"><tr><td><b>Type</b></td><td><b>Value</b></td><td><b>Preferred</b></td></tr><tr><td>URI</td><td>http://isanteplus.org/openmrs/fhir2/9-code-pc</td><td>true</td></tr></table></div><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : SystèmeDeNommage CodePCNamingSystem</b></p><a name="fr-CodePCNamingSystem"> </a><a name="fr-hcCodePCNamingSystem"> </a><h3>Résumé</h3><table class="grid"><tr><td>URL de définition</td><td>https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodePCNamingSystem</td></tr><tr><td>Version</td><td>0.1.0</td></tr><tr><td>Nom</td><td>CodePC</td></tr><tr><td>Statut</td><td>active</td></tr><tr><td>Définition</td><td><div><p>The Code PC OpenMRS identifier type. Unlike the other site identifier systems, no fhir2 migration seeds it on the EMR: it is sent only where the <code>fhir_patient_identifier_system</code> row was added by hand.</p>
+</div></td></tr><tr><td>Éditeur</td><td>Digital Initiatives Group, University of Washington (DIGI)</td></tr></table><h3>Identifiants</h3><table class="grid"><tr><td><b>Type</b></td><td><b>Valeur</b></td><td><b>Préféré</b></td></tr><tr><td>URI</td><td>http://isanteplus.org/openmrs/fhir2/9-code-pc</td><td>true</td></tr></table></div></div>
+  </text>
+  <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url">
+    <valueUri value="https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodePCNamingSystem"/>
+  </extension>
+  <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version">
+    <valueString value="0.1.0"/>
+  </extension>
+  <name value="CodePC">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="CodePC"/>
+      </extension>
+    </extension>
+  </name>
+  <status value="active"/>
+  <kind value="identifier"/>
+  <date value="2026-12-04"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="Digital Initiatives Group, University of Washington (DIGI)"/>
+      </extension>
+    </extension>
+  </publisher>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <description value="The Code PC OpenMRS identifier type. Unlike the other site identifier systems, no fhir2 migration seeds it on the EMR: it is sent only where the `fhir_patient_identifier_system` row was added by hand.">
+    <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+      <extension url="lang">
+        <valueCode value="fr"/>
+      </extension>
+      <extension url="content">
+        <valueString value="Le type d'identifiant OpenMRS Code PC. Contrairement aux autres systèmes d'identifiants de site, aucune migration fhir2 ne l'initialise sur le DME : il n'est envoyé que là où la ligne `fhir_patient_identifier_system` a été ajoutée manuellement."/>
+      </extension>
+    </extension>
+  </description>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <uniqueId>
+    <type value="uri"/>
+    <value value="http://isanteplus.org/openmrs/fhir2/9-code-pc">
+      <extension url="http://hl7.org/fhir/StructureDefinition/translation">
+        <extension url="lang">
+          <valueCode value="fr"/>
+        </extension>
+        <extension url="content">
+          <valueString value="http://isanteplus.org/openmrs/fhir2/9-code-pc"/>
+        </extension>
+      </extension>
+    </value>
+    <preferred value="true"/>
+  </uniqueId>
+</NamingSystem>

@@ -1,0 +1,1384 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare> a fhir:ImplementationGuide ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "org.sedish-haiti.roamingcare"] ;
+  fhir:Resource.language [ fhir:value "en"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: ImplementationGuide org.sedish-haiti.roamingcare</b></p><a name=\"org.sedish-haiti.roamingcare\"> </a><a name=\"hcorg.sedish-haiti.roamingcare\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\">Language: en</p></div><h2>SEDISHRoamingCareImplementationGuide</h2><p>The official URL for this implementation guide is: </p><pre>https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare</pre><div><p>How patient identity and clinical records follow a patient between iSantePlus sites in Haiti through SEDISH: the real-time registration path (EMR to OpenHIM to OpenCR, with the golden record returned at registration), the scheduled consolidated path (site sync to the Consolidé database, the SQLMesh FHIR pipeline, the FHIR router, OpenCR and the Shared Health Record), and retrieval of a cross-site patient summary at another site.</p>\n</div></div>"
+  ] ;
+  fhir:ImplementationGuide.url [ fhir:value "https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare"] ;
+  fhir:ImplementationGuide.version [ fhir:value "0.1.0"] ;
+  fhir:ImplementationGuide.name [ fhir:value "SEDISHRoamingCareImplementationGuide"] ;
+  fhir:ImplementationGuide.title [ fhir:value "SEDISH Roaming Care Implementation Guide"] ;
+  fhir:ImplementationGuide.status [ fhir:value "draft"] ;
+  fhir:ImplementationGuide.experimental [ fhir:value "false"^^xsd:boolean] ;
+  fhir:ImplementationGuide.date [ fhir:value "2026-12-08T14:36:12+00:00"^^xsd:dateTime] ;
+  fhir:ImplementationGuide.publisher [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)"] ;
+  fhir:ImplementationGuide.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://github.com/DIGI-UW" ]
+     ]
+  ] ;
+  fhir:ImplementationGuide.description [ fhir:value "How patient identity and clinical records follow a patient between iSantePlus sites in Haiti through SEDISH: the real-time registration path (EMR to OpenHIM to OpenCR, with the golden record returned at registration), the scheduled consolidated path (site sync to the Consolidé database, the SQLMesh FHIR pipeline, the FHIR router, OpenCR and the Shared Health Record), and retrieval of a cross-site patient summary at another site."] ;
+  fhir:ImplementationGuide.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "HT" ] ;
+       fhir:Coding.display [ fhir:value "Haiti" ]
+     ]
+  ] ;
+  fhir:ImplementationGuide.packageId [ fhir:value "org.sedish-haiti.roamingcare"] ;
+  fhir:ImplementationGuide.license [ fhir:value "CC-BY-SA-4.0"] ;
+  fhir:ImplementationGuide.fhirVersion [
+     fhir:value "4.0.1" ;
+     fhir:index -1
+  ] ;
+  fhir:ImplementationGuide.dependsOn [
+     fhir:index -1 ;
+     fhir:Element.id [ fhir:value "hl7tx" ] ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment" ] ;
+       fhir:Extension.valueMarkdown [ fhir:value "Automatically added as a dependency - all IGs depend on HL7 Terminology" ]
+     ] ;
+     fhir:ImplementationGuide.dependsOn.uri [
+       fhir:value "http://terminology.hl7.org/ImplementationGuide/hl7.terminology" ;
+       fhir:link <http://terminology.hl7.org/ImplementationGuide/hl7.terminology>
+     ] ;
+     fhir:ImplementationGuide.dependsOn.packageId [ fhir:value "hl7.terminology.r4" ] ;
+     fhir:ImplementationGuide.dependsOn.version [ fhir:value "7.5.0" ]
+  ], [
+     fhir:index -1 ;
+     fhir:Element.id [ fhir:value "hl7ext" ] ;
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/implementationguide-dependency-comment" ] ;
+       fhir:Extension.valueMarkdown [ fhir:value "Automatically added as a dependency - all IGs depend on the HL7 Extension Pack" ]
+     ] ;
+     fhir:ImplementationGuide.dependsOn.uri [
+       fhir:value "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions" ;
+       fhir:link <http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions>
+     ] ;
+     fhir:ImplementationGuide.dependsOn.packageId [ fhir:value "hl7.fhir.uv.extensions.r4" ] ;
+     fhir:ImplementationGuide.dependsOn.version [ fhir:value "5.4.1" ]
+  ] ;
+  fhir:ImplementationGuide.definition [
+     fhir:Element.extension [
+       fhir:index -1 ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-internal-dependency" ] ;
+       fhir:Extension.valueCode [ fhir:value "hl7.fhir.uv.tools.r4#1.3.1" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "copyrightyear" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "2026+" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "releaselabel" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "ci-build" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "apply-publisher" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "apply-license" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "apply-jurisdiction" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "apply-version" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "show-inherited-invariants" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "false" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "pin-canonicals" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "pin-multiples" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "i18n-default-lang" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "en" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "i18n-lang" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "fr" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "translation-sources" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "input/translations/fr" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "extension-domain" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.openmrs.org" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://sedish-haiti.org/fhir/mspp-site" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://sedish-haiti.org/fhir/source" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://fhir.openmrs.org/ext/encounter-tag" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://openclientregistry.org/fhir/cruid" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://openclientregistry.org/fhir/clientid" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://openhie.org/sedish/CodeSystem/ips-sections" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "special-url" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://isanteplus.org/openmrs/drug" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "autoload-resources" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "path-liquid-template" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "template/liquid" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "path-liquid-template" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "input/liquid" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "path-image-source" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "input/images-source" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "path-image-source" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "template/images-source" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "path-qa" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "temp/qa" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "path-temp" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "temp/pages" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "path-output" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "output" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "path-suppressed-warnings" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "input/ignoreWarnings.txt" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "path-history" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "https://digi-uw.github.io/roaming-care-ig/history.html" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "template-html" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "template-page.html" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "template-md" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "template-page-md.html" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "apply-contact" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "apply-context" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "apply-copyright" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "apply-wg" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "active-tables" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "fmm-definition" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "http://hl7.org/fhir/versions.html#maturity" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "propagate-status" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "excludelogbinaryformat" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "code" ] ;
+         fhir:Extension.valueCode [ fhir:value "tabbed-snapshots" ]
+       ], [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "value" ] ;
+         fhir:Extension.valueString [ fhir:value "true" ]
+       ] ;
+       fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/ig-parameter" ]
+     ] ;
+     fhir:ImplementationGuide.definition.resource [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Encounter" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Encounter/084c3a13-8572-45ad-8f95-88c409059687> ;
+         fhir:Reference.reference [ fhir:value "Encounter/084c3a13-8572-45ad-8f95-88c409059687" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Adult first-visit encounter at Site A" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The adult first-visit form filled in during that visit. It is sent as an Encounter tagged `encounter`, part of the visit." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-encounter" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-encounter>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "NamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/NamingSystem/BiometricNationalNamingSystem> ;
+         fhir:Reference.reference [ fhir:value "NamingSystem/BiometricNationalNamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Biometrics National Reference Code (fpnid)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The national fingerprint identifier (fpnid) returned by the national biometric deduplication service and stored on the Biometrics National Reference Code identifier type (uuid `5a597bcc-26ad-11e8-b467-0ed5f89f718b`). OpenCR decision rule 1 links two records on this value alone. The pipeline sends it only for status UNIQUE or DOUBLON in `national_fingerprint_mapping`." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "NamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeNationalNamingSystem> ;
+         fhir:Reference.reference [ fhir:value "NamingSystem/CodeNationalNamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Code National" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The Code National OpenMRS identifier type (uuid `9fb4533d-4fd5-4276-875b-2ab41597f5dd`). The EMR generates a new local value when a patient is registered at a second site, so it does not identify a person across sites." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "NamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodePCNamingSystem> ;
+         fhir:Reference.reference [ fhir:value "NamingSystem/CodePCNamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Code PC" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The Code PC OpenMRS identifier type. Unlike the other site identifier systems, no fhir2 migration seeds it on the EMR: it is sent only where the `fhir_patient_identifier_system` row was added by hand." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "NamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/NamingSystem/CodeSTNamingSystem> ;
+         fhir:Reference.reference [ fhir:value "NamingSystem/CodeSTNamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Code ST" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The Code ST OpenMRS identifier type (uuid `d059f6d0-9e42-4760-8de1-8316b48bc5f1`)." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CapabilityStatement" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ConsolidatedPipeline> ;
+         fhir:Reference.reference [ fhir:value "CapabilityStatement/ConsolidatedPipeline" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Consolidated pipeline (client)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The consolidated pipeline. On each cycle it syncs changed rows from Consolidé, rebuilds the FHIR models and POSTs transaction bundles to OpenHIM `/consolidated/fhir` as its own OpenHIM client." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/consolidated-transaction-bundle> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/consolidated-transaction-bundle" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Consolidated pipeline transaction Bundle" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "What the consolidated pipeline POSTs to OpenHIM `/consolidated/fhir`. Every entry\nis a plain `PUT {type}/{id}` with no `fullUrl`; references between entries are literal `Type/id`. Each cycle sends\npages of up to 100 changed Patients, then one bundle per patient with changed clinical data (that Patient first,\nthen its changed resources), then every Location.\n\nThe FHIR router ignores `Bundle.type`, `entry.fullUrl` and `entry.request`: it rebuilds each entry as `PUT\n{type}/{id}`, so a sender has to use client-assigned ids and literal references." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CapabilityStatement" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/FHIRRouterMediator> ;
+         fhir:Reference.reference [ fhir:value "CapabilityStatement/FHIRRouterMediator" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "FHIR router mediator" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "DIGI-UW/fhir-router-mediator, behind the OpenHIM channel `/consolidated/fhir` (POST). It splits each incoming bundle: every Patient is PUT to OpenCR one at a time, then, if the bundle has any clinical resource, the whole bundle (Patients included) is POSTed to the SHR as one transaction. It never rewrites references." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CodeSystem/isanteplus-drug> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/isanteplus-drug" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "iSantePlus drug" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "OpenMRS `drug.drug_id` values as sent by the pipeline for MedicationRequest and drug-valued Observations. Ids are local to the OpenMRS dictionary." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CapabilityStatement" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ISantePlusEMR> ;
+         fhir:Reference.reference [ fhir:value "CapabilityStatement/ISantePlusEMR" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "iSantePlus EMR (registry client)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "What an iSantePlus EMR does against OpenHIM `/CR/fhir` through its mpi-client and the iSantePlus registry search. All calls use HTTP Basic auth with the site's OpenHIM client (`mpi-client.msg.sendingApplication` / `mpi-client.security.authtoken`). The summary fetch from `/SHR/ips` is not a FHIR RESTful interaction; see Transactions and Endpoints." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "NamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/NamingSystem/ISantePlusIdNamingSystem> ;
+         fhir:Reference.reference [ fhir:value "NamingSystem/ISantePlusIdNamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "iSantePlus ID" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The iSantePlus ID OpenMRS identifier type (uuid `05a29f94-c0ed-11e2-94be-8c13b969e334`). Issued per site, so the same value can belong to different people at different sites. Not unique across SEDISH." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Patient" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb> ;
+         fhir:Reference.reference [ fhir:value "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Marie Exemple at Site A, as the EMR sends it" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "PUT /CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb from the Site A EMR (OpenHIM client isanteplus-00001), right after registration." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Patient" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Patient/5cf6f96e-4b24-4459-b040-afb6d2878258> ;
+         fhir:Reference.reference [ fhir:value "Patient/5cf6f96e-4b24-4459-b040-afb6d2878258" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Marie Exemple at Site B, as the EMR sends it" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The patient registered again at Site B (OpenHIM client isanteplus-00002) after the clerk found her in the national registry. New local uuid, new local iSantePlus ID and Code National, new source key. OpenCR links it to the same golden record on the biometric national code." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "MedicationStatement" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/MedicationStatement/60eb4f70-7aa3-4580-9482-46aeb29ec822> ;
+         fhir:Reference.reference [ fhir:value "MedicationStatement/60eb4f70-7aa3-4580-9482-46aeb29ec822" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Medication recorded on a form" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Acetaminophen recorded on a form, 500 mg three times a day for 5 days, with the dosage as the form's text." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationstatement" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationstatement>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CodeSystem/mspp-site> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/mspp-site" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "MSPP site codes" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "MSPP (Ministère de la Santé Publique et de la Population) facility codes, used as the `meta.tag` that says which site recorded a resource, as the prefix of the source key, and (with an `id-` prefix when all digits) as the Location id. The codes listed are placeholders for this guide's examples; the code system holds every MSPP facility code." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CapabilityStatement" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/OpenCRviaOpenHIM> ;
+         fhir:Reference.reference [ fhir:value "CapabilityStatement/OpenCRviaOpenHIM" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "OpenCR as SEDISH uses it" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `/CR/fhir` (GET, POST, PUT). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CodeSystem/opencr-clientid> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/opencr-clientid" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "OpenCR client id tag" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001`, or the pipeline's client). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CodeSystem/opencr-cruid> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/opencr-cruid" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "OpenCR CRUID tag" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Tag OpenCR adds to the Patient it returns from a write (never to the stored record). The code is the id of the golden record (the CRUID). The code system has no fixed codes." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Bundle" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Bundle/opencr-golden-search> ;
+         fhir:Reference.reference [ fhir:value "Bundle/opencr-golden-search" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "OpenCR: golden record with its site records" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Reply to GET /CR/fhir/Patient?_id=f8205aeb-963e-45c8-9068-38c2a1280242&_include=Patient:link, the call the EMR's registry search and the SHR's summary make to list every site record of one person. The Site A record was written by the EMR and later enriched by the pipeline (which added a birthplace the EMR had not sent), so it also carries the MSPP site tag and the pipeline's client id; the EMR registry search shows the site from that tag. The next EMR save at Site A replaces `meta.tag` and drops them again. The Site B record was never enriched and has no site tag." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "true"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CodeSystem/openmrs-encounter-tag> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/openmrs-encounter-tag" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "OpenMRS encounter tag" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The tag OpenMRS fhir2 puts on an Encounter to tell an OpenMRS encounter from an OpenMRS visit, both of which it maps to FHIR Encounter. The pipeline copies it." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "AllergyIntolerance" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3> ;
+         fhir:Reference.reference [ fhir:value "AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Penicillin allergy" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An active penicillin allergy with a rash, both coded by OpenMRS concept uuids with no system." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-allergyintolerance" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-allergyintolerance>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Bundle" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Bundle/consolidated-bundle-site-a> ;
+         fhir:Reference.reference [ fhir:value "Bundle/consolidated-bundle-site-a" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Pipeline bundle for Marie Exemple at Site A" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "One per-patient clinical bundle as the pipeline POSTs it to OpenHIM /consolidated/fhir: the Patient first, then the resources that changed since the last cycle. The pipeline sends no `fullUrl`; this example adds one so that it validates." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/consolidated-transaction-bundle" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/consolidated-transaction-bundle>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "MedicationRequest" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/MedicationRequest/medreq-9738136e722335da2d854336fbff8676> ;
+         fhir:Reference.reference [ fhir:value "MedicationRequest/medreq-9738136e722335da2d854336fbff8676" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Prescription" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A prescription for iSantePlus drug 78, one tablet a day for 30 days. Its id is derived from its content." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationrequest" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationrequest>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-allergyintolerance> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-allergyintolerance" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH AllergyIntolerance" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An OpenMRS allergy. Coded allergens carry the concept uuid; non-coded allergens are sent as `code.text` only." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-condition> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-condition" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH Condition" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A diagnosis from iSantePlus's derived `diagnosis` table, as an encounter diagnosis. The id is derived from its content, so a changed diagnosis date produces a new Condition." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-encounter> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-encounter" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH Encounter" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An OpenMRS encounter, tagged `encounter` as OpenMRS fhir2 does." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-immunization> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-immunization" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH Immunization" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A vaccination recorded as an obs group (concepts 1421 or 509165705 with a vaccine in concept 984), recomposed by the pipeline." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CodeSystem/sedish-ips-sections> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/sedish-ips-sections" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH IPS local sections" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Section codes the SHR uses in the consolidated patient summary where it has no LOINC section code." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-location> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-location" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH Location (site)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An iSantePlus site, built by the pipeline from Consolidé `locations`. One per MSPP facility code; all of them are re-sent on every pipeline cycle. Its id is not the EMR's Location uuid." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationrequest> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-medicationrequest" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH MedicationRequest" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A prescription from iSantePlus's derived `patient_prescription` table. The drug is coded with the local iSantePlus drug id. Two prescriptions of the same drug in one encounter at one location get the same id." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationstatement> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-medicationstatement" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH MedicationStatement" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A medication recorded on a form as an obs group (concepts 1442, 163711, 1281, 160741), recomposed by the pipeline. Dosage is a text join of strength, frequency and duration." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-observation> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-observation" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH Observation" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An OpenMRS obs. Obs groups become an Observation with `hasMember`. Demographic and\nsocial concepts that duplicate Patient data, and the obs groups the pipeline turns into Immunization and\nMedicationStatement, are not sent. Numeric values carry no unit." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-patient" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH Patient" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A site-local patient record as SEDISH exchanges it: one OpenMRS patient at one iSantePlus site. Both feeds\nsend this shape to OpenCR, the EMR in real time (SEDISH Patient (EMR real-time feed)) and the consolidated\npipeline on a schedule (SEDISH Patient (consolidated pipeline)). It is never the golden record.\n\n`Patient.id` is the OpenMRS person uuid. The consolidated database keeps the EMR's uuid, so both feeds PUT\nthe same `Patient/{id}`, and the source key makes them one OpenCR source record.\n\nThe elements marked must-support are what OpenCR's decision rules read: the biometric national code (rule 1),\nofficial given and family name, gender and birth date (rules 2 and 5), the mother's name in\n`contact.name.text` (rule 3) and the phone in `telecom` (rule 4)." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-consolidated> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-patient-consolidated" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH Patient (consolidated pipeline)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The Patient the consolidated pipeline builds from\nthe Consolidé database for each `(mspp_code, patient_id)` and sends to the FHIR router, which PUTs it to OpenCR.\nIf an EMR already wrote that OpenCR record, the router only adds what is missing (identifiers, extensions, phone,\ncontacts, and an address when the record has none) and never replaces it.\n\nDifferences from the EMR feed: it carries the MSPP site tag and the pipeline source tag; it sends the biometric\nnational code from `national_fingerprint_mapping` (only status UNIQUE or DOUBLON) instead of the EMR's identifier;\nidentifier systems are matched by identifier type name, so a site whose type is named differently sends no\nidentifier of that type." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-patient-emr" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH Patient (EMR real-time feed)" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The Patient the iSantePlus EMR's mpi-client (`santedb-mpiclient` with `mpi-client.endpoint.format=fhir`) PUTs to\nOpenHIM `/CR/fhir/Patient/{id}` after every patient save and every encounter save that has observations.\nIt is OpenMRS fhir2's PatientTranslator output, then:\n\n* identifiers with no `system`, with a blank or uuid-shaped value, or repeating a system already seen are dropped,\n  so only identifier types with a `fhir_patient_identifier_system` row survive;\n* the source key `{registration.msppCode}-{patient_id}` is appended (omitted when `registration.msppCode` is blank,\n  in which case OpenCR rejects the record);\n* the phone, mother's name, birthplace and registration contacts are added from person attributes and obs.\n\nThe EMR sets no `meta.tag`: OpenCR tags the record with the OpenHIM client id that wrote it." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CodeSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CodeSystem/sedish-source> ;
+         fhir:Reference.reference [ fhir:value "CodeSystem/sedish-source" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH record source" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Tags the consolidated pipeline adds to every resource it sends, so its records can be found again (for example by reconciliation, which retracts what the source no longer produces)." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "NamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/NamingSystem/SourceKeyNamingSystem> ;
+         fhir:Reference.reference [ fhir:value "NamingSystem/SourceKeyNamingSystem" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH source key" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The key SEDISH uses to say which site-local patient record a Patient is: `{MSPP site code}-{OpenMRS patient_id}`, for example `00001-1234`. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's `internalid` systems, and the SHR's `/ips/Patient/source-key/{key}` lookup key." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-visit> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/sedish-visit" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SEDISH Visit" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "An OpenMRS visit, sent as an Encounter tagged `visit` the way OpenMRS fhir2 does it. Encounters of the visit point to it through `partOf`." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "CapabilityStatement" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/SharedHealthRecord> ;
+         fhir:Reference.reference [ fhir:value "CapabilityStatement/SharedHealthRecord" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Shared Health Record" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The SHR mediator in front of HAPI FHIR, behind the OpenHIM channel `^/SHR/fhir.*$`. Runs with mpiLinkOnly: Patients are reduced to SHR Patient stubs linked to their golden record; clinical resources are stored unchanged and keep their site-local subject. The consolidated summary at `/SHR/ips` is described in Transactions and Endpoints." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "StructureDefinition:resource" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/shr-patient-stub> ;
+         fhir:Reference.reference [ fhir:value "StructureDefinition/shr-patient-stub" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SHR Patient stub" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "What the Shared Health Record stores for a patient. The SHR mediator runs with `mpiLinkOnly: true`: on every\nincoming bundle it looks each Patient up in OpenCR identifier by identifier, in the order sent, and stops at the\nfirst identifier that finds a golden record (which can be another person's when that identifier is not unique;\nsee Known Issues). It adds a `refer` link to that golden record, and strips everything else, so no demographics are stored in the SHR. In the same transaction it adds a\nstub for the golden record itself, tagged with the OpenCR golden-record code and no tag system.\n\nClinical resources keep referring to the site-local `Patient/{id}`. Golden-record grouping happens only when the\nsummary is read." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "false"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Bundle" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Bundle/shr-store-transaction-site-a> ;
+         fhir:Reference.reference [ fhir:value "Bundle/shr-store-transaction-site-a" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "SHR: what it stores in HAPI" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The transaction the SHR mediator sends to HAPI after receiving the router's bundle for Marie Exemple at Site A: the Patient reduced to a stub with a refer link, a stub for the golden record (tag code only, no system), and the clinical resources unchanged, still referring to Patient/93f54453-8b22-4fb9-af60-ac887fead6fb." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleBoolean [ fhir:value "true"^^xsd:boolean ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Location" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Location/id-00001> ;
+         fhir:Reference.reference [ fhir:value "Location/id-00001" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Site A" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "The Site A site, MSPP code 00001." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-location" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-location>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Condition" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Condition/cond-8979cc0077452047892132bcee656af0> ;
+         fhir:Reference.reference [ fhir:value "Condition/cond-8979cc0077452047892132bcee656af0" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Tuberculosis diagnosis" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A confirmed tuberculosis diagnosis, coded by an OpenMRS concept uuid with no system. Its id is derived from its content." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-condition" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-condition>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Immunization" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Immunization/a5694210-e2e2-4768-87a6-f353ff275585> ;
+         fhir:Reference.reference [ fhir:value "Immunization/a5694210-e2e2-4768-87a6-f353ff275585" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Vaccination" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A first BCG dose given during the encounter." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-immunization" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-immunization>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Encounter" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Encounter/026fd525-f798-4521-8ba1-15bc25699b77> ;
+         fhir:Reference.reference [ fhir:value "Encounter/026fd525-f798-4521-8ba1-15bc25699b77" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Visit at Site A" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "Marie Exemple's visit at Site A, which groups the encounters there. It is sent as an Encounter tagged `visit`." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-visit" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-visit>
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:Element.extension [
+         fhir:index -1 ;
+         fhir:Extension.url [ fhir:value "http://hl7.org/fhir/tools/StructureDefinition/resource-information" ] ;
+         fhir:Extension.valueString [ fhir:value "Observation" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.reference [
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f> ;
+         fhir:Reference.reference [ fhir:value "Observation/13b9c147-fe21-4885-8687-1e153ca7a89f" ]
+       ] ;
+       fhir:ImplementationGuide.definition.resource.name [ fhir:value "Weight" ] ;
+       fhir:ImplementationGuide.definition.resource.description [ fhir:value "A weight of 61.5 kg recorded on that form, coded by an OpenMRS concept uuid with no system." ] ;
+       fhir:ImplementationGuide.definition.resource.exampleCanonical [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-observation" ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-observation>
+       ]
+     ] ;
+     fhir:ImplementationGuide.definition.page [
+       fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "toc.html" ] ;
+       fhir:ImplementationGuide.definition.page.title [ fhir:value "Table of Contents" ] ;
+       fhir:ImplementationGuide.definition.page.generation [ fhir:value "html" ] ;
+       fhir:ImplementationGuide.definition.page.page [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "index.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Home" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "background.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Background" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "architecture.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Architecture and Actors" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "workflows.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Workflows" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "api.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Transactions and Endpoints" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "identifiers.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Identifiers, Tags and Code Systems" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "configuration.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Deployment Configuration" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "security.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Security and Privacy" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "known-issues.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Known Issues" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "downloads.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Downloads" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "changes.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "Change Log" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ], [
+         fhir:index -1 ;
+         fhir:ImplementationGuide.definition.page.nameUrl [ fhir:value "translationinfo.html" ] ;
+         fhir:ImplementationGuide.definition.page.title [ fhir:value "About the Translation" ] ;
+         fhir:ImplementationGuide.definition.page.generation [ fhir:value "markdown" ]
+       ]
+     ] ;
+     fhir:ImplementationGuide.definition.parameter [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/capabilities" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/examples" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/extensions" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/models" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/operations" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/profiles" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/resources" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/vocabulary" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/maps" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/testing" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/history" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-resource" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "fsh-generated/resources" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-pages" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "template/config" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-pages" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/assets" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-pages" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input/images" ]
+     ], [
+       fhir:index -1 ;
+       fhir:ImplementationGuide.definition.parameter.code [ fhir:value "path-tx-cache" ] ;
+       fhir:ImplementationGuide.definition.parameter.value [ fhir:value "input-cache/txcache" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

@@ -1,0 +1,141 @@
+{
+  "resourceType" : "Bundle",
+  "id" : "opencr-golden-search",
+  "language" : "fr",
+  "type" : "searchset",
+  "total" : 1,
+  "entry" : [{
+    "fullUrl" : "https://openhimcore.example.org/CR/fhir/Patient/f8205aeb-963e-45c8-9068-38c2a1280242",
+    "resource" : {
+      "resourceType" : "Patient",
+      "id" : "f8205aeb-963e-45c8-9068-38c2a1280242",
+      "meta" : {
+        "tag" : [{
+          "code" : "5c827da5-4858-4f3d-a50c-62ece001efea",
+          "display" : "Golden Record"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "link" : [{
+        "other" : {
+          "reference" : "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"
+        },
+        "type" : "seealso"
+      },
+      {
+        "other" : {
+          "reference" : "Patient/5cf6f96e-4b24-4459-b040-afb6d2878258"
+        },
+        "type" : "seealso"
+      }]
+    },
+    "search" : {
+      "mode" : "match"
+    }
+  },
+  {
+    "fullUrl" : "https://openhimcore.example.org/CR/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb",
+    "resource" : {
+      "resourceType" : "Patient",
+      "id" : "93f54453-8b22-4fb9-af60-ac887fead6fb",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://openclientregistry.org/fhir/clientid",
+          "code" : "isanteplus-00001"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/mspp-site",
+          "code" : "00001",
+          "display" : "Site A"
+        },
+        {
+          "system" : "http://sedish-haiti.org/fhir/source",
+          "code" : "consolidated-pipeline"
+        },
+        {
+          "system" : "http://openclientregistry.org/fhir/clientid",
+          "code" : "pipeline-client"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/StructureDefinition/patient-birthPlace",
+        "valueAddress" : {
+          "city" : "Jacmel",
+          "state" : "Sud-Est"
+        }
+      }],
+      "identifier" : [{
+        "system" : "http://sedish-haiti.org/fhir/source-key",
+        "value" : "00001-1234"
+      },
+      {
+        "system" : "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code",
+        "value" : "FP-000418273"
+      }],
+      "name" : [{
+        "use" : "official",
+        "family" : "Exemple",
+        "given" : ["Marie"]
+      }],
+      "gender" : "female",
+      "birthDate" : "1990-03-14",
+      "link" : [{
+        "other" : {
+          "reference" : "Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
+        },
+        "type" : "refer"
+      }]
+    },
+    "search" : {
+      "mode" : "include"
+    }
+  },
+  {
+    "fullUrl" : "https://openhimcore.example.org/CR/fhir/Patient/5cf6f96e-4b24-4459-b040-afb6d2878258",
+    "resource" : {
+      "resourceType" : "Patient",
+      "id" : "5cf6f96e-4b24-4459-b040-afb6d2878258",
+      "meta" : {
+        "tag" : [{
+          "system" : "http://openclientregistry.org/fhir/clientid",
+          "code" : "isanteplus-00002"
+        }]
+      },
+      "language" : "fr",
+      "text" : {
+        "status" : "generated"
+      },
+      "identifier" : [{
+        "system" : "http://sedish-haiti.org/fhir/source-key",
+        "value" : "00002-5678"
+      },
+      {
+        "system" : "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code",
+        "value" : "FP-000418273"
+      }],
+      "name" : [{
+        "use" : "official",
+        "family" : "Exemple",
+        "given" : ["Marie"]
+      }],
+      "gender" : "female",
+      "birthDate" : "1990-03-14",
+      "link" : [{
+        "other" : {
+          "reference" : "Patient/f8205aeb-963e-45c8-9068-38c2a1280242"
+        },
+        "type" : "refer"
+      }]
+    },
+    "search" : {
+      "mode" : "include"
+    }
+  }]
+}

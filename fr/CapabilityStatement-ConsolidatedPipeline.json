@@ -1,0 +1,44 @@
+{
+  "resourceType" : "CapabilityStatement",
+  "id" : "ConsolidatedPipeline",
+  "language" : "fr",
+  "text" : {
+    "status" : "extensions",
+    "div" : "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CapabilityStatement ConsolidatedPipeline</b></p><a name=\"fr-ConsolidatedPipeline\"> </a><a name=\"fr-hcConsolidatedPipeline\"> </a><h2 id=\"fr-title\">Consolidated pipeline (client)</h2><ul><li>Version du guide d'implémentation : 0.1.0 </li><li>Version de FHIR : 4.0.1 </li><li>Formats supportés : <code>json</code></li><li>Publié sur : 2026-12-04 </li><li>Publié par : Digital Initiatives Group, University of Washington (DIGI) </li></ul><blockquote class=\"impl-note\"><p><strong>Note aux implémenteurs : capacités FHIR</strong></p><p>Toute capacité FHIR peut être 'autorisée' par le système sauf si elle est explicitement marquée comme 'SHALL NOT'. Quelques éléments sont marqués comme MAY dans le guide d'implémentation pour souligner leur pertinence potentielle pour le cas d'usage.</p></blockquote><h2 id=\"fr-rest\">Capacités RESTful FHIR</h2><div class=\"panel panel-default\"><div class=\"panel-heading\"><h3 id=\"fr-mode1\" class=\"panel-title\">Mode: <code>client</code></h3></div><div class=\"panel-body\"><div><p>POST Bundle (type transaction, PUT entries) to https://openhimcore.{domain}/consolidated/fhir. Up to three attempts on a 5xx or a network error; none more on a 4xx. A row is marked sent only after a 200 or 201.</p>\n</div><div class=\"lead\"><em>Security</em></div><blockquote><div><p>HTTP Basic, as the pipeline's own OpenHIM client.</p>\n</div></blockquote><div class=\"lead\"><em>Résumé des interactions au niveau du système</em></div><ul><li>Supporte le/la <code>transaction</code>interaction.</li></ul></div></div></div>"
+  },
+  "url" : "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ConsolidatedPipeline",
+  "version" : "0.1.0",
+  "name" : "ConsolidatedPipeline",
+  "title" : "Pipeline consolidé (client)",
+  "status" : "active",
+  "date" : "2026-12-04",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "Le pipeline consolidé. À chaque cycle, il synchronise les lignes modifiées depuis Consolidé, reconstruit les modèles FHIR et envoie par POST des bundles de transaction à OpenHIM `/consolidated/fhir` en tant que son propre client OpenHIM.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "kind" : "requirements",
+  "fhirVersion" : "4.0.1",
+  "format" : ["json"],
+  "rest" : [{
+    "mode" : "client",
+    "documentation" : "POST d'un Bundle (type transaction, entrées PUT) vers https://openhimcore.{domain}/consolidated/fhir. Jusqu'à trois tentatives en cas de 5xx ou d'erreur réseau ; aucune de plus en cas de 4xx. Une ligne n'est marquée comme envoyée qu'après un 200 ou un 201.",
+    "security" : {
+      "description" : "HTTP Basic, en tant que client OpenHIM propre au pipeline."
+    },
+    "interaction" : [{
+      "code" : "transaction"
+    }]
+  }]
+}

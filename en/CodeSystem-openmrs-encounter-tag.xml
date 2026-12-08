@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="openmrs-encounter-tag"/>
+  <language value="en"/>
+  <text>
+    <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><p class="res-header-id"><b>Generated Narrative: CodeSystem openmrs-encounter-tag</b></p><a name="openmrs-encounter-tag"> </a><a name="hcopenmrs-encounter-tag"> </a><p>This case-sensitive code system <code>http://fhir.openmrs.org/ext/encounter-tag</code> defines the following codes:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td><td><b>French (fr)</b></td></tr><tr><td style="white-space:nowrap">encounter<a name="openmrs-encounter-tag-encounter"> </a></td><td>Encounter</td><td>An OpenMRS encounter.</td><td>Rencontre</td></tr><tr><td style="white-space:nowrap">visit<a name="openmrs-encounter-tag-visit"> </a></td><td>Visit</td><td>An OpenMRS visit. Encounters point to it through Encounter.partOf.</td><td>Visite</td></tr></table></div>
+  </text>
+  <url value="http://fhir.openmrs.org/ext/encounter-tag"/>
+  <version value="0.1.0"/>
+  <name value="OpenMRSEncounterTagCodeSystem"/>
+  <title value="OpenMRS encounter tag"/>
+  <status value="active"/>
+  <experimental value="false"/>
+  <date value="2026-12-08T14:36:12+00:00"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)"/>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <description value="The tag OpenMRS fhir2 puts on an Encounter to tell an OpenMRS encounter from an OpenMRS visit, both of which it maps to FHIR Encounter. The pipeline copies it."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="2"/>
+  <concept>
+    <code value="encounter"/>
+    <display value="Encounter"/>
+    <definition value="An OpenMRS encounter."/>
+    <designation>
+      <language value="fr"/>
+      <value value="Rencontre"/>
+    </designation>
+  </concept>
+  <concept>
+    <code value="visit"/>
+    <display value="Visit"/>
+    <definition value="An OpenMRS visit. Encounters point to it through Encounter.partOf."/>
+    <designation>
+      <language value="fr"/>
+      <value value="Visite"/>
+    </designation>
+  </concept>
+</CodeSystem>

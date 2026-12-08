@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="consolidated-bundle-site-a"/>
+  <language value="en"/>
+  <type value="transaction"/>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    <resource>
+      <Patient>
+        <id value="93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+            <display value="Site A"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><a name="Patient_93f54453-8b22-4fb9-af60-ac887fead6fb"> </a><p class="res-header-id"><b>Generated Narrative: Patient 93f54453-8b22-4fb9-af60-ac887fead6fb</b></p><a name="93f54453-8b22-4fb9-af60-ac887fead6fb"> </a><a name="hc93f54453-8b22-4fb9-af60-ac887fead6fb"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Tags: <a href="CodeSystem-mspp-site.html">Site A (Details: MSPP site codes code 00001 = 'Site A')</a>, <a href="CodeSystem-sedish-source.html">Consolidated pipeline (Details: SEDISH record source code consolidated-pipeline = 'Consolidated pipeline')</a></p></div><p style="border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;">Marie Exemple(official) Female, DoB: 1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</p><hr/><table class="grid"><tr><td style="background-color: #f3f5da" title="Record is active">Active:</td><td>true</td><td style="background-color: #f3f5da" title="Known status of Patient">Deceased:</td><td colspan="3">false</td></tr><tr><td style="background-color: #f3f5da" title="Other Ids (see the one above)">Other Ids:</td><td colspan="3"><ul><li>SEDISH Source Key/00001-1234 (use: official)</li><li>iSantePlus ID/1012R (use: official)</li><li>National FP ID/FP-000418273 (use: official)</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="Ways to contact the Patient">Contact Detail</td><td colspan="3"><ul><li><a href="tel:+50937000000">+509 3700 0000</a></li><li>Port-au-Prince Ouest Haïti (home)</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="Nominated Contact: mother">mother:</td><td colspan="3"><ul><li>Josette</li></ul></td></tr><tr><td style="background-color: #f3f5da" title="Mother's maiden (unmarried) name, commonly collected to help verify patient identity."><a href="http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-patient-mothersMaidenName.html">Patient Mother's Maiden Name</a></td><td colspan="3">Josette</td></tr><tr><td style="background-color: #f3f5da" title="The registered place of birth of the patient. A sytem may use the address.text if they don't store the birthPlace address in discrete elements."><a href="http://hl7.org/fhir/extensions/5.4.1/StructureDefinition-patient-birthPlace.html">Patient Birth Place</a></td><td colspan="3">Jacmel Sud-Est </td></tr></table></div>
+        </text>
+        <extension url="http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName">
+          <valueString value="Josette"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/patient-birthPlace">
+          <valueAddress>
+            <city value="Jacmel"/>
+            <state value="Sud-Est"/>
+          </valueAddress>
+        </extension>
+        <identifier>
+          <use value="official"/>
+          <type>
+            <text value="SEDISH Source Key"/>
+          </type>
+          <system value="http://sedish-haiti.org/fhir/source-key"/>
+          <value value="00001-1234"/>
+        </identifier>
+        <identifier>
+          <extension url="http://fhir.openmrs.org/ext/patient/identifier#location">
+            <valueReference>
+              <reference value="Location/id-00001"/>
+              <display value="Site A"/>
+            </valueReference>
+          </extension>
+          <use value="official"/>
+          <type>
+            <text value="iSantePlus ID"/>
+          </type>
+          <system value="http://isanteplus.org/openmrs/fhir2/3-isanteplus-id"/>
+          <value value="1012R"/>
+        </identifier>
+        <identifier>
+          <use value="usual"/>
+          <type>
+            <text value="Code National"/>
+          </type>
+          <system value="http://isanteplus.org/openmrs/fhir2/5-code-national"/>
+          <value value="EM0314A"/>
+        </identifier>
+        <identifier>
+          <use value="official"/>
+          <type>
+            <text value="National FP ID"/>
+          </type>
+          <system value="http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code"/>
+          <value value="FP-000418273"/>
+        </identifier>
+        <active value="true"/>
+        <name>
+          <use value="official"/>
+          <text value="Marie Exemple"/>
+          <family value="Exemple"/>
+          <given value="Marie"/>
+        </name>
+        <telecom>
+          <system value="phone"/>
+          <value value="+509 3700 0000"/>
+          <use value="mobile"/>
+        </telecom>
+        <gender value="female"/>
+        <birthDate value="1990-03-14"/>
+        <deceasedBoolean value="false"/>
+        <address>
+          <extension url="http://fhir.openmrs.org/ext/address">
+            <extension url="http://fhir.openmrs.org/ext/address#address1">
+              <valueString value="Bas Peu de Chose"/>
+            </extension>
+            <extension url="http://fhir.openmrs.org/ext/address#address3">
+              <valueString value="1ère Section Turgeau"/>
+            </extension>
+          </extension>
+          <use value="home"/>
+          <city value="Port-au-Prince"/>
+          <state value="Ouest"/>
+          <country value="Haïti"/>
+        </address>
+        <contact>
+          <relationship>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v3-RoleCode"/>
+              <code value="MTH"/>
+            </coding>
+          </relationship>
+          <name>
+            <text value="Josette"/>
+          </name>
+        </contact>
+      </Patient>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Encounter/084c3a13-8572-45ad-8f95-88c409059687"/>
+    <resource>
+      <Encounter>
+        <id value="084c3a13-8572-45ad-8f95-88c409059687"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://fhir.openmrs.org/ext/encounter-tag"/>
+            <code value="encounter"/>
+            <display value="Encounter"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><a name="Encounter_084c3a13-8572-45ad-8f95-88c409059687"> </a><p class="res-header-id"><b>Generated Narrative: Encounter 084c3a13-8572-45ad-8f95-88c409059687</b></p><a name="084c3a13-8572-45ad-8f95-88c409059687"> </a><a name="hc084c3a13-8572-45ad-8f95-88c409059687"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Tags: <a href="CodeSystem-mspp-site.html">Site A (Details: MSPP site codes code 00001 = 'Site A')</a>, <a href="CodeSystem-openmrs-encounter-tag.html">Encounter (Details: OpenMRS encounter tag code encounter = 'Encounter')</a>, <a href="CodeSystem-sedish-source.html">Consolidated pipeline (Details: SEDISH record source code consolidated-pipeline = 'Consolidated pipeline')</a></p></div><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-AMB">ActCode: AMB</a> (ambulatory)</p><p><b>type</b>: <span title="Codes:">Saisie Première visite adulte</span></p><p><b>subject</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>period</b>: 2026-11-20 10:15:00-0500 --&gt; (ongoing)</p><h3>Locations</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Location</b></td></tr><tr><td style="display: none">*</td><td><a href="Location-id-00001.html">Site A</a></td></tr></table><p><b>partOf</b>: <a href="Encounter-026fd525-f798-4521-8ba1-15bc25699b77.html">Encounter: status = finished; class = ambulatory (ActCode#AMB); period = 2026-11-20 09:40:00-0500 --&gt; 2026-11-20 12:05:00-0500</a></p></div>
+        </text>
+        <status value="finished"/>
+        <class>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+          <code value="AMB"/>
+        </class>
+        <type>
+          <coding>
+            <code value="204ad066-c5c2-4229-9a62-644bc5617ca2"/>
+            <display value="Saisie Première visite adulte"/>
+          </coding>
+          <text value="Saisie Première visite adulte"/>
+        </type>
+        <subject>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </subject>
+        <period>
+          <start value="2026-11-20T10:15:00-05:00"/>
+        </period>
+        <location>
+          <location>
+            <reference value="Location/id-00001"/>
+            <type value="Location"/>
+            <display value="Site A"/>
+          </location>
+        </location>
+        <partOf>
+          <reference value="Encounter/026fd525-f798-4521-8ba1-15bc25699b77"/>
+          <type value="Encounter"/>
+        </partOf>
+      </Encounter>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Encounter/084c3a13-8572-45ad-8f95-88c409059687"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Encounter/026fd525-f798-4521-8ba1-15bc25699b77"/>
+    <resource>
+      <Encounter>
+        <id value="026fd525-f798-4521-8ba1-15bc25699b77"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://fhir.openmrs.org/ext/encounter-tag"/>
+            <code value="visit"/>
+            <display value="Visit"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><a name="Encounter_026fd525-f798-4521-8ba1-15bc25699b77"> </a><p class="res-header-id"><b>Generated Narrative: Encounter 026fd525-f798-4521-8ba1-15bc25699b77</b></p><a name="026fd525-f798-4521-8ba1-15bc25699b77"> </a><a name="hc026fd525-f798-4521-8ba1-15bc25699b77"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Tags: <a href="CodeSystem-mspp-site.html">Site A (Details: MSPP site codes code 00001 = 'Site A')</a>, <a href="CodeSystem-openmrs-encounter-tag.html">Visit (Details: OpenMRS encounter tag code visit = 'Visit')</a>, <a href="CodeSystem-sedish-source.html">Consolidated pipeline (Details: SEDISH record source code consolidated-pipeline = 'Consolidated pipeline')</a></p></div><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-AMB">ActCode: AMB</a> (ambulatory)</p><p><b>subject</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>period</b>: 2026-11-20 09:40:00-0500 --&gt; 2026-11-20 12:05:00-0500</p><h3>Locations</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Location</b></td></tr><tr><td style="display: none">*</td><td><a href="Location-id-00001.html">Site A</a></td></tr></table></div>
+        </text>
+        <status value="finished"/>
+        <class>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+          <code value="AMB"/>
+        </class>
+        <subject>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </subject>
+        <period>
+          <start value="2026-11-20T09:40:00-05:00"/>
+          <end value="2026-11-20T12:05:00-05:00"/>
+        </period>
+        <location>
+          <location>
+            <reference value="Location/id-00001"/>
+            <type value="Location"/>
+            <display value="Site A"/>
+          </location>
+        </location>
+      </Encounter>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Encounter/026fd525-f798-4521-8ba1-15bc25699b77"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+    <resource>
+      <Observation>
+        <id value="13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><a name="Observation_13b9c147-fe21-4885-8687-1e153ca7a89f"> </a><p class="res-header-id"><b>Generated Narrative: Observation 13b9c147-fe21-4885-8687-1e153ca7a89f</b></p><a name="13b9c147-fe21-4885-8687-1e153ca7a89f"> </a><a name="hc13b9c147-fe21-4885-8687-1e153ca7a89f"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Tags: <a href="CodeSystem-mspp-site.html">Site A (Details: MSPP site codes code 00001 = 'Site A')</a>, <a href="CodeSystem-sedish-source.html">Consolidated pipeline (Details: SEDISH record source code consolidated-pipeline = 'Consolidated pipeline')</a></p></div><p><b>status</b>: Final</p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/observation-category exam}">Exam</span></p><p><b>code</b>: <span title="Codes:">Weight (kg)</span></p><p><b>subject</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>encounter</b>: <a href="Encounter-084c3a13-8572-45ad-8f95-88c409059687.html">Encounter: status = finished; class = ambulatory (ActCode#AMB); type = Saisie Première visite adulte; period = 2026-11-20 10:15:00-0500 --&gt; (ongoing)</a></p><p><b>effective</b>: 2026-11-20 10:15:00-0500</p><p><b>issued</b>: 2026-11-20 10:31:12-0500</p><p><b>value</b>: 61.5</p></div>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <code value="5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+            <display value="Weight (kg)"/>
+          </coding>
+          <text value="Weight (kg)"/>
+        </code>
+        <subject>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </subject>
+        <encounter>
+          <reference value="Encounter/084c3a13-8572-45ad-8f95-88c409059687"/>
+        </encounter>
+        <effectiveDateTime value="2026-11-20T10:15:00-05:00"/>
+        <issued value="2026-11-20T10:31:12-05:00"/>
+        <valueQuantity>
+          <value value="61.5"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3"/>
+    <resource>
+      <AllergyIntolerance>
+        <id value="a990b793-f292-4ded-9c93-f9191b56ebe3"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><a name="AllergyIntolerance_a990b793-f292-4ded-9c93-f9191b56ebe3"> </a><p class="res-header-id"><b>Generated Narrative: AllergyIntolerance a990b793-f292-4ded-9c93-f9191b56ebe3</b></p><a name="a990b793-f292-4ded-9c93-f9191b56ebe3"> </a><a name="hca990b793-f292-4ded-9c93-f9191b56ebe3"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Tags: <a href="CodeSystem-mspp-site.html">Site A (Details: MSPP site codes code 00001 = 'Site A')</a>, <a href="CodeSystem-sedish-source.html">Consolidated pipeline (Details: SEDISH record source code consolidated-pipeline = 'Consolidated pipeline')</a></p></div><p><b>clinicalStatus</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical active}">Active</span></p><p><b>verificationStatus</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/allergyintolerance-verification confirmed}">Confirmed</span></p><p><b>type</b>: Allergy</p><p><b>category</b>: Medication</p><p><b>code</b>: <span title="Codes:">Penicillin</span></p><p><b>patient</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>recordedDate</b>: 2026-11-20 10:20:00-0500</p><h3>Reactions</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Manifestation</b></td></tr><tr><td style="display: none">*</td><td><span title="Codes:">Rash</span></td></tr></table></div>
+        </text>
+        <clinicalStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"/>
+            <code value="active"/>
+          </coding>
+        </clinicalStatus>
+        <verificationStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"/>
+            <code value="confirmed"/>
+          </coding>
+        </verificationStatus>
+        <type value="allergy"/>
+        <category value="medication"/>
+        <code>
+          <coding>
+            <code value="81724AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+          </coding>
+          <text value="Penicillin"/>
+        </code>
+        <patient>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </patient>
+        <recordedDate value="2026-11-20T10:20:00-05:00"/>
+        <reaction>
+          <manifestation>
+            <coding>
+              <code value="512AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+            </coding>
+            <text value="Rash"/>
+          </manifestation>
+        </reaction>
+      </AllergyIntolerance>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Condition/cond-8979cc0077452047892132bcee656af0"/>
+    <resource>
+      <Condition>
+        <id value="cond-8979cc0077452047892132bcee656af0"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="en"/>
+        <text>
+          <status value="generated"/><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><a name="Condition_cond-8979cc0077452047892132bcee656af0"> </a><p class="res-header-id"><b>Generated Narrative: Condition cond-8979cc0077452047892132bcee656af0</b></p><a name="cond-8979cc0077452047892132bcee656af0"> </a><a name="hccond-8979cc0077452047892132bcee656af0"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Tags: <a href="CodeSystem-mspp-site.html">Site A (Details: MSPP site codes code 00001 = 'Site A')</a>, <a href="CodeSystem-sedish-source.html">Consolidated pipeline (Details: SEDISH record source code consolidated-pipeline = 'Consolidated pipeline')</a></p></div><p><b>clinicalStatus</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-clinical active}">Active</span></p><p><b>verificationStatus</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-ver-status confirmed}">Confirmed</span></p><p><b>category</b>: <span title="Codes:{http://terminology.hl7.org/CodeSystem/condition-category encounter-diagnosis}">Encounter Diagnosis</span></p><p><b>code</b>: <span title="Codes:">Tuberculosis</span></p><p><b>subject</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>recordedDate</b>: 2026-11-20 10:15:00-0500</p></div>
+        </text>
+        <clinicalStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-clinical"/>
+            <code value="active"/>
+          </coding>
+        </clinicalStatus>
+        <verificationStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-ver-status"/>
+            <code value="confirmed"/>
+          </coding>
+        </verificationStatus>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-category"/>
+            <code value="encounter-diagnosis"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <code value="112141AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+            <display value="Tuberculosis"/>
+          </coding>
+          <text value="Tuberculosis"/>
+        </code>
+        <subject>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </subject>
+        <recordedDate value="2026-11-20T10:15:00-05:00"/>
+      </Condition>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Condition/cond-8979cc0077452047892132bcee656af0"/>
+    </request>
+  </entry>
+</Bundle>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<NamingSystem xmlns="http://hl7.org/fhir">
+  <id value="ISantePlusIdNamingSystem"/>
+  <language value="fr"/>
+  <text>
+    <status value="generated"/><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : SystèmeDeNommage ISantePlusIdNamingSystem</b></p><a name="fr-ISantePlusIdNamingSystem"> </a><a name="fr-hcISantePlusIdNamingSystem"> </a><h3>Résumé</h3><table class="grid"><tr><td>URL de définition</td><td>https://digi-uw.github.io/roaming-care-ig/NamingSystem/ISantePlusIdNamingSystem</td></tr><tr><td>Version</td><td>0.1.0</td></tr><tr><td>Nom</td><td>ISantePlusID</td></tr><tr><td>Statut</td><td>active</td></tr><tr><td>Définition</td><td><div><p>The iSantePlus ID OpenMRS identifier type (uuid <code>05a29f94-c0ed-11e2-94be-8c13b969e334</code>). Issued per site, so the same value can belong to different people at different sites. Not unique across SEDISH.</p>
+</div></td></tr><tr><td>Éditeur</td><td>Digital Initiatives Group, University of Washington (DIGI)</td></tr></table><h3>Identifiants</h3><table class="grid"><tr><td><b>Type</b></td><td><b>Valeur</b></td><td><b>Préféré</b></td></tr><tr><td>URI</td><td>http://isanteplus.org/openmrs/fhir2/3-isanteplus-id</td><td>true</td></tr></table></div>
+  </text>
+  <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url">
+    <valueUri value="https://digi-uw.github.io/roaming-care-ig/NamingSystem/ISantePlusIdNamingSystem"/>
+  </extension>
+  <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version">
+    <valueString value="0.1.0"/>
+  </extension>
+  <name value="ISantePlusID"/>
+  <status value="active"/>
+  <kind value="identifier"/>
+  <date value="2026-12-04"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)"/>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <description value="Le type d'identifiant OpenMRS iSantePlus ID (uuid `05a29f94-c0ed-11e2-94be-8c13b969e334`). Attribué par site : la même valeur peut donc appartenir à des personnes différentes sur des sites différents. Non unique dans SEDISH."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <uniqueId>
+    <type value="uri"/>
+    <value value="http://isanteplus.org/openmrs/fhir2/3-isanteplus-id"/>
+    <preferred value="true"/>
+  </uniqueId>
+</NamingSystem>

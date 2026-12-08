@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Known Issues - SEDISH Roaming Care Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Colours: the values fhir.base.template applied through cqf.css, which fhir2.base.template does not ship -->
+<style>
+  :root {
+    --navbar-bg-color: #105EAB;
+    --footer-bg-color: #505050;
+    --footer-container-bg-color: #105EAB;
+    --btn-hover-color: #014384;
+    --stripe-bg-color: #999999;
+    --btn-active-color: #014384;
+    --btn-text-color: #e6e6e6;
+    --stu-note-background-color: #fff2ff;
+    --stu-note-border-left-color: #ffa0ff;
+  }
+
+  /* Language switch in the header band (see fragment-header.html). Positioned out of the flow so the title stays
+     centred and the navbar keeps its single row. */
+  #segment-header > .container { position: relative; }
+  .lang-switch {
+    position: absolute;
+    top: 18px;
+    right: 0;
+    display: inline-flex;
+    border: 1px solid var(--navbar-bg-color);
+    border-radius: 999px;
+    overflow: hidden;
+    background: #ffffff;
+    font: 600 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.04em;
+  }
+  [dir="rtl"] .lang-switch { right: auto; left: 0; }
+  .lang-switch a,
+  .lang-switch span {
+    display: inline-block;
+    min-width: 2.75em;
+    padding: 6px 10px;
+    text-align: center;
+    text-decoration: none;
+  }
+  .lang-switch span[aria-current] {
+    background: var(--navbar-bg-color);
+    color: #ffffff;
+  }
+  .lang-switch a { color: var(--navbar-bg-color); }
+  .lang-switch a:hover,
+  .lang-switch a:focus-visible {
+    background: #e8f0f9;
+    outline: none;
+  }
+  .lang-switch a:focus-visible { box-shadow: inset 0 0 0 2px var(--navbar-bg-color); }
+  /* Narrow screens: the HL7 page is wider than the viewport, so a right-aligned switch would be off screen.
+     Show it at the start of the title band instead. */
+  @media (max-width: 767px) {
+    .lang-switch { position: static; margin: 8px 0 4px 8px; }
+  }
+
+  /* Phone layout. The template fixes the title band at 50px, floats the page TOC at 30% width and lets wide tables
+     widen the whole page. */
+  @media (max-width: 767px) {
+    #segment-header, #segment-header > .container, #ig-status { height: auto; }
+    #ig-status { padding-bottom: 8px; }
+    div.markdown-toc { float: none; width: auto; margin: 0 0 16px; }
+    #segment-content table { display: block; max-width: 100%; overflow-x: auto; }
+    #segment-content table.colsd,
+    #segment-content table.colsd tbody,
+    #segment-content table.colsd tr,
+    #segment-content table.colsd td { display: block; width: auto; }
+    #segment-content table.colsd td:empty { display: none; }
+    #segment-content pre { overflow-x: auto; }
+    #segment-content code { overflow-wrap: anywhere; }
+    #segment-content img { max-width: 100%; height: auto; }
+    #segment-content iframe { max-width: 100%; }
+  }
+</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"9"}
+    h3,h4,h5,h6{--heading-prefix:"9"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        
+<nav class="lang-switch" aria-label="Language">
+
+  <span aria-current="true" title="English">EN</span>
+
+  <a href="../fr/known-issues.html" hreflang="fr" lang="fr" title="Français">FR</a>
+
+</nav>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">SEDISH Roaming Care Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Haiti flag" src="../assets/images/hti.svg" height="16" title="Haiti"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <!-- One menu for every language: the IG Publisher copies this file into each language folder, and each
+       label switches on the page folder. Keep the English labels equal to the pages' English titles. -->
+  <li><a href="index.html">Home</a></li>
+  <li><a href="background.html">Background</a></li>
+  <li><a href="architecture.html">Architecture</a></li>
+  <li><a href="workflows.html">Workflows</a></li>
+  <li><a href="api.html">Transactions</a></li>
+  <li><a href="identifiers.html">Identifiers</a></li>
+  <li><a href="configuration.html">Configuration</a></li>
+  <li><a href="artifacts.html">Artifacts</a></li>
+  <li><a href="security.html">Security</a></li>
+  <li><a href="known-issues.html">Known Issues</a></li>
+  <li><a href="downloads.html">Downloads</a></li>
+</ul>
+
+            </div>  <!-- /.nav-collapse -->
+
+              <!-- The language switch is rendered in the header band by fragment-header.html, so it takes no room in the navbar -->
+
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Known Issues</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">SEDISH Roaming Care Implementation Guide - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://digi-uw.github.io/roaming-care-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Known Issues</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#fhir-conformance" id="markdown-toc-fhir-conformance">FHIR conformance</a></li>
+  <li><a href="#identity" id="markdown-toc-identity">Identity</a></li>
+  <li><a href="#consolidated-path" id="markdown-toc-consolidated-path">Consolidated path</a></li>
+  <li><a href="#summary-retrieval" id="markdown-toc-summary-retrieval">Summary retrieval</a></li>
+  <li><a href="#openhim-and-security" id="markdown-toc-openhim-and-security">OpenHIM</a></li>
+</ul>
+
+</div>
+<p>This page lists the known limitations of the components this guide covers: places where what a component sends or
+accepts departs from FHIR R4, from this guide's profiles, or from what another component expects. Implementers
+SHOULD take them into account when they build or connect a system. Each limitation is expected to be resolved in a
+later version of the component concerned, and this guide will be updated when it is.</p>
+
+<h3 id="fhir-conformance">FHIR conformance</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Limitation</th>
+      <th>Component</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>dateTimes are sent without a timezone (for example <code class="language-plaintext highlighter-rouge">2026-11-20T10:15:00</code>), including <code class="language-plaintext highlighter-rouge">Observation.issued</code>, which is an <code class="language-plaintext highlighter-rouge">instant</code></td>
+      <td>Consolidated pipeline</td>
+      <td>Not valid FHIR when a time is present. HAPI accepts them; a strict validator rejects them. This guide's examples include an offset.</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Missing source values are sent as JSON <code class="language-plaintext highlighter-rouge">null</code> (for example <code class="language-plaintext highlighter-rouge">"address": null</code>)</td>
+      <td>Consolidated pipeline</td>
+      <td>Not valid FHIR JSON. Empty address and birthplace parts are the most common case.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Concept and encounter-type codes carry an OpenMRS concept uuid with no <code class="language-plaintext highlighter-rouge">system</code> (drug codes carry one)</td>
+      <td>Consolidated pipeline</td>
+      <td>Codes cannot be bound to a value set or translated. Where the concept has no uuid, the code is the concept id padded with <code class="language-plaintext highlighter-rouge">A</code>s.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Retraction, where it is switched on, sets <code class="language-plaintext highlighter-rouge">status = entered-in-error</code> on every clinical resource type, including Condition and AllergyIntolerance, which have no <code class="language-plaintext highlighter-rouge">status</code> element</td>
+      <td>Consolidated pipeline</td>
+      <td>Those retractions are not valid FHIR, and the retracted condition or allergy can remain in the summary.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>The summary Bundle's entries are bare resources, without <code class="language-plaintext highlighter-rouge">fullUrl</code> or <code class="language-plaintext highlighter-rouge">resource</code></td>
+      <td>Shared Health Record</td>
+      <td>Not a valid FHIR document Bundle and not IPS-conformant. This guide describes the summary on <a href="api.html#consolidated-summary">Transactions</a> instead of profiling it.</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Transaction Bundles carry no <code class="language-plaintext highlighter-rouge">entry.fullUrl</code>. The SHR forwards a posted Bundle as sent; the entries it adds itself have none</td>
+      <td>Consolidated pipeline, FHIR router, Shared Health Record</td>
+      <td>FHIR R4 validators report each entry as an error, and relative references inside the Bundle cannot be resolved against it. HAPI accepts them. This guide's examples include a <code class="language-plaintext highlighter-rouge">fullUrl</code>.</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>The router's reply is not a conformant <code class="language-plaintext highlighter-rouge">transaction-response</code>: it has one entry per distinct Patient, plus one for the SHR when the Bundle has clinical resources, and none for the clinical resources</td>
+      <td>FHIR router</td>
+      <td>Clients cannot match reply entries to request entries when a Bundle carries clinical resources or repeats a Patient.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="identity">Identity</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Limitation</th>
+      <th>Component</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>8</td>
+      <td>A failed Patient PUT is logged and not retried</td>
+      <td>iSantePlus EMR</td>
+      <td>OpenCR does not have the record until the next save, or until the consolidated path sends it.</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>The EMR exports the Patient in a background thread after the database commit</td>
+      <td>iSantePlus EMR</td>
+      <td>A page that resolves the golden id right after saving can run before OpenCR has answered.</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>OpenCR's reply to a write carries a <code class="language-plaintext highlighter-rouge">refer</code> link only when the source record is new, whether or not its golden record is; the CRUID tag is present on every successful reply, which is always HTTP 200, creates included</td>
+      <td>OpenCR</td>
+      <td>A client that relies on the <code class="language-plaintext highlighter-rouge">refer</code> link SHALL, on an update, re-read the record or search by source key. The EMR reads the CRUID tag first.</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>The golden-record tag has no system, and some readers detect golden records by its code alone</td>
+      <td>OpenCR, Shared Health Record, xds-sender</td>
+      <td>Any tag with that code is taken for a golden record by those readers. xds-sender also looks only at the first tag, so it misses a golden record whose golden tag is not first. The EMR goes by link direction first.</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>The similar-patient search sends no site identifiers, and sends the biometric subject id with the value where the system belongs and an identifier type name where the value belongs</td>
+      <td>iSantePlus EMR</td>
+      <td>The search cannot find a patient by identifier.</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>The phone can be sent twice</td>
+      <td>iSantePlus EMR</td>
+      <td><code class="language-plaintext highlighter-rouge">telecom</code> holds a duplicate when the phone attribute is also fhir2's contact-point attribute.</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Code PC is sent only where its identifier system has been configured by hand</td>
+      <td>iSantePlus EMR</td>
+      <td>Elsewhere, Code PC does not reach OpenCR.</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>OpenCR adds its clientid tag to every submission and then replaces the stored <code class="language-plaintext highlighter-rouge">meta.tag</code> array with the submitted one</td>
+      <td>OpenCR</td>
+      <td>The pipeline's MSPP site and source tags are dropped at each EMR save, so the registry search often shows no site for a record.</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>The EMR drops, rather than queues, an export that starts while one for the same patient is still running</td>
+      <td>iSantePlus EMR</td>
+      <td>A change saved during an export, such as an encounter with observations from a registration form, does not reach OpenCR until the next save.</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>When the router's read of the existing OpenCR record returns anything but a Patient (timeout, server error, 401 or 403, 404), it replaces the record</td>
+      <td>FHIR router</td>
+      <td>An EMR-written record can be replaced by the pipeline's version.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="consolidated-path">Consolidated path</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Limitation</th>
+      <th>Component</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>18</td>
+      <td>When any downstream call fails, the Patients already written to OpenCR are not undone</td>
+      <td>FHIR router</td>
+      <td>The router replies 502. OpenCR and the SHR disagree until the Bundle is sent again.</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>Observation, MedicationRequest and Immunization can reference a voided Encounter, and an Encounter a voided visit</td>
+      <td>Consolidated pipeline</td>
+      <td>HAPI creates an empty placeholder Encounter instead of failing.</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>Locations are sent after the clinical Bundles of each cycle</td>
+      <td>Consolidated pipeline</td>
+      <td>On a first load, HAPI creates an empty placeholder Location, which the Location Bundle fills later.</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Condition ids are derived from the site, encounter, diagnosis code and date; MedicationRequest ids from the site, encounter and drug</td>
+      <td>Consolidated pipeline</td>
+      <td>Editing a diagnosis code or date creates a new Condition, and the old one stays (Known Issue 24). Two prescriptions of one drug in one encounter become one.</td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>Patients are sent to the SHR with their full demographics, which the SHR then removes</td>
+      <td>FHIR router</td>
+      <td>Demographics cross the <code class="language-plaintext highlighter-rouge">/SHR/fhir</code> channel although the SHR does not keep them.</td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>The pipeline sends every site the Consolidé database holds, not only the participating sites</td>
+      <td>Consolidated pipeline</td>
+      <td>Records from test or demonstration sites can reach OpenCR and the SHR, where OpenCR can match them to real patients.</td>
+    </tr>
+    <tr>
+      <td>24</td>
+      <td>A record voided at the source is never withdrawn. The pipeline keeps it in its FHIR tables, and the retraction step, which compares the SHR against those tables, finds nothing to retract</td>
+      <td>Consolidated pipeline</td>
+      <td>Voided observations, encounters, allergies and conditions, and a Condition that a corrected diagnosis replaced, stay in the SHR and in the summary. A voided patient stays active in OpenCR.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="summary-retrieval">Summary retrieval</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Limitation</th>
+      <th>Component</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>25</td>
+      <td>Where an EMR fetches the summary through xds-sender rather than the ips module, it looks the patient up by iSantePlus ID</td>
+      <td>iSantePlus EMR</td>
+      <td>iSantePlus IDs repeat across sites, so the summary can belong to someone else.</td>
+    </tr>
+    <tr>
+      <td>26</td>
+      <td><code class="language-plaintext highlighter-rouge">GET /SHR/ips/Patient/cruid/{id}</code> returns 200 with an empty Bundle when nothing is found; the other routes return 404</td>
+      <td>Shared Health Record</td>
+      <td>Callers SHALL check for an empty Bundle.</td>
+    </tr>
+    <tr>
+      <td>27</td>
+      <td>The summary finds clinical data only where the OpenCR source record id equals the Patient id the clinical data references</td>
+      <td>Shared Health Record</td>
+      <td>Both feeds SHALL use the OpenMRS person uuid as <code class="language-plaintext highlighter-rouge">Patient.id</code>.</td>
+    </tr>
+    <tr>
+      <td>28</td>
+      <td>The SHR links a Patient to the golden record found by the first of its identifiers that matches, in the order sent, and the pipeline sends identifiers in no set order</td>
+      <td>Shared Health Record, Consolidated pipeline</td>
+      <td>An iSantePlus ID shared by different people at two sites can link the record to the wrong golden record, and the SHR's <code class="language-plaintext highlighter-rouge">$summary</code> operation then merges two people. <code class="language-plaintext highlighter-rouge">/SHR/ips</code> is not affected: it resolves the patient in OpenCR on each call.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="openhim-and-security">OpenHIM</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Limitation</th>
+      <th>Component</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>29</td>
+      <td>An EMR whose <code class="language-plaintext highlighter-rouge">mpi-client.msg.sendingApplication</code> does not name an OpenHIM client with an allowed role is refused</td>
+      <td>OpenHIM, iSantePlus EMR</td>
+      <td>The real-time path does not run for that site, and its patients reach OpenCR only through the consolidated path. Each EMR SHALL have its own <code class="language-plaintext highlighter-rouge">isanteplus-&lt;MSPP code&gt;</code> client; OpenHIM does not enforce the name.</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/DIGI-UW">Digital Initiatives Group, University of Washington (DIGI)</a>.  
+          Package org.sedish-haiti.roamingcare#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-08 14:36:00 +0000">
+    2026-12-08
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

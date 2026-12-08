@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml" lang="en" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Workflows - SEDISH Roaming Care Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Colours: the values fhir.base.template applied through cqf.css, which fhir2.base.template does not ship -->
+<style>
+  :root {
+    --navbar-bg-color: #105EAB;
+    --footer-bg-color: #505050;
+    --footer-container-bg-color: #105EAB;
+    --btn-hover-color: #014384;
+    --stripe-bg-color: #999999;
+    --btn-active-color: #014384;
+    --btn-text-color: #e6e6e6;
+    --stu-note-background-color: #fff2ff;
+    --stu-note-border-left-color: #ffa0ff;
+  }
+
+  /* Language switch in the header band (see fragment-header.html). Positioned out of the flow so the title stays
+     centred and the navbar keeps its single row. */
+  #segment-header > .container { position: relative; }
+  .lang-switch {
+    position: absolute;
+    top: 18px;
+    right: 0;
+    display: inline-flex;
+    border: 1px solid var(--navbar-bg-color);
+    border-radius: 999px;
+    overflow: hidden;
+    background: #ffffff;
+    font: 600 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.04em;
+  }
+  [dir="rtl"] .lang-switch { right: auto; left: 0; }
+  .lang-switch a,
+  .lang-switch span {
+    display: inline-block;
+    min-width: 2.75em;
+    padding: 6px 10px;
+    text-align: center;
+    text-decoration: none;
+  }
+  .lang-switch span[aria-current] {
+    background: var(--navbar-bg-color);
+    color: #ffffff;
+  }
+  .lang-switch a { color: var(--navbar-bg-color); }
+  .lang-switch a:hover,
+  .lang-switch a:focus-visible {
+    background: #e8f0f9;
+    outline: none;
+  }
+  .lang-switch a:focus-visible { box-shadow: inset 0 0 0 2px var(--navbar-bg-color); }
+  /* Narrow screens: the HL7 page is wider than the viewport, so a right-aligned switch would be off screen.
+     Show it at the start of the title band instead. */
+  @media (max-width: 767px) {
+    .lang-switch { position: static; margin: 8px 0 4px 8px; }
+  }
+
+  /* Phone layout. The template fixes the title band at 50px, floats the page TOC at 30% width and lets wide tables
+     widen the whole page. */
+  @media (max-width: 767px) {
+    #segment-header, #segment-header > .container, #ig-status { height: auto; }
+    #ig-status { padding-bottom: 8px; }
+    div.markdown-toc { float: none; width: auto; margin: 0 0 16px; }
+    #segment-content table { display: block; max-width: 100%; overflow-x: auto; }
+    #segment-content table.colsd,
+    #segment-content table.colsd tbody,
+    #segment-content table.colsd tr,
+    #segment-content table.colsd td { display: block; width: auto; }
+    #segment-content table.colsd td:empty { display: none; }
+    #segment-content pre { overflow-x: auto; }
+    #segment-content code { overflow-wrap: anywhere; }
+    #segment-content img { max-width: 100%; height: auto; }
+    #segment-content iframe { max-width: 100%; }
+  }
+</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"4"}
+    h3,h4,h5,h6{--heading-prefix:"4"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        
+<nav class="lang-switch" aria-label="Language">
+
+  <span aria-current="true" title="English">EN</span>
+
+  <a href="../fr/workflows.html" hreflang="fr" lang="fr" title="Français">FR</a>
+
+</nav>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">SEDISH Roaming Care Implementation Guide</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Haiti flag" src="../assets/images/hti.svg" height="16" title="Haiti"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <!-- One menu for every language: the IG Publisher copies this file into each language folder, and each
+       label switches on the page folder. Keep the English labels equal to the pages' English titles. -->
+  <li><a href="index.html">Home</a></li>
+  <li><a href="background.html">Background</a></li>
+  <li><a href="architecture.html">Architecture</a></li>
+  <li><a href="workflows.html">Workflows</a></li>
+  <li><a href="api.html">Transactions</a></li>
+  <li><a href="identifiers.html">Identifiers</a></li>
+  <li><a href="configuration.html">Configuration</a></li>
+  <li><a href="artifacts.html">Artifacts</a></li>
+  <li><a href="security.html">Security</a></li>
+  <li><a href="known-issues.html">Known Issues</a></li>
+  <li><a href="downloads.html">Downloads</a></li>
+</ul>
+
+            </div>  <!-- /.nav-collapse -->
+
+              <!-- The language switch is rendered in the header band by fragment-header.html, so it takes no room in the navbar -->
+
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table of Contents</b></a></li><li><b>Workflows</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">SEDISH Roaming Care Implementation Guide - Local Development build (v0.1.0) built by the FHIR (HL7® FHIR® Standard) Build Tools. See the <a href='https://digi-uw.github.io/roaming-care-ig/history.html'>Directory of published versions</a></p><!--EndReleaseHeader-->
+  <h2>Workflows</h2>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#1-first-registration-site-a-1-first-registration-site-a" id="markdown-toc-1-first-registration-site-a-1-first-registration-site-a">1. First registration (site A) {#1-first-registration-site-a}</a></li>
+  <li><a href="#2-the-patient-arrives-at-site-b-2-the-patient-arrives-at-site-b" id="markdown-toc-2-the-patient-arrives-at-site-b-2-the-patient-arrives-at-site-b">2. The patient arrives at site B {#2-the-patient-arrives-at-site-b}</a></li>
+  <li><a href="#3-the-scheduled-path-catches-up-3-the-scheduled-path-catches-up" id="markdown-toc-3-the-scheduled-path-catches-up-3-the-scheduled-path-catches-up">3. The scheduled path catches up {#3-the-scheduled-path-catches-up}</a></li>
+  <li><a href="#4-viewing-the-summary-at-site-b-4-viewing-the-summary-at-site-b" id="markdown-toc-4-viewing-the-summary-at-site-b-4-viewing-the-summary-at-site-b">4. Viewing the summary at site B {#4-viewing-the-summary-at-site-b}</a></li>
+</ul>
+
+</div>
+<p>The examples on this page follow one fictional patient, Marie Exemple. She is registered at Site A (MSPP
+00001, OpenMRS <code class="language-plaintext highlighter-rouge">patient_id</code> 1234) and later at Site B (MSPP 00002, <code class="language-plaintext highlighter-rouge">patient_id</code> 5678).</p>
+
+<h3 id="1-first-registration-site-a-1-first-registration-site-a">1. First registration (site A) {#1-first-registration-site-a}</h3>
+
+<ol>
+  <li>The clerk registers the patient on the iSantePlus registration page. The registration module creates the
+patient with the Haitian address, then the registration encounter and its observations.</li>
+  <li>After commit, mpi-client sends
+<a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html"><code class="language-plaintext highlighter-rouge">PUT /CR/fhir/Patient/93f54453-…</code></a> as <code class="language-plaintext highlighter-rouge">isanteplus-00001</code>. The
+export reads the birthplace and contacts from the database when it runs, so they are sent only if the
+registration observations are saved by then; otherwise they go with the next save.</li>
+  <li>If fingerprints were captured, the registration module sends them to the national deduplication service. The
+service may return an fpnid, which is stored as the Biometrics National Reference Code. Storing it saves the
+patient again, which sends another PUT.</li>
+  <li>OpenCR creates a golden record (no match yet) and links the source record to it. The EMR stores the golden id
+as ECID.</li>
+  <li>The <strong>Registre national (SEDISH)</strong> page, opened from the patient dashboard, shows the golden id and the patient's records at every site. With one site, it shows one record.</li>
+</ol>
+
+<h3 id="2-the-patient-arrives-at-site-b-2-the-patient-arrives-at-site-b">2. The patient arrives at site B {#2-the-patient-arrives-at-site-b}</h3>
+
+<ol>
+  <li>On <em>Rechercher dossier de patient</em> (Find patient), the clerk types at least two characters and clicks the national registry search.</li>
+  <li>The EMR server queries OpenCR through OpenHIM as <code class="language-plaintext highlighter-rouge">isanteplus-00002</code>:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">GET /CR/fhir/Patient?_format=json&amp;identifier={text}</code> when the text contains a digit and no space;</li>
+      <li>otherwise <code class="language-plaintext highlighter-rouge">GET /CR/fhir/Patient?_format=json&amp;name:contains={word}</code>, repeated for each word.</li>
+    </ul>
+  </li>
+  <li>Golden records are hidden. Each site record is listed with these details:
+    <ul>
+      <li>iSantePlus ID, Code National, Code ST, Code PC, biometric national code and source key;</li>
+      <li>the site, taken from the record's <code class="language-plaintext highlighter-rouge">mspp-site</code> tag. Only the pipeline adds that tag, and OpenCR drops it at
+the EMR's next PUT (see <a href="known-issues.html#identity">Known Issues</a>), so the site is often blank.</li>
+    </ul>
+  </li>
+  <li><strong>Créer le dossier local</strong> sends <code class="language-plaintext highlighter-rouge">GET /CR/fhir/Patient/{id}</code>. It then fetches the record's golden record and
+siblings with <code class="language-plaintext highlighter-rouge">GET /CR/fhir/Patient?_id={golden}&amp;_include=Patient:link</code>
+(<a href="Bundle-opencr-golden-search.html">example reply</a>). It looks for a local match in this order:
+    <ol>
+      <li>a source key with this site's MSPP prefix;</li>
+      <li>the same key on a sibling, but only when the demographics fully agree;</li>
+      <li>a local patient whose ECID equals the golden id;</li>
+      <li>exactly one local patient with the same identifier value, family name, given name and birth date.</li>
+    </ol>
+  </li>
+  <li>If there is a local match, the identifiers are attached to this site and the chart opens. Otherwise the
+registration form opens pre-filled from the registry record, and the clerk reviews it and saves.</li>
+  <li>Saving creates a new local patient with a new uuid, a new local iSantePlus ID and Code National, and a new
+source key (<code class="language-plaintext highlighter-rouge">00002-5678</code>). mpi-client sends
+<a href="Patient-5cf6f96e-4b24-4459-b040-afb6d2878258.html"><code class="language-plaintext highlighter-rouge">PUT /CR/fhir/Patient/5cf6f96e-…</code></a>. OpenCR links it to the same golden
+record: in this example on the biometric national code (rule 1), otherwise on the demographic rules.</li>
+</ol>
+
+<p>No clinical data is copied into site B's database. Only the identity typed or confirmed by the clerk, and the
+ECID, are written locally.</p>
+
+<h3 id="3-the-scheduled-path-catches-up-3-the-scheduled-path-catches-up">3. The scheduled path catches up {#3-the-scheduled-path-catches-up}</h3>
+
+<ol>
+  <li>Site A's sync job copies Marie Exemple's rows to Consolidé.</li>
+  <li>The pipeline builds <a href="Bundle-consolidated-bundle-site-a.html">her Patient</a> (same id, same source key, plus
+the MSPP site and pipeline tags) and her clinical resources, and posts the
+<a href="Bundle-consolidated-bundle-site-a.html">transaction bundle</a> to <code class="language-plaintext highlighter-rouge">/consolidated/fhir</code>.</li>
+  <li>The router sees that <code class="language-plaintext highlighter-rouge">isanteplus-00001</code> wrote the OpenCR record, so it only adds what the EMR did not send:
+identifiers, extensions (for example a birthplace only Consolidé holds), phones, contacts, and an address if
+the record has none. When it adds something, the pipeline's tags (MSPP site, source) and the pipeline's client id ride along. When nothing is missing, it does not write to OpenCR at all. It then POSTs the bundle
+to the SHR.</li>
+  <li>The SHR <a href="Bundle-shr-store-transaction-site-a.html">stores</a> a Patient stub linked to the golden record and
+the clinical resources unchanged.</li>
+</ol>
+
+<p>If the EMR's PUT failed at registration, this path still creates the OpenCR source record. It is created under
+the same id and source key, so a later EMR PUT updates it rather than duplicating it.</p>
+
+<h3 id="4-viewing-the-summary-at-site-b-4-viewing-the-summary-at-site-b">4. Viewing the summary at site B {#4-viewing-the-summary-at-site-b}</h3>
+
+<p>On the patient's page, <strong>Continuité des Soins → Importer</strong> fetches the consolidated summary through
+<code class="language-plaintext highlighter-rouge">/SHR/ips</code>. The request depends on the module the EMR uses (see <a href="known-issues.html#summary-retrieval">Known Issues</a>):</p>
+
+<ul>
+  <li><strong>ips module (<code class="language-plaintext highlighter-rouge">openmrs-module-ips</code>)</strong>: <code class="language-plaintext highlighter-rouge">GET /SHR/ips/Patient/source-key/00002-5678</code> as its own OpenHIM client. The summary is shown only if it contains a Patient carrying this site's source key, or failing that
+with the same birth date and family name.</li>
+  <li><strong>xds-sender</strong>: looks the patient up by iSantePlus ID. iSantePlus IDs are issued per site,
+so the same value can belong to different people at different sites.</li>
+</ul>
+
+<p>The SHR does the following:</p>
+
+<ol>
+  <li>finds the golden record from the identifier;</li>
+  <li>reads every linked site record from OpenCR;</li>
+  <li>collects each site record's clinical resources from HAPI;</li>
+  <li>drops anything marked <code class="language-plaintext highlighter-rouge">entered-in-error</code>;</li>
+  <li>rewrites <code class="language-plaintext highlighter-rouge">subject</code> and <code class="language-plaintext highlighter-rouge">patient</code> to the golden record in its reply only;</li>
+  <li>returns one Bundle whose subject Patient merges the demographics and keeps every site's source key.</li>
+</ol>
+
+<p>The summary is displayed, not imported. It is stored as an obs only when <code class="language-plaintext highlighter-rouge">ips.concept</code> is set.</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/DIGI-UW">Digital Initiatives Group, University of Washington (DIGI)</a>.  
+          Package org.sedish-haiti.roamingcare#0.1.0 based on <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Generated 
+  <span title="2026-12-08 14:36:00 +0000">
+    2026-12-08
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Links: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table of Contents</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">QA Report</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+

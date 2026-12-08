@@ -1,0 +1,61 @@
+{
+  "resourceType" : "CapabilityStatement",
+  "id" : "OpenCRviaOpenHIM",
+  "language" : "en",
+  "text" : {
+    "status" : "extensions",
+    "div" : "<div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: CapabilityStatement OpenCRviaOpenHIM</b></p><a name=\"OpenCRviaOpenHIM\"> </a><a name=\"hcOpenCRviaOpenHIM\"> </a><h2 id=\"title\">OpenCR as SEDISH uses it</h2><ul><li>Implementation Guide Version: 0.1.0 </li><li>FHIR Version: 4.0.1 </li><li>Supported Formats: <code>json</code></li><li>Published on: 2026-12-04 </li><li>Published by: Digital Initiatives Group, University of Washington (DIGI) </li></ul><blockquote class=\"impl-note\"><p><strong>Note to Implementers: FHIR Capabilities</strong></p><p>Any FHIR capability may be 'allowed' by the system unless explicitly marked as 'SHALL NOT'. A few items are marked as MAY in the Implementation Guide to highlight their potential relevance to the use case.</p></blockquote><h2 id=\"rest\">FHIR RESTful Capabilities</h2><div class=\"panel panel-default\"><div class=\"panel-heading\"><h3 id=\"mode1\" class=\"panel-title\">Mode: <code>server</code></h3></div><div class=\"panel-body\"><div class=\"lead\"><em>Security</em></div><blockquote><div><p>HTTP Basic against an OpenHIM client. OpenCR records which client wrote each source record as a meta.tag in the clientid system.</p>\n</div></blockquote></div></div><h3 id=\"resourcesCap1\">Capabilities by Resource/Profile</h3><h4 id=\"resourcesSummary1\">Summary</h4><p>The summary table lists the resources that are part of this configuration, and for each resource it lists:</p><ul><li>The relevant profiles (if any)</li><li>The interactions supported by each resource (<b><span class=\"bg-info\">R</span></b>ead, <b><span class=\"bg-info\">S</span></b>earch, <b><span class=\"bg-info\">U</span></b>pdate, and <b><span class=\"bg-info\">C</span></b>reate, are always shown, while <b><span class=\"bg-info\">VR</span></b>ead, <b><span class=\"bg-info\">P</span></b>atch, <b><span class=\"bg-info\">D</span></b>elete, <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">I</span></b>nstance, or <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">T</span></b>ype are only present if at least one of the resources has support for them.</li><li><span>The required, recommended, and some optional search parameters (if any). </span></li><li>The linked resources enabled for <code>_include</code></li><li>The other resources enabled for <code>_revinclude</code></li><li>The operations on the resource (if any)</li></ul><div class=\"table-responsive\"><table class=\"grid\"><thead><tr><th><b>Resource Type</b></th><th><b>Supported Profiles</b></th><th class=\"text-center\"><b title=\"GET a resource (read interaction)\">R</b></th><th class=\"text-center\"><b title=\"GET all set of resources of the type (search interaction)\">S</b></th><th class=\"text-center\"><b title=\"PUT a new resource version (update interaction)\">U</b></th><th class=\"text-center\"><b title=\"POST a new resource (create interaction)\">C</b></th><th><b title=\"Required and recommended search parameters\">Searches</b></th><th><code><b>_include</b></code></th><th><code><b>_revinclude</b></code></th><th><b>Operations</b></th></tr></thead><tbody><tr><td><a href=\"#Patient1-1\">Patient</a></td><td><a href=\"StructureDefinition-sedish-patient.html\">SEDISH Patient</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td/><td><code>Patient:link</code></td><td/><td/></tr></tbody></table></div><hr/><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"Patient1-1\" class=\"panel-title\"><span style=\"float: right;\">Resource Conformance: supported </span>Patient</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Core FHIR Resource</span><br/><a href=\"http://hl7.org/fhir/R4/patient.html\">Patient</a></div><div class=\"col-lg-6\"><span class=\"lead\">Reference Policy</span><br/></div></div><p/><div class=\"row\"><div class=\"col-12\"><span class=\"lead\">Documentation</span><blockquote><div><p>A PUT creates or updates one source record and links it to a golden record. On an update every array in the body, meta.tag included, replaces the stored one. The source key is one of OpenCR's internalid systems; a Patient with none of them is rejected with a 500 OperationOutcome. The reply echoes the submitted Patient with its id, version and (client-registry-fork develop) the CRUID tag.</p>\n</div></blockquote></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Supported Profiles</span><p><a href=\"StructureDefinition-sedish-patient.html\">SEDISH Patient</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Interaction summary</span><br/><ul><li>Supports <code>update</code>, <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div></div>"
+  },
+  "url" : "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/OpenCRviaOpenHIM",
+  "version" : "0.1.0",
+  "name" : "OpenCRviaOpenHIM",
+  "title" : "OpenCR as SEDISH uses it",
+  "status" : "active",
+  "date" : "2026-12-04",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "The part of OpenCR's FHIR API that SEDISH uses, reached through the OpenHIM channel `/CR/fhir` (GET, POST, PUT). OpenCR matches every Patient written to it against its decision rules and links it to a golden record. It does not support conditional update.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "kind" : "instance",
+  "implementation" : {
+    "description" : "OpenCR, behind OpenHIM",
+    "url" : "https://openhimcore.example.org/CR/fhir"
+  },
+  "fhirVersion" : "4.0.1",
+  "format" : ["json"],
+  "rest" : [{
+    "mode" : "server",
+    "security" : {
+      "description" : "HTTP Basic against an OpenHIM client. OpenCR records which client wrote each source record as a meta.tag in the clientid system."
+    },
+    "resource" : [{
+      "type" : "Patient",
+      "supportedProfile" : ["https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient"],
+      "documentation" : "A PUT creates or updates one source record and links it to a golden record. On an update every array in the body, meta.tag included, replaces the stored one. The source key is one of OpenCR's internalid systems; a Patient with none of them is rejected with a 500 OperationOutcome. The reply echoes the submitted Patient with its id, version and (client-registry-fork develop) the CRUID tag.",
+      "interaction" : [{
+        "code" : "update"
+      },
+      {
+        "code" : "read"
+      },
+      {
+        "code" : "search-type"
+      }],
+      "updateCreate" : true,
+      "conditionalUpdate" : false,
+      "searchInclude" : ["Patient:link"]
+    }]
+  }]
+}

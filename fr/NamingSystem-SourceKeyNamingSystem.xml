@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<NamingSystem xmlns="http://hl7.org/fhir">
+  <id value="SourceKeyNamingSystem"/>
+  <language value="fr"/>
+  <text>
+    <status value="generated"/><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : SystèmeDeNommage SourceKeyNamingSystem</b></p><a name="fr-SourceKeyNamingSystem"> </a><a name="fr-hcSourceKeyNamingSystem"> </a><h3>Résumé</h3><table class="grid"><tr><td>URL de définition</td><td>https://digi-uw.github.io/roaming-care-ig/NamingSystem/SourceKeyNamingSystem</td></tr><tr><td>Version</td><td>0.1.0</td></tr><tr><td>Nom</td><td>SEDISHSourceKey</td></tr><tr><td>Statut</td><td>active</td></tr><tr><td>Définition</td><td><div><p>The key SEDISH uses to say which site-local patient record a Patient is: <code>{MSPP site code}-{OpenMRS patient_id}</code>, for example <code>00001-1234</code>. The EMR's mpi-client and the consolidated pipeline build it the same way, so both feeds land on one OpenCR source record. It is one of OpenCR's <code>internalid</code> systems, and the SHR's <code>/ips/Patient/source-key/{key}</code> lookup key.</p>
+</div></td></tr><tr><td>Éditeur</td><td>Digital Initiatives Group, University of Washington (DIGI)</td></tr></table><h3>Identifiants</h3><table class="grid"><tr><td><b>Type</b></td><td><b>Valeur</b></td><td><b>Préféré</b></td></tr><tr><td>URI</td><td>http://sedish-haiti.org/fhir/source-key</td><td>true</td></tr></table></div>
+  </text>
+  <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.url">
+    <valueUri value="https://digi-uw.github.io/roaming-care-ig/NamingSystem/SourceKeyNamingSystem"/>
+  </extension>
+  <extension url="http://hl7.org/fhir/5.0/StructureDefinition/extension-NamingSystem.version">
+    <valueString value="0.1.0"/>
+  </extension>
+  <name value="SEDISHSourceKey"/>
+  <status value="active"/>
+  <kind value="identifier"/>
+  <date value="2026-12-04"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)"/>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <responsible value="Digital Initiatives Group, University of Washington (DIGI)"/>
+  <description value="La clé que SEDISH utilise pour indiquer à quel dossier local de patient correspond un Patient : `{MSPP site code}-{OpenMRS patient_id}`, par exemple `00001-1234`. Le mpi-client du DME et le pipeline consolidé la construisent de la même manière, de sorte que les deux flux aboutissent au même dossier source OpenCR. C'est l'un des systèmes `internalid` d'OpenCR, et la clé de recherche `/ips/Patient/source-key/{key}` du SHR."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <uniqueId>
+    <type value="uri"/>
+    <value value="http://sedish-haiti.org/fhir/source-key"/>
+    <preferred value="true"/>
+  </uniqueId>
+</NamingSystem>

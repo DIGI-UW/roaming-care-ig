@@ -1,0 +1,172 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ISantePlusEMR> a fhir:CapabilityStatement ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "ISantePlusEMR"] ;
+  fhir:Resource.language [ fhir:value "fr"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "extensions" ] ;
+     fhir:Narrative.div "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CapabilityStatement ISantePlusEMR</b></p><a name=\"fr-ISantePlusEMR\"> </a><a name=\"fr-hcISantePlusEMR\"> </a><h2 id=\"fr-title\">iSantePlus EMR (registry client)</h2><ul><li>Version du guide d'implémentation : 0.1.0 </li><li>Version de FHIR : 4.0.1 </li><li>Formats supportés : <code>json</code></li><li>Publié sur : 2026-12-04 </li><li>Publié par : Digital Initiatives Group, University of Washington (DIGI) </li></ul><blockquote class=\"impl-note\"><p><strong>Note aux implémenteurs : capacités FHIR</strong></p><p>Toute capacité FHIR peut être 'autorisée' par le système sauf si elle est explicitement marquée comme 'SHALL NOT'. Quelques éléments sont marqués comme MAY dans le guide d'implémentation pour souligner leur pertinence potentielle pour le cas d'usage.</p></blockquote><h2 id=\"fr-rest\">Capacités RESTful FHIR</h2><div class=\"panel panel-default\"><div class=\"panel-heading\"><h3 id=\"fr-mode1\" class=\"panel-title\">Mode: <code>client</code></h3></div><div class=\"panel-body\"><div><p>Base: https://openhimcore.{domain}/CR/fhir (mpi-client.endpoint.pix.addr for writes, mpi-client.endpoint.pdq.addr for searches, mpi-client.endpoint.cr.addr for the registry search's reads).</p>\n</div><div class=\"lead\"><em>Security</em></div><blockquote><div><p>HTTP Basic, OpenHIM client isanteplus-{MSPP code}.</p>\n</div></blockquote></div></div><h3 id=\"fr-resourcesCap1\">Capacités par ressource/profil</h3><h4 id=\"fr-resourcesSummary1\">Résumé</h4><p>Le tableau récapitulatif liste les ressources faisant partie de cette configuration, et pour chaque ressource, il liste :</p><ul><li>Les profils pertinents (le cas échéant)</li><li>Les interactions supportées par chaque ressource (<b><span class=\"bg-info\">R</span></b>ead, <b><span class=\"bg-info\">S</span></b>earch, <b><span class=\"bg-info\">U</span></b>pdate, and <b><span class=\"bg-info\">C</span></b>reate, are always shown, while <b><span class=\"bg-info\">VR</span></b>ead, <b><span class=\"bg-info\">P</span></b>atch, <b><span class=\"bg-info\">D</span></b>elete, <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">I</span></b>nstance, or <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">T</span></b>les types sont seulement présents si au moins une des ressources les prend en charge.</li><li><span>Les paramètres de recherche (SearchParameters) requis, recommandés, optionnels (le cas échéant). </span></li><li>Les ressources liées activées pour <code>_include</code></li><li>Les autres ressources activées pour <code>_revinclude</code></li><li>Les opérations sur la ressource (le cas échéant)</li></ul><div class=\"table-responsive\"><table class=\"grid\"><thead><tr><th><b>Type de Ressource</b></th><th><b>Profils supportés</b></th><th class=\"text-center\"><b title=\"GET d'une ressource (interaction read)\">R</b></th><th class=\"text-center\"><b title=\"GET de l'ensemble des ressources du type (interaction search)\">S</b></th><th class=\"text-center\"><b title=\"PUT d'une nouvelle version de ressource (interaction update)\">U</b></th><th class=\"text-center\"><b title=\"POST d'une nouvelle ressource (interaction create)\">C</b></th><th><b title=\"Paramètres de recherche requis et recommandés\">Recherches</b></th><th><code><b>_include</b></code></th><th><code><b>_revinclude</b></code></th><th><b>Opérations</b></th></tr></thead><tbody><tr><td><a href=\"#fr-Patient1-1\">Patient</a></td><td><a href=\"StructureDefinition-sedish-patient-emr.html\">SEDISH Patient (EMR real-time feed)</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td>identifier, name, _id, family, given, birthdate, gender, phone, address-state, address-city</td><td><code>Patient:link</code></td><td/><td/></tr></tbody></table></div><hr/><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-Patient1-1\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>Patient</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/patient.html\">Patient</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-12\"><span class=\"lead\">Documentation</span><blockquote><div><p>PUT Patient/{OpenMRS uuid} after commit, in a background thread, on every patient save and every encounter save with observations. Not retried on failure. The golden id is read from the reply (CRUID tag or refer link) or, failing that, by re-checking the stored ECID and then searching on the source key, and stored as the ECID identifier. An export is skipped while one for the same patient is still running.</p>\n</div></blockquote></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-sedish-patient-emr.html\">SEDISH Patient (EMR real-time feed)</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>update</code>, <code>read</code>, <code>search-type</code>.</li></ul></div></div><div class=\"row\"><div class=\"col-lg-7\"><span class=\"lead\">Paramètres de recherche</span><table class=\"table table-condensed table-hover\"><thead><tr><th>Conformité</th><th>Paramètre</th><th>Type</th><th>Documentation</th></tr></thead><tbody><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/patient.html#search\">identifier</a></td><td><code>token</code></td><td><div><p>Registry search box (value only), golden-id resolution by source key (system|value).</p>\n</div></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/patient.html#search\">name</a></td><td><code>string</code></td><td><div><p>Registry search box, with the :contains modifier, one parameter per word.</p>\n</div></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/resource.html#search\">_id</a></td><td><code>token</code></td><td><div><p>With _include=Patient:link, to fetch a golden record and every site record linked to it.</p>\n</div></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/patient.html#search\">family</a></td><td><code>string</code></td><td><div><p>registrationapp similar-patient search (where enabled), with :contains.</p>\n</div></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/patient.html#search\">given</a></td><td><code>string</code></td><td><div/></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/patient.html#search\">birthdate</a></td><td><code>date</code></td><td><div/></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/patient.html#search\">gender</a></td><td><code>token</code></td><td><div/></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/patient.html#search\">phone</a></td><td><code>token</code></td><td><div/></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/patient.html#search\">address-state</a></td><td><code>string</code></td><td><div/></td></tr><tr><td><b>SHALL</b></td><td><a href=\"http://hl7.org/fhir/R4/patient.html#search\">address-city</a></td><td><code>string</code></td><td><div/></td></tr></tbody></table></div><div class=\"col-lg-5\"> </div></div></div></div></div></div>"
+  ] ;
+  fhir:CapabilityStatement.url [ fhir:value "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ISantePlusEMR"] ;
+  fhir:CapabilityStatement.version [ fhir:value "0.1.0"] ;
+  fhir:CapabilityStatement.name [ fhir:value "ISantePlusEMR"] ;
+  fhir:CapabilityStatement.title [ fhir:value "DME iSantePlus (client du registre)"] ;
+  fhir:CapabilityStatement.status [ fhir:value "active"] ;
+  fhir:CapabilityStatement.date [ fhir:value "2026-12-04"^^xsd:date] ;
+  fhir:CapabilityStatement.publisher [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)"] ;
+  fhir:CapabilityStatement.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://github.com/DIGI-UW" ]
+     ]
+  ] ;
+  fhir:CapabilityStatement.description [ fhir:value "Ce qu'un DME iSantePlus fait auprès d'OpenHIM `/CR/fhir` par son mpi-client et la recherche dans le registre d'iSantePlus. Tous les appels utilisent l'authentification HTTP Basic avec le client OpenHIM du site (`mpi-client.msg.sendingApplication` / `mpi-client.security.authtoken`). La récupération du résumé depuis `/SHR/ips` n'est pas une interaction FHIR RESTful ; voir Transactions et points de terminaison."] ;
+  fhir:CapabilityStatement.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "HT" ] ;
+       fhir:Coding.display [ fhir:value "Haiti" ]
+     ]
+  ] ;
+  fhir:CapabilityStatement.kind [ fhir:value "requirements"] ;
+  fhir:CapabilityStatement.fhirVersion [ fhir:value "4.0.1"] ;
+  fhir:CapabilityStatement.format [
+     fhir:value "json" ;
+     fhir:index -1
+  ] ;
+  fhir:CapabilityStatement.rest [
+     fhir:index -1 ;
+     fhir:CapabilityStatement.rest.mode [ fhir:value "client" ] ;
+     fhir:CapabilityStatement.rest.documentation [ fhir:value "Base : https://openhimcore.{domain}/CR/fhir (mpi-client.endpoint.pix.addr pour les écritures, mpi-client.endpoint.pdq.addr pour les recherches, mpi-client.endpoint.cr.addr pour les lectures de la recherche dans le registre)." ] ;
+     fhir:CapabilityStatement.rest.security [
+       fhir:CapabilityStatement.rest.security.description [ fhir:value "HTTP Basic, client OpenHIM isanteplus-{MSPP code}." ]
+     ] ;
+     fhir:CapabilityStatement.rest.resource [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "Patient" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-patient-emr>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.documentation [ fhir:value "PUT Patient/{OpenMRS uuid} après le commit, dans un thread d'arrière-plan, à chaque enregistrement d'un patient et à chaque enregistrement d'une rencontre avec des observations. Aucune nouvelle tentative en cas d'échec. L'identifiant SEDISH (CRUID) est lu dans la réponse (étiquette CRUID ou lien refer) ou, à défaut, en revérifiant l'ECID stocké puis en recherchant par la clé source, et il est stocké comme identifiant ECID. Un export est ignoré tant qu'un autre pour le même patient est encore en cours." ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "update" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "search-type" ]
+       ] ;
+       fhir:CapabilityStatement.rest.resource.searchInclude [
+         fhir:value "Patient:link" ;
+         fhir:index -1
+       ] ;
+       fhir:CapabilityStatement.rest.resource.searchParam [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "identifier" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/Patient-identifier" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/Patient-identifier>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "token" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.documentation [ fhir:value "Champ de recherche du registre (valeur seule), résolution de l'identifiant SEDISH (CRUID) par clé source (system|value)." ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "name" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/Patient-name" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/Patient-name>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "string" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.documentation [ fhir:value "Champ de recherche du registre, avec le modificateur :contains, un paramètre par mot." ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "_id" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/Resource-id" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/Resource-id>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "token" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.documentation [ fhir:value "Avec _include=Patient:link, pour récupérer un dossier maître (golden record) et chaque dossier local qui lui est lié." ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "family" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/individual-family" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/individual-family>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "string" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.documentation [ fhir:value "Recherche de patients similaires de registrationapp (là où elle est activée), avec :contains." ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "given" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/individual-given" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/individual-given>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "birthdate" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/individual-birthdate" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/individual-birthdate>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "date" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "gender" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/individual-gender" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/individual-gender>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "token" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "phone" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/individual-phone" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/individual-phone>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "token" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "address-state" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/individual-address-state" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/individual-address-state>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "string" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.searchParam.name [ fhir:value "address-city" ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.definition [
+           fhir:value "http://hl7.org/fhir/SearchParameter/individual-address-city" ;
+           fhir:link <http://hl7.org/fhir/SearchParameter/individual-address-city>
+         ] ;
+         fhir:CapabilityStatement.rest.resource.searchParam.type [ fhir:value "string" ]
+       ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/ISantePlusEMR.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

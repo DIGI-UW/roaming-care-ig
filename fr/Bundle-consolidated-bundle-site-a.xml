@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="consolidated-bundle-site-a"/>
+  <language value="fr"/>
+  <type value="transaction"/>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    <resource>
+      <Patient>
+        <id value="93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+            <display value="Site A"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="fr"/>
+        <text>
+          <status value="generated"/>
+        </text>
+        <extension url="http://hl7.org/fhir/StructureDefinition/patient-mothersMaidenName">
+          <valueString value="Josette"/>
+        </extension>
+        <extension url="http://hl7.org/fhir/StructureDefinition/patient-birthPlace">
+          <valueAddress>
+            <city value="Jacmel"/>
+            <state value="Sud-Est"/>
+          </valueAddress>
+        </extension>
+        <identifier>
+          <use value="official"/>
+          <type>
+            <text value="SEDISH Source Key"/>
+          </type>
+          <system value="http://sedish-haiti.org/fhir/source-key"/>
+          <value value="00001-1234"/>
+        </identifier>
+        <identifier>
+          <extension url="http://fhir.openmrs.org/ext/patient/identifier#location">
+            <valueReference>
+              <reference value="Location/id-00001"/>
+              <display value="Site A"/>
+            </valueReference>
+          </extension>
+          <use value="official"/>
+          <type>
+            <text value="iSantePlus ID"/>
+          </type>
+          <system value="http://isanteplus.org/openmrs/fhir2/3-isanteplus-id"/>
+          <value value="1012R"/>
+        </identifier>
+        <identifier>
+          <use value="usual"/>
+          <type>
+            <text value="Code National"/>
+          </type>
+          <system value="http://isanteplus.org/openmrs/fhir2/5-code-national"/>
+          <value value="EM0314A"/>
+        </identifier>
+        <identifier>
+          <use value="official"/>
+          <type>
+            <text value="National FP ID"/>
+          </type>
+          <system value="http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code"/>
+          <value value="FP-000418273"/>
+        </identifier>
+        <active value="true"/>
+        <name>
+          <use value="official"/>
+          <text value="Marie Exemple"/>
+          <family value="Exemple"/>
+          <given value="Marie"/>
+        </name>
+        <telecom>
+          <system value="phone"/>
+          <value value="+509 3700 0000"/>
+          <use value="mobile"/>
+        </telecom>
+        <gender value="female"/>
+        <birthDate value="1990-03-14"/>
+        <deceasedBoolean value="false"/>
+        <address>
+          <extension url="http://fhir.openmrs.org/ext/address">
+            <extension url="http://fhir.openmrs.org/ext/address#address1">
+              <valueString value="Bas Peu de Chose"/>
+            </extension>
+            <extension url="http://fhir.openmrs.org/ext/address#address3">
+              <valueString value="1ère Section Turgeau"/>
+            </extension>
+          </extension>
+          <use value="home"/>
+          <city value="Port-au-Prince"/>
+          <state value="Ouest"/>
+          <country value="Haïti"/>
+        </address>
+        <contact>
+          <relationship>
+            <coding>
+              <system value="http://terminology.hl7.org/CodeSystem/v3-RoleCode"/>
+              <code value="MTH"/>
+            </coding>
+          </relationship>
+          <name>
+            <text value="Josette"/>
+          </name>
+        </contact>
+      </Patient>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Encounter/084c3a13-8572-45ad-8f95-88c409059687"/>
+    <resource>
+      <Encounter>
+        <id value="084c3a13-8572-45ad-8f95-88c409059687"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://fhir.openmrs.org/ext/encounter-tag"/>
+            <code value="encounter"/>
+            <display value="Encounter"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="fr"/>
+        <text>
+          <status value="generated"/>
+        </text>
+        <status value="finished"/>
+        <class>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+          <code value="AMB"/>
+        </class>
+        <type>
+          <coding>
+            <code value="204ad066-c5c2-4229-9a62-644bc5617ca2"/>
+            <display value="Saisie Première visite adulte"/>
+          </coding>
+          <text value="Saisie Première visite adulte"/>
+        </type>
+        <subject>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </subject>
+        <period>
+          <start value="2026-11-20T10:15:00-05:00"/>
+        </period>
+        <location>
+          <location>
+            <reference value="Location/id-00001"/>
+            <type value="Location"/>
+            <display value="Site A"/>
+          </location>
+        </location>
+        <partOf>
+          <reference value="Encounter/026fd525-f798-4521-8ba1-15bc25699b77"/>
+          <type value="Encounter"/>
+        </partOf>
+      </Encounter>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Encounter/084c3a13-8572-45ad-8f95-88c409059687"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Encounter/026fd525-f798-4521-8ba1-15bc25699b77"/>
+    <resource>
+      <Encounter>
+        <id value="026fd525-f798-4521-8ba1-15bc25699b77"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://fhir.openmrs.org/ext/encounter-tag"/>
+            <code value="visit"/>
+            <display value="Visit"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="fr"/>
+        <text>
+          <status value="generated"/>
+        </text>
+        <status value="finished"/>
+        <class>
+          <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+          <code value="AMB"/>
+        </class>
+        <subject>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </subject>
+        <period>
+          <start value="2026-11-20T09:40:00-05:00"/>
+          <end value="2026-11-20T12:05:00-05:00"/>
+        </period>
+        <location>
+          <location>
+            <reference value="Location/id-00001"/>
+            <type value="Location"/>
+            <display value="Site A"/>
+          </location>
+        </location>
+      </Encounter>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Encounter/026fd525-f798-4521-8ba1-15bc25699b77"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+    <resource>
+      <Observation>
+        <id value="13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="fr"/>
+        <text>
+          <status value="generated"/>
+        </text>
+        <status value="final"/>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/observation-category"/>
+            <code value="exam"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <code value="5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+            <display value="Weight (kg)"/>
+          </coding>
+          <text value="Weight (kg)"/>
+        </code>
+        <subject>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </subject>
+        <encounter>
+          <reference value="Encounter/084c3a13-8572-45ad-8f95-88c409059687"/>
+        </encounter>
+        <effectiveDateTime value="2026-11-20T10:15:00-05:00"/>
+        <issued value="2026-11-20T10:31:12-05:00"/>
+        <valueQuantity>
+          <value value="61.5"/>
+        </valueQuantity>
+      </Observation>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Observation/13b9c147-fe21-4885-8687-1e153ca7a89f"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3"/>
+    <resource>
+      <AllergyIntolerance>
+        <id value="a990b793-f292-4ded-9c93-f9191b56ebe3"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="fr"/>
+        <text>
+          <status value="generated"/>
+        </text>
+        <clinicalStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical"/>
+            <code value="active"/>
+          </coding>
+        </clinicalStatus>
+        <verificationStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/allergyintolerance-verification"/>
+            <code value="confirmed"/>
+          </coding>
+        </verificationStatus>
+        <type value="allergy"/>
+        <category value="medication"/>
+        <code>
+          <coding>
+            <code value="81724AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+          </coding>
+          <text value="Penicillin"/>
+        </code>
+        <patient>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </patient>
+        <recordedDate value="2026-11-20T10:20:00-05:00"/>
+        <reaction>
+          <manifestation>
+            <coding>
+              <code value="512AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+            </coding>
+            <text value="Rash"/>
+          </manifestation>
+        </reaction>
+      </AllergyIntolerance>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="AllergyIntolerance/a990b793-f292-4ded-9c93-f9191b56ebe3"/>
+    </request>
+  </entry>
+  <entry>
+    <fullUrl value="https://openhimcore.example.org/consolidated/fhir/Condition/cond-8979cc0077452047892132bcee656af0"/>
+    <resource>
+      <Condition>
+        <id value="cond-8979cc0077452047892132bcee656af0"/>
+        <meta>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+            <code value="00001"/>
+          </tag>
+          <tag>
+            <system value="http://sedish-haiti.org/fhir/source"/>
+            <code value="consolidated-pipeline"/>
+          </tag>
+        </meta>
+        <language value="fr"/>
+        <text>
+          <status value="generated"/>
+        </text>
+        <clinicalStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-clinical"/>
+            <code value="active"/>
+          </coding>
+        </clinicalStatus>
+        <verificationStatus>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-ver-status"/>
+            <code value="confirmed"/>
+          </coding>
+        </verificationStatus>
+        <category>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/condition-category"/>
+            <code value="encounter-diagnosis"/>
+          </coding>
+        </category>
+        <code>
+          <coding>
+            <code value="112141AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"/>
+            <display value="Tuberculosis"/>
+          </coding>
+          <text value="Tuberculosis"/>
+        </code>
+        <subject>
+          <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+          <type value="Patient"/>
+        </subject>
+        <recordedDate value="2026-11-20T10:15:00-05:00"/>
+      </Condition>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Condition/cond-8979cc0077452047892132bcee656af0"/>
+    </request>
+  </entry>
+</Bundle>

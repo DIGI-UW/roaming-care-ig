@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Encounter xmlns="http://hl7.org/fhir">
+  <id value="084c3a13-8572-45ad-8f95-88c409059687"/>
+  <meta>
+    <tag>
+      <system value="http://sedish-haiti.org/fhir/mspp-site"/>
+      <code value="00001"/>
+    </tag>
+    <tag>
+      <system value="http://fhir.openmrs.org/ext/encounter-tag"/>
+      <code value="encounter"/>
+      <display value="Encounter"/>
+    </tag>
+    <tag>
+      <system value="http://sedish-haiti.org/fhir/source"/>
+      <code value="consolidated-pipeline"/>
+    </tag>
+  </meta>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><div xml:lang="en" lang="en"><hr/><p><b>English</b></p><hr/><p class="res-header-id"><b>Generated Narrative: Encounter 084c3a13-8572-45ad-8f95-88c409059687</b></p><a name="084c3a13-8572-45ad-8f95-88c409059687"> </a><a name="hc084c3a13-8572-45ad-8f95-88c409059687"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Tags: <a href="CodeSystem-mspp-site.html">Site A (Details: MSPP site codes code 00001 = 'Site A')</a>, <a href="CodeSystem-openmrs-encounter-tag.html">Encounter (Details: OpenMRS encounter tag code encounter = 'Encounter')</a>, <a href="CodeSystem-sedish-source.html">Consolidated pipeline (Details: SEDISH record source code consolidated-pipeline = 'Consolidated pipeline')</a></p></div><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-AMB">ActCode: AMB</a> (ambulatory)</p><p><b>type</b>: <span title="Codes:">Saisie Première visite adulte</span></p><p><b>subject</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, DoB: 1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>period</b>: 2026-11-20 10:15:00-0500 --&gt; (ongoing)</p><h3>Locations</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Location</b></td></tr><tr><td style="display: none">*</td><td><a href="Location-id-00001.html">Site A</a></td></tr></table><p><b>partOf</b>: <a href="Encounter-026fd525-f798-4521-8ba1-15bc25699b77.html">Encounter: status = finished; class = ambulatory (ActCode#AMB); period = 2026-11-20 09:40:00-0500 --&gt; 2026-11-20 12:05:00-0500</a></p></div><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : Venue 084c3a13-8572-45ad-8f95-88c409059687</b></p><a name="fr-084c3a13-8572-45ad-8f95-88c409059687"> </a><a name="fr-hc084c3a13-8572-45ad-8f95-88c409059687"> </a><div style="display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%"><p style="margin-bottom: 0px"/><p style="margin-bottom: 0px">Balises: <a href="CodeSystem-mspp-site.html">Site A (Détails : code Codes de site MSPP 00001 = 'Site A')</a>, <a href="CodeSystem-openmrs-encounter-tag.html">Encounter (Détails : code Étiquette de rencontre OpenMRS encounter = 'Encounter')</a>, <a href="CodeSystem-sedish-source.html">Pipeline consolidé (Détails : code Source des enregistrements SEDISH consolidated-pipeline = 'Pipeline consolidé')</a></p></div><p><b>status</b>: Finished</p><p><b>class</b>: <a href="http://terminology.hl7.org/7.5.0/CodeSystem-v3-ActCode.html#v3-ActCode-AMB">ActCode: AMB</a> (ambulatory)</p><p><b>type</b>: <span title="Codes :">Saisie Première visite adulte</span></p><p><b>subject</b>: <a href="Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html">Marie Exemple (official) Female, Date de Naissance :1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>period</b>: 2026-11-20 10:15:00-0500 --&gt; (en cours)</p><h3>Locations</h3><table class="grid"><tr><td style="display: none">-</td><td><b>Location</b></td></tr><tr><td style="display: none">*</td><td><a href="Location-id-00001.html">Site A</a></td></tr></table><p><b>partOf</b>: <a href="Encounter-026fd525-f798-4521-8ba1-15bc25699b77.html">Encounter : status = finished; class = ambulatory (ActCode#AMB); period = 2026-11-20 09:40:00-0500 --&gt; 2026-11-20 12:05:00-0500</a></p></div></div>
+  </text>
+  <status value="finished"/>
+  <class>
+    <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+    <code value="AMB"/>
+  </class>
+  <type>
+    <coding>
+      <code value="204ad066-c5c2-4229-9a62-644bc5617ca2"/>
+      <display value="Saisie Première visite adulte"/>
+    </coding>
+    <text value="Saisie Première visite adulte"/>
+  </type>
+  <subject>
+    <reference value="Patient/93f54453-8b22-4fb9-af60-ac887fead6fb"/>
+    <type value="Patient"/>
+  </subject>
+  <period>
+    <start value="2026-11-20T10:15:00-05:00"/>
+  </period>
+  <location>
+    <location>
+      <reference value="Location/id-00001"/>
+      <type value="Location"/>
+      <display value="Site A"/>
+    </location>
+  </location>
+  <partOf>
+    <reference value="Encounter/026fd525-f798-4521-8ba1-15bc25699b77"/>
+    <type value="Encounter"/>
+  </partOf>
+</Encounter>

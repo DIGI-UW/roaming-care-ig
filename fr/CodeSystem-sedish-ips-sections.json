@@ -1,0 +1,59 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "sedish-ips-sections",
+  "language" : "fr",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CodeSystem sedish-ips-sections</b></p><a name=\"fr-sedish-ips-sections\"> </a><a name=\"fr-hcsedish-ips-sections\"> </a><p>This case-sensitive code system <code>http://openhie.org/sedish/CodeSystem/ips-sections</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Affichage</b></td><td><b>French (fr)</b></td></tr><tr><td style=\"white-space:nowrap\">patient-records<a name=\"fr-sedish-ips-sections-patient-records\"> </a></td><td>Patient Records</td><td>Dossiers du patient</td></tr><tr><td style=\"white-space:nowrap\">service-requests<a name=\"fr-sedish-ips-sections-service-requests\"> </a></td><td>Service Requests</td><td>Demandes de service</td></tr><tr><td style=\"white-space:nowrap\">observations<a name=\"fr-sedish-ips-sections-observations\"> </a></td><td>Observations</td><td>Observations</td></tr></table></div>"
+  },
+  "url" : "http://openhie.org/sedish/CodeSystem/ips-sections",
+  "version" : "0.1.0",
+  "name" : "IpsSectionsCodeSystem",
+  "title" : "Sections IPS locales de SEDISH",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-08T14:36:12+00:00",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "Codes de section que le SHR utilise dans le résumé du patient consolidé lorsqu'il n'existe pas de code de section LOINC.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 3,
+  "concept" : [{
+    "code" : "patient-records",
+    "display" : "Patient Records",
+    "designation" : [{
+      "language" : "fr",
+      "value" : "Dossiers du patient"
+    }]
+  },
+  {
+    "code" : "service-requests",
+    "display" : "Service Requests",
+    "designation" : [{
+      "language" : "fr",
+      "value" : "Demandes de service"
+    }]
+  },
+  {
+    "code" : "observations",
+    "display" : "Observations",
+    "designation" : [{
+      "language" : "fr",
+      "value" : "Observations"
+    }]
+  }]
+}

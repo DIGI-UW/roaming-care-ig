@@ -1,0 +1,70 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/Condition/cond-8979cc0077452047892132bcee656af0> a fhir:Condition ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "cond-8979cc0077452047892132bcee656af0"] ;
+  fhir:Resource.meta [
+     fhir:Meta.tag [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://sedish-haiti.org/fhir/mspp-site" ] ;
+       fhir:Coding.code [ fhir:value "00001" ]
+     ], [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://sedish-haiti.org/fhir/source" ] ;
+       fhir:Coding.code [ fhir:value "consolidated-pipeline" ]
+     ]
+  ] ;
+  fhir:Resource.language [ fhir:value "fr"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "generated" ] ;
+     fhir:Narrative.div "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : Condition cond-8979cc0077452047892132bcee656af0</b></p><a name=\"fr-cond-8979cc0077452047892132bcee656af0\"> </a><a name=\"fr-hccond-8979cc0077452047892132bcee656af0\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Balises: <a href=\"CodeSystem-mspp-site.html\">Site A (Détails : code Codes de site MSPP 00001 = 'Site A')</a>, <a href=\"CodeSystem-sedish-source.html\">Pipeline consolidé (Détails : code Source des enregistrements SEDISH consolidated-pipeline = 'Pipeline consolidé')</a></p></div><p><b>clinicalStatus</b>: <span title=\"Codes :{http://terminology.hl7.org/CodeSystem/condition-clinical active}\">Active</span></p><p><b>verificationStatus</b>: <span title=\"Codes :{http://terminology.hl7.org/CodeSystem/condition-ver-status confirmed}\">Confirmed</span></p><p><b>category</b>: <span title=\"Codes :{http://terminology.hl7.org/CodeSystem/condition-category encounter-diagnosis}\">Encounter Diagnosis</span></p><p><b>code</b>: <span title=\"Codes :\">Tuberculosis</span></p><p><b>subject</b>: <a href=\"Patient-93f54453-8b22-4fb9-af60-ac887fead6fb.html\">Marie Exemple (official) Female, Date de Naissance :1990-03-14 ( Code National: CodeNational#EM0314A (use: usual))</a></p><p><b>recordedDate</b>: 2026-11-20 10:15:00-0500</p></div>"
+  ] ;
+  fhir:Condition.clinicalStatus [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/condition-clinical" ] ;
+       fhir:Coding.code [ fhir:value "active" ]
+     ]
+  ] ;
+  fhir:Condition.verificationStatus [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/condition-ver-status" ] ;
+       fhir:Coding.code [ fhir:value "confirmed" ]
+     ]
+  ] ;
+  fhir:Condition.category [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "http://terminology.hl7.org/CodeSystem/condition-category" ] ;
+       fhir:Coding.code [ fhir:value "encounter-diagnosis" ]
+     ]
+  ] ;
+  fhir:Condition.code [
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.code [ fhir:value "112141AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" ] ;
+       fhir:Coding.display [ fhir:value "Tuberculosis" ]
+     ] ;
+     fhir:CodeableConcept.text [ fhir:value "Tuberculosis" ]
+  ] ;
+  fhir:Condition.subject [
+     fhir:link <https://digi-uw.github.io/roaming-care-ig/Patient/93f54453-8b22-4fb9-af60-ac887fead6fb> ;
+     fhir:Reference.reference [ fhir:value "Patient/93f54453-8b22-4fb9-af60-ac887fead6fb" ] ;
+     fhir:Reference.type [ fhir:value "Patient" ]
+  ] ;
+  fhir:Condition.recordedDate [ fhir:value "2026-11-20T10:15:00-05:00"^^xsd:dateTime] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/Condition/cond-8979cc0077452047892132bcee656af0.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

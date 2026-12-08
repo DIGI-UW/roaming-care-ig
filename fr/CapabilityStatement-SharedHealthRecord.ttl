@@ -1,0 +1,205 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/SharedHealthRecord> a fhir:CapabilityStatement ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:Resource.id [ fhir:value "SharedHealthRecord"] ;
+  fhir:Resource.language [ fhir:value "fr"] ;
+  fhir:DomainResource.text [
+     fhir:Narrative.status [ fhir:value "extensions" ] ;
+     fhir:Narrative.div "<div xml:lang=\"fr\" lang=\"fr\"><hr/><p><b>French</b></p><hr/><p class=\"res-header-id\"><b>Narratif généré : CapabilityStatement SharedHealthRecord</b></p><a name=\"fr-SharedHealthRecord\"> </a><a name=\"fr-hcSharedHealthRecord\"> </a><h2 id=\"fr-title\">Shared Health Record</h2><ul><li>Version du guide d'implémentation : 0.1.0 </li><li>Version de FHIR : 4.0.1 </li><li>Formats supportés : <code>json</code></li><li>Publié sur : 2026-12-04 </li><li>Publié par : Digital Initiatives Group, University of Washington (DIGI) </li></ul><blockquote class=\"impl-note\"><p><strong>Note aux implémenteurs : capacités FHIR</strong></p><p>Toute capacité FHIR peut être 'autorisée' par le système sauf si elle est explicitement marquée comme 'SHALL NOT'. Quelques éléments sont marqués comme MAY dans le guide d'implémentation pour souligner leur pertinence potentielle pour le cas d'usage.</p></blockquote><h2 id=\"fr-rest\">Capacités RESTful FHIR</h2><div class=\"panel panel-default\"><div class=\"panel-heading\"><h3 id=\"fr-mode1\" class=\"panel-title\">Mode: <code>server</code></h3></div><div class=\"panel-body\"><div><p>POST [base] with a Bundle: each Patient is looked up in OpenCR identifier by identifier, given a refer link to its golden record and stripped to a stub; a stub for each golden record is added; the bundle is then stored in HAPI as-is. HAPI allows client-assigned ids, enforces referential integrity on write and auto-creates placeholder targets for references it cannot resolve.</p>\n</div><div class=\"lead\"><em>Résumé des interactions au niveau du système</em></div><ul><li>Supporte le/la <code>transaction</code>interaction.</li></ul></div></div><h3 id=\"fr-resourcesCap1\">Capacités par ressource/profil</h3><h4 id=\"fr-resourcesSummary1\">Résumé</h4><p>Le tableau récapitulatif liste les ressources faisant partie de cette configuration, et pour chaque ressource, il liste :</p><ul><li>Les profils pertinents (le cas échéant)</li><li>Les interactions supportées par chaque ressource (<b><span class=\"bg-info\">R</span></b>ead, <b><span class=\"bg-info\">S</span></b>earch, <b><span class=\"bg-info\">U</span></b>pdate, and <b><span class=\"bg-info\">C</span></b>reate, are always shown, while <b><span class=\"bg-info\">VR</span></b>ead, <b><span class=\"bg-info\">P</span></b>atch, <b><span class=\"bg-info\">D</span></b>elete, <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">I</span></b>nstance, or <b><span class=\"bg-info\">H</span></b>istory on <b><span class=\"bg-info\">T</span></b>les types sont seulement présents si au moins une des ressources les prend en charge.</li><li><span>Les paramètres de recherche (SearchParameters) requis, recommandés, optionnels (le cas échéant). </span></li><li>Les ressources liées activées pour <code>_include</code></li><li>Les autres ressources activées pour <code>_revinclude</code></li><li>Les opérations sur la ressource (le cas échéant)</li></ul><div class=\"table-responsive\"><table class=\"grid\"><thead><tr><th><b>Type de Ressource</b></th><th><b>Profils supportés</b></th><th class=\"text-center\"><b title=\"GET d'une ressource (interaction read)\">R</b></th><th class=\"text-center\"><b title=\"GET de l'ensemble des ressources du type (interaction search)\">S</b></th><th class=\"text-center\"><b title=\"PUT d'une nouvelle version de ressource (interaction update)\">U</b></th><th class=\"text-center\"><b title=\"POST d'une nouvelle ressource (interaction create)\">C</b></th><th><b title=\"Paramètres de recherche requis et recommandés\">Recherches</b></th><th><code><b>_include</b></code></th><th><code><b>_revinclude</b></code></th><th><b>Opérations</b></th></tr></thead><tbody><tr><td><a href=\"#fr-Patient1-1\">Patient</a></td><td><a href=\"StructureDefinition-shr-patient-stub.html\">SHR Patient stub</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#fr-Encounter1-2\">Encounter</a></td><td><a href=\"StructureDefinition-sedish-encounter.html\">SEDISH Encounter</a><br/><a href=\"StructureDefinition-sedish-visit.html\">SEDISH Visit</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#fr-Observation1-3\">Observation</a></td><td><a href=\"StructureDefinition-sedish-observation.html\">SEDISH Observation</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#fr-Condition1-4\">Condition</a></td><td><a href=\"StructureDefinition-sedish-condition.html\">SEDISH Condition</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#fr-AllergyIntolerance1-5\">AllergyIntolerance</a></td><td><a href=\"StructureDefinition-sedish-allergyintolerance.html\">SEDISH AllergyIntolerance</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#fr-MedicationRequest1-6\">MedicationRequest</a></td><td><a href=\"StructureDefinition-sedish-medicationrequest.html\">SEDISH MedicationRequest</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#fr-MedicationStatement1-7\">MedicationStatement</a></td><td><a href=\"StructureDefinition-sedish-medicationstatement.html\">SEDISH MedicationStatement</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#fr-Immunization1-8\">Immunization</a></td><td><a href=\"StructureDefinition-sedish-immunization.html\">SEDISH Immunization</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr><tr><td><a href=\"#fr-Location1-9\">Location</a></td><td><a href=\"StructureDefinition-sedish-location.html\">SEDISH Location (site)</a></td><td class=\"text-center\"><img src=\"conf-required.png\" alt=\"supported\" title=\"supported\"/></td><td class=\"text-center\"/><td class=\"text-center\"/><td class=\"text-center\"/><td/><td/><td/><td/></tr></tbody></table></div><hr/><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-Patient1-1\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>Patient</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/patient.html\">Patient</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-shr-patient-stub.html\">SHR Patient stub</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-Encounter1-2\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>Encounter</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/encounter.html\">Encounter</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-sedish-encounter.html\">SEDISH Encounter</a><br/><a href=\"StructureDefinition-sedish-visit.html\">SEDISH Visit</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-Observation1-3\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>Observation</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/observation.html\">Observation</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-sedish-observation.html\">SEDISH Observation</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-Condition1-4\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>Condition</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/condition.html\">Condition</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-sedish-condition.html\">SEDISH Condition</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-AllergyIntolerance1-5\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>AllergyIntolerance</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/allergyintolerance.html\">AllergyIntolerance</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-sedish-allergyintolerance.html\">SEDISH AllergyIntolerance</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-MedicationRequest1-6\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>MedicationRequest</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/medicationrequest.html\">MedicationRequest</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-sedish-medicationrequest.html\">SEDISH MedicationRequest</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-MedicationStatement1-7\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>MedicationStatement</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/medicationstatement.html\">MedicationStatement</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-sedish-medicationstatement.html\">SEDISH MedicationStatement</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-Immunization1-8\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>Immunization</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/immunization.html\">Immunization</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-sedish-immunization.html\">SEDISH Immunization</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>, <code>search-type</code>.</li></ul></div></div></div></div></div><div class=\"panel panel-default\"><div class=\"panel-heading\"><h4 id=\"fr-Location1-9\" class=\"panel-title\"><span style=\"float: right;\">Conformité de la ressource : supported </span>Location</h4></div><div class=\"panel-body\"><div class=\"container\"><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Ressource FHIR coeur</span><br/><a href=\"http://hl7.org/fhir/R4/location.html\">Location</a></div><div class=\"col-lg-6\"><span class=\"lead\">Politique de référence</span><br/></div></div><p/><div class=\"row\"><div class=\"col-lg-6\"><span class=\"lead\">Profils supportés</span><p><a href=\"StructureDefinition-sedish-location.html\">SEDISH Location (site)</a></p></div><div class=\"col-lg-6\"><span class=\"lead\">Résumé des interactions</span><br/><ul><li>Supporte <code>read</code>.</li></ul></div></div></div></div></div></div>"
+  ] ;
+  fhir:CapabilityStatement.url [ fhir:value "https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/SharedHealthRecord"] ;
+  fhir:CapabilityStatement.version [ fhir:value "0.1.0"] ;
+  fhir:CapabilityStatement.name [ fhir:value "SharedHealthRecord"] ;
+  fhir:CapabilityStatement.title [ fhir:value "Dossier de santé partagé (SHR)"] ;
+  fhir:CapabilityStatement.status [ fhir:value "active"] ;
+  fhir:CapabilityStatement.date [ fhir:value "2026-12-04"^^xsd:date] ;
+  fhir:CapabilityStatement.publisher [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)"] ;
+  fhir:CapabilityStatement.contact [
+     fhir:index -1 ;
+     fhir:ContactDetail.name [ fhir:value "Digital Initiatives Group, University of Washington (DIGI)" ] ;
+     fhir:ContactDetail.telecom [
+       fhir:index -1 ;
+       fhir:ContactPoint.system [ fhir:value "url" ] ;
+       fhir:ContactPoint.value [ fhir:value "https://github.com/DIGI-UW" ]
+     ]
+  ] ;
+  fhir:CapabilityStatement.description [ fhir:value "Le médiateur SHR devant HAPI FHIR, derrière le canal OpenHIM `^/SHR/fhir.*$`. Fonctionne avec mpiLinkOnly : les Patients sont réduits à des Patients SHR minimaux (stubs) liés à leur dossier maître (golden record) ; les ressources cliniques sont stockées sans modification et conservent leur sujet local au site. Le résumé consolidé à `/SHR/ips` est décrit dans Transactions et points de terminaison."] ;
+  fhir:CapabilityStatement.jurisdiction [
+     fhir:index -1 ;
+     fhir:CodeableConcept.coding [
+       fhir:index -1 ;
+       fhir:Coding.system [ fhir:value "urn:iso:std:iso:3166" ] ;
+       fhir:Coding.code [ fhir:value "HT" ] ;
+       fhir:Coding.display [ fhir:value "Haiti" ]
+     ]
+  ] ;
+  fhir:CapabilityStatement.kind [ fhir:value "instance"] ;
+  fhir:CapabilityStatement.implementation [
+     fhir:CapabilityStatement.implementation.description [ fhir:value "Médiateur SHR avec HAPI FHIR" ] ;
+     fhir:CapabilityStatement.implementation.url [ fhir:value "https://openhimcore.example.org/SHR/fhir" ]
+  ] ;
+  fhir:CapabilityStatement.fhirVersion [ fhir:value "4.0.1"] ;
+  fhir:CapabilityStatement.format [
+     fhir:value "json" ;
+     fhir:index -1
+  ] ;
+  fhir:CapabilityStatement.rest [
+     fhir:index -1 ;
+     fhir:CapabilityStatement.rest.mode [ fhir:value "server" ] ;
+     fhir:CapabilityStatement.rest.documentation [ fhir:value "POST [base] avec un Bundle : chaque Patient est recherché dans OpenCR identifiant par identifiant, reçoit un lien refer vers son dossier maître et est réduit à un stub ; un stub est ajouté pour chaque dossier maître ; le bundle est ensuite stocké tel quel dans HAPI. HAPI autorise les id attribués par le client, impose l'intégrité référentielle à l'écriture et crée automatiquement des cibles de substitution pour les références qu'il ne peut pas résoudre." ] ;
+     fhir:CapabilityStatement.rest.resource [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "Patient" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/shr-patient-stub" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/shr-patient-stub>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "search-type" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "Encounter" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-encounter" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-encounter>
+       ], [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-visit" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-visit>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "search-type" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "Observation" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-observation" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-observation>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "search-type" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "Condition" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-condition" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-condition>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "search-type" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "AllergyIntolerance" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-allergyintolerance" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-allergyintolerance>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "search-type" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "MedicationRequest" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationrequest" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationrequest>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "search-type" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "MedicationStatement" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationstatement" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-medicationstatement>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "search-type" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "Immunization" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-immunization" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-immunization>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ], [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "search-type" ]
+       ]
+     ], [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.resource.type [ fhir:value "Location" ] ;
+       fhir:CapabilityStatement.rest.resource.supportedProfile [
+         fhir:value "https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-location" ;
+         fhir:index -1 ;
+         fhir:link <https://digi-uw.github.io/roaming-care-ig/StructureDefinition/sedish-location>
+       ] ;
+       fhir:CapabilityStatement.rest.resource.interaction [
+         fhir:index -1 ;
+         fhir:CapabilityStatement.rest.resource.interaction.code [ fhir:value "read" ]
+       ]
+     ] ;
+     fhir:CapabilityStatement.rest.interaction [
+       fhir:index -1 ;
+       fhir:CapabilityStatement.rest.interaction.code [ fhir:value "transaction" ]
+     ]
+  ] .
+
+# - ontology header ------------------------------------------------------------
+
+<https://digi-uw.github.io/roaming-care-ig/CapabilityStatement/SharedHealthRecord.ttl> a owl:Ontology ;
+  owl:imports fhir:fhir.ttl .
+
+# -------------------------------------------------------------------------------------
+

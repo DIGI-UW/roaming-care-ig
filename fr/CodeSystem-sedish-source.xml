@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="sedish-source"/>
+  <language value="fr"/>
+  <text>
+    <status value="generated"/><div xml:lang="fr" lang="fr"><hr/><p><b>French</b></p><hr/><p class="res-header-id"><b>Narratif généré : CodeSystem sedish-source</b></p><a name="fr-sedish-source"> </a><a name="fr-hcsedish-source"> </a><p>This case-sensitive code system <code>http://sedish-haiti.org/fhir/source</code> defines the following code:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Code</b></td><td><b>Affichage</b></td><td><b>Définition</b></td><td><b>French (fr)</b></td></tr><tr><td style="white-space:nowrap">consolidated-pipeline<a name="fr-sedish-source-consolidated-pipeline"> </a></td><td>Consolidated pipeline</td><td>Écrit par le pipeline consolidé à partir de la base de données Consolidé.</td><td>Pipeline consolidé</td></tr></table></div>
+  </text>
+  <url value="http://sedish-haiti.org/fhir/source"/>
+  <version value="0.1.0"/>
+  <name value="SourceTagCodeSystem"/>
+  <title value="Source des enregistrements SEDISH"/>
+  <status value="active"/>
+  <experimental value="false"/>
+  <date value="2026-12-08T14:36:12+00:00"/>
+  <publisher value="Digital Initiatives Group, University of Washington (DIGI)"/>
+  <contact>
+    <name value="Digital Initiatives Group, University of Washington (DIGI)"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://github.com/DIGI-UW"/>
+    </telecom>
+  </contact>
+  <description value="Étiquettes que le pipeline consolidé ajoute à chaque ressource qu'il envoie, afin que ses enregistrements puissent être retrouvés (par exemple par la réconciliation, qui retire ce que la source ne produit plus)."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="HT"/>
+      <display value="Haiti"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="1"/>
+  <concept>
+    <code value="consolidated-pipeline"/>
+    <display value="Consolidated pipeline"/>
+    <definition value="Écrit par le pipeline consolidé à partir de la base de données Consolidé."/>
+    <designation>
+      <language value="fr"/>
+      <value value="Pipeline consolidé"/>
+    </designation>
+  </concept>
+</CodeSystem>

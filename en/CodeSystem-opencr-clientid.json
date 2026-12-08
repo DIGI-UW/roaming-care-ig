@@ -1,0 +1,34 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "opencr-clientid",
+  "language" : "en",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xml:lang=\"en\" lang=\"en\"><hr/><p><b>English</b></p><hr/><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem opencr-clientid</b></p><a name=\"opencr-clientid\"> </a><a name=\"hcopencr-clientid\"> </a><p>This case-sensitive code system <code>http://openclientregistry.org/fhir/clientid</code> defines codes, but no codes are represented here</p></div>"
+  },
+  "url" : "http://openclientregistry.org/fhir/clientid",
+  "version" : "0.1.0",
+  "name" : "ClientIdTagCodeSystem",
+  "title" : "OpenCR client id tag",
+  "status" : "active",
+  "experimental" : false,
+  "date" : "2026-12-08T14:36:12+00:00",
+  "publisher" : "Digital Initiatives Group, University of Washington (DIGI)",
+  "contact" : [{
+    "name" : "Digital Initiatives Group, University of Washington (DIGI)",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://github.com/DIGI-UW"
+    }]
+  }],
+  "description" : "Tag OpenCR adds to a source record naming the OpenHIM client that wrote it (for example `isanteplus-00001`, or the pipeline's client). The FHIR router reads it to tell an EMR-written record from one the pipeline owns. Its URI is `systems.CRBaseURI` + `/clientid`.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "HT",
+      "display" : "Haiti"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "not-present"
+}

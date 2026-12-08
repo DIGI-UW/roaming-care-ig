@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HTML>
+
+
+
+<html xml:lang="fr" xmlns="http://www.w3.org/1999/xhtml" lang="fr" dir="ltr">
+  <head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type"/>
+    <title>Accueil - SEDISH Roaming Care Implementation Guide v0.1.0</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="author" content="http://hl7.org/fhir"/>
+
+    <link href="fhir.css" rel="stylesheet"/>
+
+    <!-- Bootstrap core CSS -->
+    <link href="assets/css/bootstrap-fhir.css" rel="stylesheet"/>
+
+    <!-- Project extras -->
+    <link href="assets/css/pygments-manni.css" rel="stylesheet"/>
+    <link href="assets/css/jquery-ui.css" rel="stylesheet"/>
+  	<link href="assets/css/prism.css" rel="stylesheet" />
+    <link href="assets/css/liquid.css" rel="stylesheet" />
+    <link href="assets/css/project.css" rel="stylesheet"/>
+  	<!-- Colours: the values fhir.base.template applied through cqf.css, which fhir2.base.template does not ship -->
+<style>
+  :root {
+    --navbar-bg-color: #105EAB;
+    --footer-bg-color: #505050;
+    --footer-container-bg-color: #105EAB;
+    --btn-hover-color: #014384;
+    --stripe-bg-color: #999999;
+    --btn-active-color: #014384;
+    --btn-text-color: #e6e6e6;
+    --stu-note-background-color: #fff2ff;
+    --stu-note-border-left-color: #ffa0ff;
+  }
+
+  /* Language switch in the header band (see fragment-header.html). Positioned out of the flow so the title stays
+     centred and the navbar keeps its single row. */
+  #segment-header > .container { position: relative; }
+  .lang-switch {
+    position: absolute;
+    top: 18px;
+    right: 0;
+    display: inline-flex;
+    border: 1px solid var(--navbar-bg-color);
+    border-radius: 999px;
+    overflow: hidden;
+    background: #ffffff;
+    font: 600 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.04em;
+  }
+  [dir="rtl"] .lang-switch { right: auto; left: 0; }
+  .lang-switch a,
+  .lang-switch span {
+    display: inline-block;
+    min-width: 2.75em;
+    padding: 6px 10px;
+    text-align: center;
+    text-decoration: none;
+  }
+  .lang-switch span[aria-current] {
+    background: var(--navbar-bg-color);
+    color: #ffffff;
+  }
+  .lang-switch a { color: var(--navbar-bg-color); }
+  .lang-switch a:hover,
+  .lang-switch a:focus-visible {
+    background: #e8f0f9;
+    outline: none;
+  }
+  .lang-switch a:focus-visible { box-shadow: inset 0 0 0 2px var(--navbar-bg-color); }
+  /* Narrow screens: the HL7 page is wider than the viewport, so a right-aligned switch would be off screen.
+     Show it at the start of the title band instead. */
+  @media (max-width: 767px) {
+    .lang-switch { position: static; margin: 8px 0 4px 8px; }
+  }
+
+  /* Phone layout. The template fixes the title band at 50px, floats the page TOC at 30% width and lets wide tables
+     widen the whole page. */
+  @media (max-width: 767px) {
+    #segment-header, #segment-header > .container, #ig-status { height: auto; }
+    #ig-status { padding-bottom: 8px; }
+    div.markdown-toc { float: none; width: auto; margin: 0 0 16px; }
+    #segment-content table { display: block; max-width: 100%; overflow-x: auto; }
+    #segment-content table.colsd,
+    #segment-content table.colsd tbody,
+    #segment-content table.colsd tr,
+    #segment-content table.colsd td { display: block; width: auto; }
+    #segment-content table.colsd td:empty { display: none; }
+    #segment-content pre { overflow-x: auto; }
+    #segment-content code { overflow-wrap: anywhere; }
+    #segment-content img { max-width: 100%; height: auto; }
+    #segment-content iframe { max-width: 100%; }
+  }
+</style>
+
+
+    <script type="text/javascript" src="fhir-table-scripts.js"> </script>
+    <script type="text/javascript" src="assets/js/direction-management.js"> </script>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="assets/js/html5shiv.js"></script>
+    <script src="assets/js/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Favicons -->
+    <link rel="fhir-logo" sizes="144x144" href="assets/ico/icon-fhir-144.png"/>
+    <link rel="fhir-logo" sizes="114x114" href="assets/ico/icon-fhir-114.png"/>
+    <link rel="fhir-logo" sizes="72x72" href="assets/ico/icon-fhir-72.png"/>
+    <link rel="fhir-logo" href="assets/ico/icon-fhir-57.png"/>
+    <link rel="shortcut icon" href="assets/ico/favicon.png"/>
+  </head>
+  <body onload="document.body.style.opacity='1'">
+
+	  <script type="text/javascript" src="assets/js/prism.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
+	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
+    <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
+    <style type="text/css">h2{--heading-prefix:"1"}
+    h3,h4,h5,h6{--heading-prefix:"1"}</style>
+    <div id="segment-header" class="segment">  <!-- segment-header -->
+      <div class="container">  <!-- container -->
+
+        
+<nav class="lang-switch" aria-label="Langue">
+
+  <a href="../en/index.html" hreflang="en" lang="en" title="English">EN</a>
+
+  <span aria-current="true" title="Français">FR</span>
+
+</nav>
+
+
+
+        <div id="ig-status" data-fhir="generated">
+          <p><span style="font-size:12pt;font-weight:bold">Guide d&#39;implémentation SEDISH Roaming Care</span>
+            <br/>
+            <span style="display:inline-block;">0.1.0 - ci-build
+
+
+
+  <img alt="Haiti drapeau" src="../assets/images/hti.svg" height="16" title="Haiti"/>
+
+
+            </span>
+          </p>
+        </div>
+      </div> <!-- /container -->
+    </div>  <!-- /segment-header -->
+
+    <div id="segment-navbar" class="segment" data-fhir="generated">  <!-- segment-navbar -->
+      <div id="stripe"> </div>
+      <div class="container">  <!-- container -->
+        <!-- HEADER CONTENT -->
+
+        <nav class="navbar navbar-inverse">
+          <!--status-bar-->
+          <div class="container">
+
+            <button data-target=".navbar-inverse-collapse" class="navbar-toggle" data-toggle="collapse" type="button">
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+              <span class="icon-bar"> </span>
+            </button>
+            <a class="navbar-brand hidden" href="http://hl7.org/fhir/R4/index.html">FHIR</a>
+            <div class="nav-collapse collapse navbar-inverse-collapse">
+              <ul xmlns="http://www.w3.org/1999/xhtml" class="nav navbar-nav">
+  <!-- One menu for every language: the IG Publisher copies this file into each language folder, and each
+       label switches on the page folder. Keep the English labels equal to the pages' English titles. -->
+  <li><a href="index.html">Accueil</a></li>
+  <li><a href="background.html">Contexte</a></li>
+  <li><a href="architecture.html">Architecture</a></li>
+  <li><a href="workflows.html">Flux de travail</a></li>
+  <li><a href="api.html">Transactions</a></li>
+  <li><a href="identifiers.html">Identifiants</a></li>
+  <li><a href="configuration.html">Configuration</a></li>
+  <li><a href="artifacts.html">Artefacts</a></li>
+  <li><a href="security.html">Sécurité</a></li>
+  <li><a href="known-issues.html">Problèmes connus</a></li>
+  <li><a href="downloads.html">Téléchargements</a></li>
+</ul>
+
+            </div>  <!-- /.nav-collapse -->
+
+              <!-- The language switch is rendered in the header band by fragment-header.html, so it takes no room in the navbar -->
+
+
+          </div>  <!-- /.container -->
+        </nav>  <!-- /.navbar -->
+      <!-- /HEADER CONTENT -->
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-navbar -->
+    <!--status-bar-->
+
+    <div id="segment-breadcrumb" class="segment" data-fhir="generated">  <!-- segment-breadcrumb -->
+      <div class="container">  <!-- container -->
+        <ul class="breadcrumb">
+          <li><a href='toc.html'><b>Table des matières</b></a></li><li><b>Accueil</b></li>
+
+        </ul>
+      </div>  <!-- /container -->
+    </div>  <!-- /segment-breadcrumb -->
+
+    <a name="top"> </a>
+    <div id="segment-content" class="segment">  <!-- segment-content -->
+      <div class="container">  <!-- container -->
+        <div class="row">
+          <div class="inner-wrapper">
+
+<style type="text/css">
+h2:before{color:silver;counter-increment:section;content:var(--heading-prefix) " ";}
+h3:before{color:silver;counter-increment:sub-section;content:var(--heading-prefix) "." counter(sub-section) " ";}
+h4:before{color:silver;counter-increment:composite;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) " ";}
+h5:before{color:silver;counter-increment:detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) " ";}
+h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefix) "." counter(sub-section) "." counter(composite) "." counter(detail) "." counter(more-detail)" ";}
+</style>
+<div class="col-12">
+  <!--ReleaseHeader--><p id="publish-box">SEDISH Roaming Care Implementation Guide - version de développement local (intégration continue v0.1.0) construite par les outils de publication FHIR (HL7® FHIR® Standard). Voir le <a href='https://digi-uw.github.io/roaming-care-ig/history.html'>répertoire des versions publiées</a></p><!--EndReleaseHeader-->
+  <h2>Accueil</h2>
+  
+
+
+
+
+  <table class="colsd" data-fhir="generated">
+
+    <tr>
+      <td colspan="4"><i>URL officielle</i>: <span class="copy-text">https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare<button title="Cliquez pour copier l&#39;URL" class="btn-copy" data-clipboard-text="https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare"/></span>
+      </td>
+      <td><i>Version</i>:
+      <span class="copy-text">0.1.0<button title="Cliquez pour copier l&#39;URL versionnée" class="btn-copy" data-clipboard-text="https://digi-uw.github.io/roaming-care-ig/ImplementationGuide/org.sedish-haiti.roamingcare|0.1.0"/></span>
+      </td>
+      <td style="text-align: right;border-left-style: hidden" title="Activez ceci pour voir les modifications depuis la dernière version officielle">
+        <span id="toggle-change-display"><label style="margin:0;font-weight:normal" for="showChanges">Surligner les changements ?</label>
+  
+        <input style="margin:0" type="checkbox" id="showChanges" onchange="toggleChanges()"/>
+  
+      </span>
+      </td>
+    </tr>
+
+    <tr>
+
+
+
+
+
+
+
+      <td colspan="5">
+        
+          Draft
+          
+
+            à date du 
+2026-12-08
+
+          
+        
+      </td>
+
+
+
+      <td><i>Nom computable</i>: <span style="font-family: monospace;">SEDISHRoamingCareImplementationGuide</span></td>
+    </tr>
+
+
+
+
+  </table>
+
+
+
+<p style="border:var(--translation-box-border);background-color:var(--translation-background-color);padding: 5px 5px 5px 5px;">
+
+<p>Cette page comprend des traductions de la langue source originale dans laquelle le guide a été rédigé.  Des informations sur ces traductions et des instructions sur la manière de fournir un retour d'information sur les traductions sont disponibles <a href="translationinfo.html">ici</a>.</p>
+
+
+</p>
+
+
+
+
+
+
+
+
+
+
+    <p><!-- white space is critical inside of capture --></p>
+<div class="markdown-toc">
+<ul id="markdown-toc">
+  <li><a href="#purpose" id="markdown-toc-purpose">Objet</a></li>
+  <li><a href="#two-complementary-paths" id="markdown-toc-two-complementary-paths">Deux voies complémentaires</a></li>
+  <li><a href="#scope" id="markdown-toc-scope">Périmètre</a></li>
+  <li><a href="#status" id="markdown-toc-status">Statut</a></li>
+  <li><a href="#feedback" id="markdown-toc-feedback">Commentaires et contributions</a></li>
+</ul>
+
+</div>
+<p>Lorsqu'un patient enregistré dans une clinique en Haïti se rend dans une autre, la seconde clinique doit pouvoir le
+reconnaître et consulter ses soins antérieurs. Ce guide d'implémentation spécifie comment les DME iSantePlus des
+cliniques et SEDISH, l'échange national d'informations de santé, échangent des ressources FHIR R4 pour rendre cela
+possible. Il s'adresse aux développeurs qui construisent, maintiennent et connectent les systèmes qui y participent.</p>
+
+<h3 id="purpose">Objet</h3>
+
+<p>SEDISH fournit la continuité des soins entre sites au moyen d'une couche d'interopérabilité OpenHIM, d'un registre
+national OpenCR et d'un dossier de santé partagé (Shared Health Record, SHR). Ce guide définit :</p>
+
+<ul>
+  <li>les ressources Patient que les DME et le pipeline consolidé envoient au registre ;</li>
+  <li>les ressources cliniques que le pipeline consolidé envoie au SHR ;</li>
+  <li>les transactions entre les DME, le pipeline, le routeur FHIR, OpenCR et le SHR ;</li>
+  <li>les systèmes d'identifiants et les étiquettes que ces systèmes partagent ;</li>
+  <li>le résumé du patient multisite que renvoie le SHR.</li>
+</ul>
+
+<p>Ses profils acceptent ce que les systèmes participants envoient. Lorsqu'un système s'écarte de FHIR R4 ou de ce
+qu'attend un autre système, le guide l'indique dans <a href="known-issues.html">Problèmes connus</a> plutôt que de l'intégrer à
+un profil.</p>
+
+<h3 id="two-complementary-paths">Deux voies complémentaires</h3>
+
+<figure>
+<img src="architecture.svg" alt="Architecture de la continuité des soins entre sites de SEDISH : la voie d'identité en temps réel et la voie consolidée planifiée" style="width:100%;max-width:1010px" />
+</figure>
+
+<p>SEDISH alimente le registre et le SHR par deux voies. Elles se complètent.</p>
+
+<p><strong>A. Identité en temps réel (DME, OpenHIM, OpenCR).</strong> Lorsqu'un patient est enregistré, le DME envoie
+<code class="language-plaintext highlighter-rouge">PUT /CR/fhir/Patient/{uuid}</code> via OpenHIM. OpenCR apparie le dossier et renvoie l'identifiant du dossier maître
+(golden record), le CRUID, que le DME conserve comme ECID du patient. L'agent d'enregistrement peut alors voir dans
+quels autres sites la personne est enregistrée. Cette voie fournit les services d'identité au moment de
+l'enregistrement.</p>
+
+<p><strong>B. Voie consolidée planifiée (synchronisation des sites, Consolidé, pipeline, routeur, OpenCR et SHR).</strong> Chaque
+site copie les lignes de sa base de données vers la base nationale Consolidé. Le pipeline consolidé convertit
+Consolidé en FHIR et envoie des Bundles de transaction à OpenHIM <code class="language-plaintext highlighter-rouge">/consolidated/fhir</code>. Le routeur FHIR envoie chaque
+Patient à OpenCR et les données cliniques au SHR. Cette voie fait foi pour le rapprochement : elle complète ce que la
+voie en temps réel a manqué, et elle est la seule à écrire des données cliniques dans le SHR.</p>
+
+<p>Les deux voies aboutissent à un seul dossier source OpenCR par dossier local de patient. Toutes deux utilisent le
+même <code class="language-plaintext highlighter-rouge">Patient.id</code> (l'uuid de la personne dans OpenMRS) et la même clé source, <code class="language-plaintext highlighter-rouge">&lt;MSPP site code&gt;-&lt;patient_id&gt;</code>.
+Lorsque le DME a déjà écrit un dossier, le routeur n'ajoute que ce qui manque.</p>
+
+<p><strong>C. Résumé dans un autre site.</strong> Un site récupère le résumé du patient multisite depuis <code class="language-plaintext highlighter-rouge">/SHR/ips</code>. Le SHR
+l'assemble à partir du dossier maître d'OpenCR et de chaque dossier de site lié.</p>
+
+<h3 id="scope">Périmètre</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Inclus</th>
+      <th>Exclu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Identité du patient : le flux en temps réel du DME, le flux du pipeline, l'appariement OpenCR, les dossiers maîtres</td>
+      <td>La synchronisation des sites vers Consolidé, qui n'est pas du FHIR (décrite sur la page <a href="architecture.html">Architecture</a>)</td>
+    </tr>
+    <tr>
+      <td>Les données cliniques envoyées par le pipeline : Encounter, visite, Observation, Condition, AllergyIntolerance, MedicationRequest, MedicationStatement, Immunization, Location</td>
+      <td>L'échange de documents cliniques par IHE XDS.b</td>
+    </tr>
+    <tr>
+      <td>Les canaux, clients et l'authentification OpenHIM qu'elles utilisent</td>
+      <td>L'échange de laboratoire (HL7 v2, XDS.b)</td>
+    </tr>
+    <tr>
+      <td>Le résumé consolidé servi à <code class="language-plaintext highlighter-rouge">/SHR/ips</code></td>
+      <td>Le service national de dédoublonnage biométrique ; seul son résultat, l'identifiant fpnid, est inclus</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="status">Statut</h3>
+
+<p>Ce guide est une version provisoire (version 0.1.0) soumise à la revue des implémenteurs de SEDISH. Ce n'est pas
+une publication HL7 soumise au vote (ballot).</p>
+
+<h3 id="feedback">Commentaires et contributions</h3>
+
+<p>Signalez les erreurs, lacunes ou questions sous forme d'issues sur <a href="https://github.com/DIGI-UW/roaming-care-ig/issues">DIGI-UW/roaming-care-ig</a>,
+ou proposez une modification sous forme de pull request. Pour les questions générales sur FHIR, la communauté se
+trouve sur <a href="https://chat.fhir.org">chat.fhir.org</a>. Les autres guides d'implémentation sont répertoriés dans le
+<a href="https://fhir.org/guides/registry">registre des IG FHIR</a>.</p>
+
+
+
+
+</div>
+        </div>  <!-- /inner-wrapper -->
+      </div>  <!-- /row -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-content -->
+
+  <script type="text/javascript" src="assets/js/jquery.js"> </script>     <!-- note keep space here, otherwise it will be transformed to empty tag -> fails -->
+  <script type="text/javascript" src="assets/js/jquery-ui.min.js"> </script>
+  <script type="text/javascript" src="assets/js/flags.js"> </script>
+
+  <script type="text/javascript" src="assets/js/window-hash.js"> </script>
+  <script type="text/javascript" src="assets/js/togglechanges.js"> </script>
+  <script type="text/javascript" src="assets/js/requirements-table.js"> </script>
+  <a name="bottom"> </a>
+  <div id="segment-footer" igtool="footer" class="segment">  <!-- segment-footer -->
+    <div class="container" data-fhir="generated">  <!-- container -->
+
+      <div class="inner-wrapper">
+        <p>
+
+
+
+          IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://github.com/DIGI-UW">Digital Initiatives Group, University of Washington (DIGI)</a>.  
+          Le package org.sedish-haiti.roamingcare#0.1.0 est basé sur <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R4/">FHIR 4.0.1</a>.
+          Date de génération : 
+  <span title="2026-12-08 14:36:00 +0000">
+    2026-12-08
+  </span>
+
+          <br/>
+          <span style="color: var(--footer-highlight-text-color)">
+                      Liens: <a style="color: var(--footer-hyperlink-text-color)" href="toc.html">Table des matières</a> |
+                 <a style="color: var(--footer-hyperlink-text-color)" href="../qa.html">Rapport de QA</a>
+                 
+                
+          </span>
+        </p>
+      </div>  <!-- /inner-wrapper -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-footer -->
+  
+  <div id="segment-post-footer" class="segment hidden">  <!-- segment-post-footer -->
+    <div class="container">  <!-- container -->
+    </div>  <!-- /container -->
+  </div>  <!-- /segment-post-footer -->
+
+  <!-- JS and analytics only. -->
+  <!-- Bootstrap core JavaScript
+  ================================================== -->
+  <!-- Placed at the end of the document so the pages load faster -->
+  <script type="text/javascript" src="assets/js/bootstrap.min.js"> </script>
+  <script type="text/javascript" src="assets/js/respond.min.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard.min.js"> </script>
+  <script type="text/javascript" src="assets/js/clipboard-btn.js"> </script>
+  <script type="text/javascript" src="assets/js/anchor-hover.js"> </script>
+  <!-- Analytics Below
+  ================================================== -->
+  </body>
+</html>
+
