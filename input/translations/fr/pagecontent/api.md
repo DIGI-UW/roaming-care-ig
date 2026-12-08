@@ -30,8 +30,8 @@ Content-Type: application/fhir+json
 * Il ne s'agit pas d'une mise à jour conditionnelle : OpenCR répond 404 à `PUT /Patient?identifier=…`.
 * Réponse : le Patient soumis, renvoyé avec son id et `meta.versionId`/`lastUpdated` renseignés, l'étiquette clientid
   ajoutée lorsque le corps n'en avait pas, et l'étiquette CRUID
-  (`http://openclientregistry.org/fhir/cruid`), ainsi que les en-têtes `Location` et `LocationCRUID`. Un lien `refer`
-  ne figure dans la réponse que lorsque le dossier est nouveau ; lors d'une mise à jour, OpenCR ne l'ajoute qu'à
+  (`http://openclientregistry.org/fhir/cruid`), ainsi que les en-têtes `Location` et `LocationCRUID`. Le statut est 200,
+  créations comprises. Un lien `refer` ne figure dans la réponse que lorsque le dossier source est nouveau ; lors d'une mise à jour, OpenCR ne l'ajoute qu'à
   la copie conservée.
 * La réponse peut aussi porter les étiquettes de l'appariement. `http://openclientregistry.org/fhir/automatch|autoMatches`
   signifie que le dossier a été lié automatiquement au dossier d'une autre source.
@@ -41,8 +41,9 @@ Content-Type: application/fhir+json
   vérifie que l'ECID conservé est toujours lié à ce dossier (`GET Patient?_id={ECID}&_include=Patient:link`), puis
   effectue la recherche
   `GET Patient?identifier=http://sedish-haiti.org/fhir/source-key|{key}&_include=Patient:link`.
-* Sur un dossier existant, OpenCR fusionne : chaque tableau de la soumission, `meta.tag` compris, remplace le tableau
-  conservé, et les champs que la soumission omet sont préservés.
+* Sur un dossier existant, OpenCR fusionne : chaque tableau de la soumission remplace le tableau conservé, et les champs
+  que la soumission omet sont préservés. Comme OpenCR ajoute d'abord son étiquette clientid, `meta.tag` est
+  toujours remplacé.
 * Réponses d'erreur :
   * 401 : `sendingApplication` ou `authtoken` ne correspond pas au client OpenHIM ;
   * 500 OperationOutcome "Error adding patient to the client registry" : entre autres causes, aucun identifiant dans

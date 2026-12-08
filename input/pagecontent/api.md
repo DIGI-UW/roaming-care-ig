@@ -29,8 +29,9 @@ Content-Type: application/fhir+json
 * Not a conditional update: OpenCR answers 404 to `PUT /Patient?identifier=…`.
 * Reply: the submitted Patient echoed back with its id and `meta.versionId`/`lastUpdated` set, the clientid tag
   added when the body had none, and the CRUID tag
-  (`http://openclientregistry.org/fhir/cruid`) plus `Location` and `LocationCRUID` headers. A `refer` link is in
-  the reply only when the record is new; on an update OpenCR adds it to the stored copy only.
+  (`http://openclientregistry.org/fhir/cruid`) plus `Location` and `LocationCRUID` headers. The status is 200,
+  creates included. A `refer` link is in the reply only when the source record is new; on an update OpenCR adds
+  it to the stored copy only.
 * The reply can also carry the matcher's tags. `http://openclientregistry.org/fhir/automatch|autoMatches` means the
   record was linked automatically to another source record.
   `http://openclientregistry.org/fhir/matchIssues|potentialMatches` or `|conflictMatches` means a match waits for
@@ -38,8 +39,8 @@ Content-Type: application/fhir+json
 * The EMR takes the golden id from the CRUID tag, else a `refer` link. Failing both, it checks that the stored
   ECID still links to this record (`GET Patient?_id={ECID}&_include=Patient:link`), and then searches
   `GET Patient?identifier=http://sedish-haiti.org/fhir/source-key|{key}&_include=Patient:link`.
-* On an existing record OpenCR merges: every array in the submission, `meta.tag` included, replaces the stored
-  array, and fields the submission omits are kept.
+* On an existing record OpenCR merges: every array in the submission replaces the stored array, and fields the
+  submission omits are kept. Because OpenCR adds its clientid tag first, `meta.tag` is always replaced.
 * Error responses:
   * 401: `sendingApplication` or `authtoken` does not match the OpenHIM client;
   * 500 OperationOutcome "Error adding patient to the client registry": among other causes, no identifier in an

@@ -31,7 +31,7 @@ router still sends full Patients to the SHR, so demographics cross the `/SHR/fhi
 These are not addressed by the exchanges themselves and need fixing in deployment or policy:
 
 1. **The summary can belong to someone else.** Where the EMR fetches the summary through xds-sender, it looks the
-   patient up by iSantePlus ID, which repeats across sites (Known Issue 25). The SHR can also link a record to the wrong golden record through
+   patient up by iSantePlus ID, which repeats across sites (Known Issue 25). The SHR's `$summary` operation can also merge two people through
    such an identifier (Known Issue 28).
 2. **No user-level audit.** OpenHIM logs which system called; nothing records which person at the site looked a
    patient up. Audit of user access stays with each EMR.
