@@ -74,7 +74,7 @@ The SHR does the following:
 1. finds the golden record from the identifier;
 2. reads every linked site record from OpenCR;
 3. collects each site record's clinical resources from HAPI;
-4. drops anything marked `entered-in-error`;
+4. drops anything whose `status` is `entered-in-error`;
 5. rewrites `subject` and `patient` to the golden record in its reply only;
 6. returns one Bundle whose subject Patient merges the demographics and keeps every site's source key.
 

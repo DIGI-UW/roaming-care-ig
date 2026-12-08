@@ -80,7 +80,7 @@ Le SHR effectue les opérations suivantes :
 1. il trouve le dossier maître à partir de l'identifiant ;
 2. il lit chaque dossier de site lié dans OpenCR ;
 3. il collecte dans HAPI les ressources cliniques de chaque dossier de site ;
-4. il écarte tout ce qui est marqué `entered-in-error` ;
+4. il écarte tout ce dont le `status` est `entered-in-error` ;
 5. il réécrit `subject` et `patient` vers le dossier maître, dans sa réponse uniquement ;
 6. il renvoie un seul Bundle dont le Patient sujet fusionne les données démographiques et conserve la clé source de
    chaque site.

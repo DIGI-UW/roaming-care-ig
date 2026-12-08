@@ -45,8 +45,9 @@ OpenCR lors de l'enregistrement suivant ou par la voie B.
    pour le dossier maître et conserve le Bundle dans HAPI. Les ressources cliniques gardent leur sujet local
    `Patient/{id}`.
 
-En option, le rapprochement marque comme `entered-in-error`, à un intervalle configurable, toute ressource clinique
-du SHR que le pipeline ne produit plus.
+Un dossier annulé à la source est envoyé marqué `entered-in-error`, ou, pour un Patient, avec `active: false`. En
+option, le rapprochement marque comme `entered-in-error`, à un intervalle configurable, toute ressource clinique du SHR
+que le pipeline ne produit plus.
 
 ### Voie C : résumé dans un autre site {#path-c-summary-at-another-site}
 
