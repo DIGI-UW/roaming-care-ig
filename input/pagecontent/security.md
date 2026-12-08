@@ -24,15 +24,15 @@ router still sends full Patients to the SHR, so demographics cross the `/SHR/fhi
 | Channel access per client | OpenHIM channels | A client calling a service it is not configured for |
 | OpenCR records which client wrote each record (`clientid` tag) | OpenCR | Loss of provenance for registry records |
 | No demographics stored in the SHR | SHR mediator | Duplicating identity data outside the registry |
-| The summary is shown only when it contains this site's source key, or matching birth date and family name | ips module | Showing the wrong patient's summary (where the ips module is installed; see Known Issue 25) |
+| The summary is shown only when it contains this site's source key, or matching birth date and family name | ips module | Showing the wrong patient's summary (where the ips module is installed; see Known Issue 26) |
 
 ### Residual risks {#risks}
 
 These are not addressed by the exchanges themselves and need fixing in deployment or policy:
 
 1. **The summary can belong to someone else.** Where the EMR fetches the summary through xds-sender, it looks the
-   patient up by iSantePlus ID, which repeats across sites (Known Issue 25). The SHR's `$summary` operation can also merge two people through
-   such an identifier (Known Issue 28).
+   patient up by iSantePlus ID, which repeats across sites (Known Issue 26). The SHR's `$summary` operation can also merge two people through
+   such an identifier (Known Issue 29).
 2. **No user-level audit.** OpenHIM logs which system called; nothing records which person at the site looked a
    patient up. Audit of user access stays with each EMR.
 3. **Basic authentication.** Passwords travel with every call (inside TLS) and are stored in global properties.
