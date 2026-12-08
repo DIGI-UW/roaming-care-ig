@@ -35,6 +35,7 @@ parameters:
   apply-version: true
   show-inherited-invariants: false
   pin-canonicals: pin-multiples
+  auto-oid-root: 2.16.840.1.113883.4.642.40.1007
   # English is the master language; French is produced from input/translations/fr
   # (pages in pagecontent/, resource text in .po files), per the HL7 IG guidance on languages.
   i18n-default-lang: en
